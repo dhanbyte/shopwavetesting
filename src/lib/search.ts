@@ -25,11 +25,20 @@ export const filterProducts = (products: Product[], opts: { q?: string; category
 
   // Handle category filtering
   if (opts.category && opts.category !== 'All') {
-    if (opts.category === 'Pooja') {
+    // Decode URL encoded category names
+    const decodedCategory = decodeURIComponent(opts.category);
+    
+    if (decodedCategory === 'Pooja') {
       // Special case for "Pooja" to include items from both categories
       list = list.filter(p => p.category === 'Pooja' || p.subcategory === 'Puja-Essentials');
+    } else if (decodedCategory === 'Food & Drinks') {
+      // Handle Food & Drinks category
+      list = list.filter(p => p.category === 'Food & Drinks');
+    } else if (decodedCategory === 'Groceries') {
+      // Handle Groceries - include Food & Drinks and Ayurvedic products
+      list = list.filter(p => p.category === 'Food & Drinks' || p.category === 'Ayurvedic');
     } else {
-      list = list.filter(p => p.category === opts.category);
+      list = list.filter(p => p.category === decodedCategory);
     }
   }
   

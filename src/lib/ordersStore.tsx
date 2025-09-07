@@ -1,7 +1,8 @@
 
 'use client'
 import { create } from 'zustand'
-
+import type { Order, Address, PaymentMethod } from './types'
+import type { CartItem } from './cartStore'
 
 type OrdersState = {
   orders: Order[]
@@ -54,6 +55,8 @@ export const useOrders = create<OrdersState>()((set, get) => ({
     set({ orders: [], hasNewOrder: false, isLoading: false });
   },
   placeOrder: async (userId, items, address, total, payment, referralCode) => {
+    // Import useCart dynamically to avoid circular dependency
+    const { useCart } = await import('./cartStore');
     const { clearCartFromDB } = useCart.getState();
 
     const order: Order = {

@@ -8,7 +8,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 90, discounted: 41, currency: '₹' },
+    price: { original: 90, discounted: 75, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/1.webp?updatedAt=1756551012208',
     extraImages: [
@@ -38,7 +38,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 90, discounted: 41, currency: '₹' },
+    price: { original: 90, discounted: 75, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/CungRgcJXa.webp?updatedAt=1756551868645',
     extraImages: [
@@ -67,7 +67,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 540, discounted: 245, currency: '₹' },
+    price: { original: 540, discounted: 450, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/6CMjJcPE2R.webp?updatedAt=1756551868700',
     extraImages: [
@@ -98,7 +98,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 540, discounted: 251, currency: '₹' },
+    price: { original: 540, discounted: 450, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/7W4Dam1Bue.webp?updatedAt=1756551876948',
     extraImages: [
@@ -159,7 +159,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 110, discounted: 56, currency: '₹' },
+    price: { original: 110, discounted: 89, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/L9PhUAQPgV.webp?updatedAt=1756551876797',
     extraImages: [
@@ -187,7 +187,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 250, discounted: 123, currency: '₹' },
+    price: { original: 250, discounted: 199, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/2/3/cT5BpKi2Ow.webp?updatedAt=1756552180247',
     extraImages: [
@@ -215,7 +215,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 70, discounted: 39, currency: '₹' },
+    price: { original: 70, discounted: 59, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/2/3/4/lL5t88hCbz.webp?updatedAt=1756552309483',
     extraImages: [
@@ -243,7 +243,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 90, discounted: 42, currency: '₹' },
+    price: { original: 90, discounted: 75, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/5/26vfq3hj5V.webp?updatedAt=1756552849450',
     extraImages: [
@@ -1136,30 +1136,7 @@ export const HOME_PRODUCTS: Product[] = [
       "Weight": "145g"
     }
   },
-  {
-  id: 'P_HOME_KW_31',
-  slug: 'round-sili-strain-foldable-kitchen-utensil',
-  name: 'Round Sili Strain used in all kinds of household and official kitchen purposes as a Foldable utensil.',
-  brand: 'Vastate',
-  category: 'Home',
-  subcategory: 'Kitchenware',
-  price: { original: 199, discounted: 111, currency: '₹' },
-  quantity: 100,
-  image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/06_f94c048d-c449-47fd-8fd9-477273941999.webp?updatedAt=1757053046080',
-  extraImages: [
-    'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_c513f07a-3c2e-47b5-b467-fa753a2b27be.webp?updatedAt=1757053046250',
-    'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/07_7156692f-0cfe-4a37-8d68-3f9b18b57a2e.webp?updatedAt=1757053046286',
-    'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_97425e2c-d6a4-494c-92e4-9d563fb34dff.webp?updatedAt=1757053046302',
-    'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_5862859f-eabd-4d38-86b7-ebaf66091d33.webp?updatedAt=1757053046315'
-  ],
-  description: 'Round Sili Strain used in all kinds of household and official purposes as a Foldable utensil. Its design is very ease going and very handy in order to use it clearly without any problem.',
-  shortDescription: 'Foldable silicone strainer for household and kitchen purposes.',
-  features: ['Safe to use and handle the strain', 'Light weighted and easy to carry', 'Simple to use it anywhere', 'Easy start and stop mechanism'],
-  ratings: { average: 4.6, count: 21 },
-  taxPercent: 18,
-  sku: '2712_round_sili_strainer',
-  specifications: { 'Country of Origin': 'China', 'Dimensions': '30cm x 24cm x 3cm', 'Weight': '145g' }
-},
+
 {
   id: 'P_HOME_KW_32',
   slug: 'supermom-adjustable-plastic-slicer',

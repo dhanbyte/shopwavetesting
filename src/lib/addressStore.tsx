@@ -69,25 +69,18 @@ export const useAddressBook = create<AddressState>()((set, get) => ({
       );
     } else {
       // Add new address - make it default if it's the first one
-      const newAddress = { ...address, id: newId, default: currentAddresses.length === 0 || address.default };
+      const newAddress = { ...address, id: newId, default: currentAddresses.length === 0 };
       if (newAddress.default) {
-        // Make all other addresses non-default
-        updatedAddresses = [
-          ...currentAddresses.map(a => ({ ...a, default: false })),
-          newAddress
-        ];
+        updatedAddresses = [newAddress];
       } else {
         updatedAddresses = [...currentAddresses, newAddress];
       }
     }
 
-    // Update state and localStorage immediately
+    // Update state immediately
     set({ addresses: updatedAddresses });
-    const addressBook = getAddressBook();
-    addressBook[userId] = updatedAddresses;
-    saveAddressBook(addressBook);
     
-    // Try to save to server in background
+    // Try to save to server
     try {
       const response = await fetch('/api/user-data', {
         method: 'POST',
@@ -100,10 +93,10 @@ export const useAddressBook = create<AddressState>()((set, get) => ({
       });
       
       if (!response.ok) {
-        console.warn('Server save failed, but address saved locally');
+        console.warn('Server save failed');
       }
     } catch (error) {
-      console.warn('Network error saving address, but saved locally:', error);
+      console.warn('Network error saving address:', error);
     }
   },
   remove: async (userId, addressId) => {

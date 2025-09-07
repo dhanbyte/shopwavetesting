@@ -54,9 +54,15 @@ const poojaSubCategories = [
 ];
 
 const foodAndDrinksCategories = [
-  { name: 'Beverages', href: '/search?category=Food%20%26%20Drinks&subcategory=Beverages', image: 'https://images.unsplash.com/photo-1551024709-8f232a510e52?q=80&w=800&auto=format&fit=crop', dataAiHint: 'cold beverages' },
-  { name: 'Dry Fruits', href: '/search?category=Food%20%26%20Drinks&subcategory=Dry%20Fruits', image: 'https://images.unsplash.com/photo-1595425126622-db139b5523f0?q=80&w=800&auto=format&fit=crop', dataAiHint: 'assorted nuts' },
-  { name: 'Healthy Juice', href: '/search?category=Food%20%26%20Drinks&subcategory=Healthy%20Juice', image: 'https://images.unsplash.com/photo-1578852632225-17a4c48a472c?q=80&w=800&auto=format&fit=crop', dataAiHint: 'juice bottles' },
+  { name: 'Beverages', href: '/search?category=Food%20%26%20Drinks&subcategory=Beverages', image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=800&auto=format&fit=crop', dataAiHint: 'refreshing drinks' },
+  { name: 'Dry Fruits', href: '/search?category=Food%20%26%20Drinks&subcategory=Dry%20Fruits', image: 'https://images.unsplash.com/photo-1553909489-cd47e0ef937f?q=80&w=800&auto=format&fit=crop', dataAiHint: 'premium dry fruits' },
+  { name: 'Healthy Juice', href: '/search?category=Food%20%26%20Drinks&subcategory=Healthy%20Juice', image: 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?q=80&w=800&auto=format&fit=crop', dataAiHint: 'fresh healthy juices' },
+];
+
+const groceriesCategories = [
+  { name: 'Ayurvedic Products', href: '/search?category=Ayurvedic', image: 'https://images.unsplash.com/photo-1544131750-2985d621da30?q=80&w=800&auto=format&fit=crop', dataAiHint: 'ayurvedic herbs' },
+  { name: 'Food & Drinks', href: '/search?category=Food%20%26%20Drinks', image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=800&auto=format&fit=crop', dataAiHint: 'healthy beverages' },
+  { name: 'Dry Fruits', href: '/search?category=Food%20%26%20Drinks&subcategory=Dry%20Fruits', image: 'https://images.unsplash.com/photo-1553909489-cd47e0ef937f?q=80&w=800&auto=format&fit=crop', dataAiHint: 'premium dry fruits' },
 ];
 
 
@@ -173,7 +179,7 @@ function SearchContent() {
       { name: 'Ayurvedic', href: '/search?category=Ayurvedic', image: ayurvedicSubCategories[1].image, dataAiHint: 'natural remedies' },
       { name: 'Food & Drinks', href: '/search?category=Food%20%26%20Drinks', image: foodAndDrinksCategories[0].image, dataAiHint: 'delicious food' },
       { name: 'Pooja', href: '/search?category=Pooja', image: poojaSubCategories[0].image, dataAiHint: 'pooja items' },
-      { name: 'Groceries', href: '/search?category=Groceries', image: ayurvedicSubCategories.find(c => c.name === 'Daily Needs')?.image || 'https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?q=80&w=800&auto=format&fit=crop', dataAiHint: 'fresh groceries' },
+      { name: 'Groceries', href: '/search?category=Groceries', image: 'https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?q=80&w=800&auto=format&fit=crop', dataAiHint: 'fresh groceries' },
   ];
   
   const renderCategoryHeader = () => {
@@ -300,31 +306,80 @@ function SearchContent() {
                 buttonColor="bg-pink-500 hover:bg-pink-600"
             />
         case 'Food & Drinks':
-             return <CategoryHeader 
-                title="Delicious Food & Drinks"
-                description="Explore our range of healthy and tasty beverages and dry fruits."
-                linkText="Shop Now"
-                bannerImages={[
-                    "https://images.unsplash.com/photo-1497515114629-481d0be42f57?q=80&w=1200&auto=format&fit=crop",
-                    "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop",
-                    "https://images.unsplash.com/photo-1627833055909-6d1a19b3a7b5?q=80&w=1200&auto=format&fit=crop",
-                ]}
-                categories={foodAndDrinksCategories}
-                bannerColor="bg-orange-50"
-                buttonColor="bg-orange-500 hover:bg-orange-600"
-            />
+             return (
+                <div className="mb-8 space-y-8">
+                  <CategoryHeader 
+                      title="Delicious Food & Drinks"
+                      description="Explore our range of healthy and tasty beverages and dry fruits."
+                      linkText="Shop Now"
+                      bannerImages={[
+                          "https://images.unsplash.com/photo-1578852632225-17a4c48a472c?q=80&w=1200&auto=format&fit=crop",
+                          "https://images.unsplash.com/photo-1595425126622-db139b5523f0?q=80&w=1200&auto=format&fit=crop",
+                          "https://images.unsplash.com/photo-1551024709-8f232a510e52?q=80&w=1200&auto=format&fit=crop",
+                      ]}
+                      categories={foodAndDrinksCategories}
+                      bannerColor="bg-orange-50"
+                      buttonColor="bg-orange-500 hover:bg-orange-600"
+                  />
+                  
+                  {/* Show Beverages */}
+                  {products.filter(p => p.category === 'Food & Drinks' && p.subcategory === 'Beverages' && p.quantity > 0).length > 0 && (
+                    <div>
+                      <h3 className="text-xl font-bold mb-4">Refreshing Beverages</h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
+                        {products.filter(p => p.category === 'Food & Drinks' && p.subcategory === 'Beverages' && p.quantity > 0).slice(0, 8).map(p => <ProductCard key={p.id} p={p} />)}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Show Dry Fruits */}
+                  {products.filter(p => p.category === 'Food & Drinks' && p.subcategory === 'Dry Fruits' && p.quantity > 0).length > 0 && (
+                    <div>
+                      <h3 className="text-xl font-bold mb-4">Premium Dry Fruits</h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
+                        {products.filter(p => p.category === 'Food & Drinks' && p.subcategory === 'Dry Fruits' && p.quantity > 0).slice(0, 8).map(p => <ProductCard key={p.id} p={p} />)}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Show Healthy Juices */}
+                  {products.filter(p => p.category === 'Food & Drinks' && p.subcategory === 'Healthy Juice' && p.quantity > 0).length > 0 && (
+                    <div>
+                      <h3 className="text-xl font-bold mb-4">Healthy Juices</h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
+                        {products.filter(p => p.category === 'Food & Drinks' && p.subcategory === 'Healthy Juice' && p.quantity > 0).slice(0, 8).map(p => <ProductCard key={p.id} p={p} />)}
+                      </div>
+                    </div>
+                  )}
+                </div>
+             )
          case 'Pooja':
             return <CategoryHeader 
                 title="Sacred Pooja Essentials"
                 description="Find all your pooja samagri in one place. Pure and authentic items for your rituals."
                 linkText="Explore Items"
                 bannerImages={[
-                    "https://images.unsplash.com/photo-1629828325255-2cb25c165a63?q=80&w=1200&auto=format&fit=crop",
-                    "https://images.unsplash.com/photo-1594580236058-f4a47345596?q=80&w=1200&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1604543213568-963e6e8a4947?q=80&w=1200&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1596701878278-2de47143b4eb?q=80&w=1200&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1616836109961-c8a74e5b2e5e?q=80&w=1200&auto=format&fit=crop",
                 ]}
                 categories={poojaSubCategories}
                 bannerColor="bg-amber-50"
                 buttonColor="bg-amber-600 hover:bg-amber-700"
+            />
+        case 'Groceries':
+            return <CategoryHeader 
+                title="Fresh Groceries & Daily Needs"
+                description="Get all your daily essentials delivered fresh to your doorstep."
+                linkText="Shop Groceries"
+                bannerImages={[
+                    "https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?q=80&w=1200&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=1200&auto=format&fit=crop",
+                ]}
+                categories={groceriesCategories}
+                bannerColor="bg-green-50"
+                buttonColor="bg-green-600 hover:bg-green-700"
             />
         default:
              if (!opts.category) {

@@ -20,10 +20,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useProductStore } from '@/lib/productStore';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import MixedProductGrid from '@/components/MixedProductGrid';
+import { useToast } from '@/hooks/use-toast';
 
 
 const topCategories = [
-  { name: 'Pooja Essentials', href: '/search?category=Pooja', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja_Essential_W_2_11zon.avif', dataAiHint: 'pooja items' },
+  { name: 'Mobile Accessories', href: '/search?category=Tech&subcategory=Mobile', image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=250&h=250&fit=crop&crop=center', dataAiHint: 'mobile accessories' },
   { name: 'Best Selling', href: '/search?sort=popular', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/5_d1720387-45fc-43af-bcd8-ba7c37986e76.webp?updatedAt=1756553382584', dataAiHint: 'best seller' },
   { name: 'New Arrivals', href: '/search?sort=new', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/New_Arrival_W_1.avif', dataAiHint: 'new arrivals' },
   { name: 'Home & Kitchen', href: '/search?category=Home', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Home_Kitchen_W.avif', dataAiHint: 'modern kitchen' },
@@ -37,11 +38,44 @@ const topCategories = [
 
 const filterCategories = ['All', 'Electronics', 'Home', 'Ayurvedic'];
 const PRODUCTS_TO_SHOW = 10;
+const VISIBLE_COUNT_KEY = 'home_visible_count';
+const SELECTED_CATEGORY_KEY = 'home_selected_category';
 
 export default function Home() {
   const { products, isLoading } = useProductStore();
+  const { toast } = useToast();
   const [visibleCount, setVisibleCount] = useState(PRODUCTS_TO_SHOW);
   const [selectedCategory, setSelectedCategory] = useState('All');
+
+  // Load persisted state on mount
+  useEffect(() => {
+    const savedVisibleCount = localStorage.getItem(VISIBLE_COUNT_KEY);
+    const savedCategory = localStorage.getItem(SELECTED_CATEGORY_KEY);
+    
+    if (savedVisibleCount) {
+      setVisibleCount(parseInt(savedVisibleCount, 10));
+    }
+    if (savedCategory) {
+      setSelectedCategory(savedCategory);
+    }
+  }, []);
+
+  useEffect(() => {
+    // Check for referral code in URL
+    const urlParams = new URLSearchParams(window.location.search)
+    const refCode = urlParams.get('ref')
+    
+    if (refCode) {
+      toast({
+        title: "Referral Link Detected!",
+        description: `Use code ${refCode} at checkout for 5% discount`,
+      })
+      
+      // Clean URL
+      const newUrl = window.location.pathname
+      window.history.replaceState({}, document.title, newUrl)
+    }
+  }, [toast])
 
 
   
@@ -81,10 +115,14 @@ export default function Home() {
   const handleCategoryClick = (category: string) => {
     setSelectedCategory(category);
     setVisibleCount(PRODUCTS_TO_SHOW);
+    localStorage.setItem(SELECTED_CATEGORY_KEY, category);
+    localStorage.setItem(VISIBLE_COUNT_KEY, PRODUCTS_TO_SHOW.toString());
   };
   
   const handleViewMore = () => {
-    setVisibleCount(prevCount => prevCount + PRODUCTS_TO_SHOW);
+    const newCount = visibleCount + PRODUCTS_TO_SHOW;
+    setVisibleCount(newCount);
+    localStorage.setItem(VISIBLE_COUNT_KEY, newCount.toString());
   };
 
   if (isLoading) {
@@ -206,6 +244,7 @@ export default function Home() {
                   alt={category.name}
                   width={120}
                   height={120}
+                  loading="lazy"
                   className="w-full h-full object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-105"
                   data-ai-hint={category.dataAiHint}
                 />

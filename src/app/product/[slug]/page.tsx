@@ -372,7 +372,7 @@ function ProductDetailContent() {
             )}
             
             <div className="grid grid-cols-2 gap-4 rounded-lg border p-3">
-              {p.returnPolicy?.eligible && <ProductInfo icon={RotateCw} title={`${p.returnPolicy.duration} Day Return`} subtitle="If defective or wrong item" />}
+              <ProductInfo icon={RotateCw} title="No Returns" subtitle="All sales final - refund only if damaged/undelivered" />
               {p.warranty && <ProductInfo icon={ShieldCheck} title={p.warranty} subtitle="Brand warranty included" />}
             </div>
 

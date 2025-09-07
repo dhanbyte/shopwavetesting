@@ -4,7 +4,6 @@
 import Link from 'next/link'
 import { useEffect, useState, useMemo } from 'react'
 import { IndianRupee, ShoppingCart, Users, Package } from 'lucide-react'
-import { useAdminAuth } from '@/context/AdminAuthContext'
 
 const StatCard = ({ icon: Icon, title, value, color, href }: {
     icon: React.ElementType
@@ -19,8 +18,8 @@ const StatCard = ({ icon: Icon, title, value, color, href }: {
                 <Icon className="h-6 w-6 text-white" />
             </div>
             <div>
-                <div className="text-gray-500 text-sm">{title}</div>
-                <div className="text-2xl font-bold">{value}</div>
+                <div className="text-gray-500 text-xs">{title}</div>
+                <div className="text-lg font-bold">{value}</div>
             </div>
         </div>
     )
@@ -56,7 +55,6 @@ export default function AdminPage() {
         totalRevenue: 0
     })
     const [isLoading, setIsLoading] = useState(true)
-    const { adminUser } = useAdminAuth();
 
     useEffect(() => {
         fetchDashboardStats()
@@ -83,25 +81,6 @@ export default function AdminPage() {
         }
     }
 
-
-
-    if (!adminUser) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <h1 className="text-2xl font-bold text-gray-900 mb-4">Unauthorized Access</h1>
-                    <p className="text-gray-600 mb-4">Please login as admin to access this page.</p>
-                    <Link 
-                        href="/admin/login" 
-                        className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
-                    >
-                        Go to Login
-                    </Link>
-                </div>
-            </div>
-        )
-    }
-
     if (isLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
@@ -123,27 +102,27 @@ export default function AdminPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                     <StatCard
                         icon={IndianRupee}
-                        title="Total Revenue"
+                        title="Revenue"
                         value={`₹${(stats.totalRevenue || 0).toLocaleString()}`}
                         color="bg-green-500"
                     />
                     <StatCard
                         icon={ShoppingCart}
-                        title="Total Orders"
+                        title="Orders"
                         value={stats.totalOrders || 0}
                         color="bg-blue-500"
                         href="/admin/orders"
                     />
                     <StatCard
                         icon={Package}
-                        title="Total Products"
-                        value={`${productCount} (All Categories)`}
+                        title="Products"
+                        value={productCount}
                         color="bg-purple-500"
                         href="/admin/products"
                     />
                     <StatCard
                         icon={Users}
-                        title="Total Customers"
+                        title="Customers"
                         value={stats.totalCustomers || 0}
                         color="bg-orange-500"
                         href="/admin/customers"
@@ -212,7 +191,7 @@ export default function AdminPage() {
                     <h3 className="text-lg font-medium text-blue-900 mb-2">System Information</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                         <div>
-                            <p className="text-blue-700"><strong>Admin User:</strong> {adminUser?.email || 'admin@shopwave.com'}</p>
+                            <p className="text-blue-700"><strong>Admin User:</strong> admin@shopwave.com</p>
                             <p className="text-blue-700"><strong>Last Login:</strong> {new Date().toLocaleDateString()}</p>
                         </div>
                         <div>

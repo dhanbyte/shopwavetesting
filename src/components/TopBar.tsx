@@ -17,7 +17,7 @@ export default function TopBar() {
   const { items } = useCart();
   const { ids: wishlistIds, hasNewItem: hasNewWishlistItem } = useWishlist();
   const { hasNewOrder } = useOrders();
-  const cartItemCount = items.reduce((acc, item) => acc + item.qty, 0);
+  const cartItemCount = Array.isArray(items) ? items.reduce((acc, item) => acc + item.qty, 0) : 0;
   const searchParams = useSearchParams();
   const currentCategory = searchParams.get('category');
 

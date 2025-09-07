@@ -28,7 +28,8 @@ export default function AddressManager({ onBack }: { onBack: () => void }) {
   const handleSaveAddress = async (addr: Omit<Address, 'id'>) => {
     if (user) {
       try {
-        await save(user.id, { ...editingAddress, ...addr });
+        const addressToSave = editingAddress ? { ...editingAddress, ...addr } : addr;
+        await save(user.id, addressToSave);
         setShowForm(false);
         setEditingAddress(undefined);
       } catch (error) {

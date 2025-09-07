@@ -42,10 +42,8 @@ export const useProductStore = create<ProductState>()((set, get) => ({
       set({ products: allProducts, isLoading: false, initialized: true });
       return;
       
-
-      
     } catch (error) {
-      console.error("Error fetching products:", error);
+      console.error("Error loading products:", error);
       // Fallback to sample data if all APIs fail
       set({ products: ALL_SAMPLE_PRODUCTS, isLoading: false, initialized: true });
     }

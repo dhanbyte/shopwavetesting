@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     question: "What is your return policy?",
-    answer: "We offer a 7-day return policy for most items. Please check our detailed Return Policy page for more information on eligible products and procedures.",
+    answer: "All sales are final - no returns or exchanges. Refunds are only available if the product is not delivered, arrives damaged, or is completely wrong. Please review your order carefully before purchasing.",
   },
   {
     question: "How long does delivery take?",

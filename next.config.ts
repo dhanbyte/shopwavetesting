@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
       allowedOrigins: ['localhost:3000', '*.vercel.app']
     }
   },
+  webpack: (config, { dev }) => {
+    if (dev) {
+      config.watchOptions = {
+        poll: 1000,
+        aggregateTimeout: 300,
+      }
+    }
+    return config
+  },
   images: {
     remotePatterns: [
       {
@@ -31,6 +40,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'via.placeholder.com'
+      },
+      {
+        protocol: 'https',
+        hostname: 'ashramestore.com'
       }
     ]
   },

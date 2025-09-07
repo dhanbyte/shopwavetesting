@@ -18,8 +18,21 @@ export interface ReferralReward {
   refereeId: string
   orderId: string
   rewardAmount: number
+  coins: number
   status: 'pending' | 'completed' | 'cancelled'
   createdAt: string
+}
+
+export interface ReferralStats {
+  totalReferrals: number
+  totalSignups: number
+  totalEarnings: number
+  totalCoins: number
+  usedCoins: number
+  availableCoins: number
+  activeReferralCodes: number
+  referralHistory: ReferralReward[]
+  signupHistory: any[]
 }
 
 export class ReferralService {
@@ -105,7 +118,7 @@ export class ReferralService {
     }
   }
 
-  // Apply referral code and calculate discount (5% on Tech products only)
+  // Apply referral code and calculate discount (₹5 flat discount on home products and other categories, excluding Ayurvedic)
   async applyReferralCode(code: string, cartItems: any[]): Promise<{
     isValid: boolean
     discountAmount: number
@@ -118,15 +131,18 @@ export class ReferralService {
         return { isValid: false, discountAmount: 0 }
       }
 
-      // Calculate discount only on Tech products (5%)
-      const techProductsTotal = cartItems.reduce((total, item) => {
-        if (item.category === 'Tech') {
-          return total + (item.price * item.qty)
-        }
-        return total
-      }, 0)
+      // Import product store to get product details
+      const { useProductStore } = await import('./productStore')
+      const products = useProductStore.getState().products
       
-      const discountAmount = Math.floor(techProductsTotal * 0.05) // 5% on Tech products only
+      // Check if cart has eligible products (Home or other categories, excluding Ayurvedic)
+      const hasEligibleProducts = cartItems.some(item => {
+        const product = products.find(p => p.id === item.id)
+        return product && product.category !== 'Ayurvedic'
+      })
+      
+      // Give ₹5 flat discount if there are eligible products
+      const discountAmount = hasEligibleProducts ? 5 : 0
       
       return {
         isValid: true,
@@ -146,21 +162,63 @@ export class ReferralService {
     orderId: string, 
     orderAmount: number
   ): Promise<boolean> {
-    return true // Simplified for now
+    try {
+      const response = await fetch('/api/referrals/record', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, refereeId, orderId, orderAmount })
+      })
+      return response.ok
+    } catch (error) {
+      console.error('Error recording referral usage:', error)
+      return false
+    }
   }
 
   // Get referral statistics for a user
-  async getReferralStats(userId: string): Promise<{
-    totalReferrals: number
-    totalEarnings: number
-    activeReferralCodes: number
-  }> {
-    return { totalReferrals: 0, totalEarnings: 0, activeReferralCodes: 0 }
+  async getReferralStats(userId: string): Promise<ReferralStats> {
+    try {
+      const response = await fetch(`/api/referrals/stats?userId=${userId}`)
+      if (response.ok) {
+        return await response.json()
+      }
+    } catch (error) {
+      console.error('Error getting referral stats:', error)
+    }
+    return { 
+      totalReferrals: 0,
+      totalSignups: 0, 
+      totalEarnings: 0, 
+      totalCoins: 0,
+      usedCoins: 0,
+      availableCoins: 0,
+      activeReferralCodes: 0,
+      referralHistory: [],
+      signupHistory: []
+    }
   }
 
-  // Get referral history for a user
-  async getReferralHistory(userId: string): Promise<ReferralReward[]> {
-    return []
+  // Use coins for discount
+  async useCoins(userId: string, coinsToUse: number): Promise<boolean> {
+    try {
+      const response = await fetch('/api/referrals/use-coins', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, coinsToUse })
+      })
+      return response.ok
+    } catch (error) {
+      console.error('Error using coins:', error)
+      return false
+    }
+  }
+
+  // Get share link for referral code
+  getShareLink(code: string): string {
+    if (typeof window !== 'undefined') {
+      return `${window.location.origin}?ref=${code}`
+    }
+    return `https://shopwave.dhanbyte.me?ref=${code}`
   }
 }
 

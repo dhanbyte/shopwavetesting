@@ -40,7 +40,7 @@ export default function AddressForm({ action, initial, onCancel }: { action: (a:
         city: (formData.get('city') as string || '').trim(),
         state: (formData.get('state') as string || '').trim(),
         landmark: (formData.get('landmark') as string || '').trim(),
-        default: initial?.default || true,
+        default: false,
     }
 
     const newErrors: Record<string, string> = {}
@@ -55,14 +55,11 @@ export default function AddressForm({ action, initial, onCancel }: { action: (a:
 
     if (Object.keys(newErrors).length === 0) {
       try {
-        action(a)
+        await action(a)
         toast({
           title: "Address Saved",
           description: "Your address has been saved successfully.",
         })
-        if (formRef.current) {
-          formRef.current.reset()
-        }
       } catch (error) {
         console.error('Address save error:', error)
         toast({

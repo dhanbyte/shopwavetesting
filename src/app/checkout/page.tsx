@@ -81,8 +81,8 @@ export default function Checkout(){
         setReferralValidation({
           isValid: true,
           message: result.discountAmount > 0 
-            ? `Referral code applied! You saved ₹${result.discountAmount} on Tech products`
-            : 'Referral code valid but no Tech products in cart'
+            ? `Referral code applied! You saved ₹${result.discountAmount} on eligible products`
+            : 'Referral code valid but no eligible products in cart (excludes Ayurvedic)'
         })
       } else {
         setReferralDiscount(0)
@@ -103,14 +103,17 @@ export default function Checkout(){
     }
   }
 
-  // Handle referral code input with debounce
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      validateReferralCode(referralCode)
-    }, 500)
-
-    return () => clearTimeout(timer)
-  }, [referralCode, total])
+  const applyReferralCode = async () => {
+    if (!referralCode.trim()) {
+      setReferralValidation(null)
+      setReferralDiscount(0)
+      return
+    }
+    
+    setIsValidatingReferral(true)
+    await validateReferralCode(referralCode.trim())
+    setIsValidatingReferral(false)
+  }
 
   const redirectToWhatsApp = (order: Order) => {
     const adminPhoneNumber = "919638883833"; // Your WhatsApp number
@@ -152,38 +155,85 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
   };
 
   const handleSuccessfulPayment = async () => {
-    const addr = addresses.find(a => a.default) || addresses[0]
-    if (!addr || !user) {
-      toast({ title: "Error", description: "Could not find address or user to place order.", variant: 'destructive' });
+    console.log('🎉 Processing successful payment...');
+    
+    try {
+      const addr = addresses.find(a => a.default) || addresses[0]
+      if (!addr || !user) {
+        console.log('❌ Missing address or user data');
+        toast({ title: "Error", description: "Missing order information", variant: 'destructive' });
+        setIsProcessing(false);
+        return;
+      }
+      
+      console.log('📝 Creating order for user:', user.id);
+      const newOrder = await placeOrder(
+        user.id, 
+        items, 
+        addr, 
+        finalTotal, 
+        paymentMethod as any, 
+        referralCode.trim() || undefined
+      )
+      
+      console.log('✅ Order created:', newOrder.id);
+      
+      // Record referral usage if referral code was used
+      if (referralCode.trim()) {
+        console.log('🎁 Recording referral usage:', referralCode.trim());
+        await referralService.recordReferralUsage(
+          referralCode.trim(),
+          user.id,
+          newOrder.id,
+          finalTotal
+        )
+      }
+      
+      console.log('🛒 Clearing cart...');
+      await clearCartFromDB(user.id);
+      
+      console.log('✅ Order process completed successfully');
+      toast({ 
+        title: "🎉 Order Placed Successfully!", 
+        description: `Order #${newOrder.id} confirmed. Redirecting to your profile...` 
+      });
+      
+      // Redirect to profile page after a short delay
+      setTimeout(() => {
+        console.log('🔄 Redirecting to profile page...');
+        router.push('/account');
+      }, 2000);
+      
+    } catch (error) {
+      console.error('💥 Order placement failed:', error);
+      toast({ 
+        title: "Order Failed", 
+        description: "Payment successful but order creation failed. Contact support.", 
+        variant: 'destructive' 
+      });
       setIsProcessing(false);
-      return;
     }
-    const newOrder = await placeOrder(
-      user.id, 
-      items, 
-      addr, 
-      finalTotal, 
-      paymentMethod as any, 
-      referralCode.trim() || undefined
-    )
-    
-    await clearCartFromDB(user.id);
-    
-    toast({ title: "Order Placed!", description: "Your order has been placed successfully!" });
-    router.push('/orders');
   }
 
   const handleOnlinePayment = async () => {
+    console.log('🚀 Payment initiated by user');
     setIsProcessing(true);
+    
     const addr = addresses.find(a => a.default) || addresses[0]
     if (!addr) {
+      console.log('❌ No address found');
       toast({ title: "Error", description: "Please add and select a delivery address.", variant: 'destructive' });
       setShowForm(true);
       setIsProcessing(false);
       return;
     }
 
+    console.log('💰 Payment amount:', finalTotal);
+    console.log('📦 Items:', items.length);
+    console.log('🏠 Address:', addr.fullName);
+
     try {
+      console.log('🔄 Creating Razorpay order...');
       const res = await fetch('/api/razorpay', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -191,12 +241,13 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
       });
 
       const data = await res.json();
+      console.log('📋 Razorpay response:', data);
 
       if (!res.ok) {
-        // Show a user-friendly toast for known configuration issues or other API errors.
-        const errorMessage = data.error || 'An unknown error occurred with the payment gateway.';
+        console.log('❌ Razorpay order creation failed:', data.error);
+        const errorMessage = data.error || 'Payment gateway error';
         const displayMessage = errorMessage.includes("configured") 
-          ? "Payment gateway is not set up correctly. Please contact support or try again later."
+          ? "Payment gateway not configured. Contact support."
           : errorMessage;
         
         toast({ title: "Payment Error", description: displayMessage, variant: 'destructive' });
@@ -205,6 +256,7 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
       }
       
       const { order } = data;
+      console.log('✅ Razorpay order created:', order.id);
 
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
@@ -214,6 +266,8 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
         description: 'E-Commerce Transaction',
         order_id: order.id,
         handler: function (response: any) {
+          console.log('✅ Payment SUCCESS:', response.razorpay_payment_id);
+          console.log('📝 Creating order in database...');
           handleSuccessfulPayment();
         },
         prefill: {
@@ -225,23 +279,34 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
         },
         theme: {
           color: '#3b82f6'
+        },
+        modal: {
+          ondismiss: function() {
+            console.log('❌ Payment modal dismissed by user');
+            setIsProcessing(false);
+          }
         }
       };
 
+      console.log('🎯 Opening Razorpay modal...');
       const rzp = new (window as any).Razorpay(options);
+      
       rzp.on('payment.failed', function (response: any) {
-        toast({ title: "Payment Failed", description: response.error.description, variant: 'destructive' });
+        console.log('❌ Payment FAILED:', response.error);
+        toast({ 
+          title: "Payment Failed", 
+          description: response.error.description || 'Payment was not successful', 
+          variant: 'destructive' 
+        });
         setIsProcessing(false);
       });
+      
       rzp.open();
 
     } catch (error) {
-      console.error(error);
-      const errorMessage = error instanceof Error ? error.message : "Could not initiate payment. Please try again.";
-      const displayMessage = errorMessage.includes("Amount must be at least")
-        ? "Order total must be at least ₹1 to proceed with online payment."
-        : errorMessage;
-      toast({ title: "Error", description: displayMessage, variant: 'destructive' });
+      console.error('💥 Payment error:', error);
+      const errorMessage = error instanceof Error ? error.message : "Payment initiation failed";
+      toast({ title: "Error", description: errorMessage, variant: 'destructive' });
       setIsProcessing(false);
     }
   }
@@ -260,9 +325,23 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
 
   const handleSaveAddress = async (addr: Omit<Address, 'id'>) => {
     if (user) {
-      await save(user.id, { ...editingAddress, ...addr });
-      setShowForm(false);
-      setEditingAddress(undefined);
+      try {
+        const addressToSave = editingAddress ? { ...editingAddress, ...addr } : addr;
+        await save(user.id, addressToSave);
+        setShowForm(false);
+        setEditingAddress(undefined);
+        toast({
+          title: "Address Saved",
+          description: "Your delivery address has been saved successfully.",
+        });
+      } catch (error) {
+        console.error('Failed to save address:', error);
+        toast({
+          title: "Error",
+          description: "Failed to save address. Please try again.",
+          variant: "destructive"
+        });
+      }
     }
   }
 
@@ -301,7 +380,7 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
             ) : (
               <div className="mt-3">
                 <AddressForm 
-                  onSubmit={handleSaveAddress}
+                  action={handleSaveAddress}
                   initial={editingAddress} 
                   onCancel={() => { if(addresses.length > 0) { setShowForm(false); setEditingAddress(undefined); } }} 
                 />
@@ -366,19 +445,22 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
               <Tag className="h-4 w-4 text-gray-500" />
               <span className="text-sm font-medium">Have a referral code?</span>
             </div>
-            <div className="relative">
+            <div className="flex gap-2">
               <input
                 type="text"
                 placeholder="Enter referral code"
                 value={referralCode}
                 onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
-              {isValidatingReferral && (
-                <div className="absolute right-3 top-2.5">
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-brand border-t-transparent"></div>
-                </div>
-              )}
+              <Button
+                onClick={applyReferralCode}
+                disabled={isValidatingReferral || !referralCode.trim()}
+                size="sm"
+                variant="outline"
+              >
+                {isValidatingReferral ? 'Checking...' : 'Apply'}
+              </Button>
             </div>
             
             {referralValidation && (
@@ -437,7 +519,14 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
               className="mt-4 w-full" 
               disabled={isProcessing || addresses.length === 0}
           >
-              {isProcessing ? 'Processing...' : `Pay ₹${finalTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+              {isProcessing ? (
+                <div className="flex items-center gap-2">
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
+                  Processing Payment...
+                </div>
+              ) : (
+                `Pay ₹${finalTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+              )}
           </Button>
           
           <Button variant="link" asChild className="mt-2 w-full">

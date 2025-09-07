@@ -78,7 +78,7 @@ export default function ProductCard({ p, product, suggest }: { p?: Product; prod
       <div className="flex-grow flex flex-col pt-2 px-1">
         <Link href={`/product/${productData.slug}`} className="flex-grow">
           <div className="line-clamp-2 h-9 text-sm font-medium">{productData.name}</div>
-          <RatingStars value={productData.ratings?.average ?? 0} />
+          <RatingStars value={productData.ratings?.average || 0} />
           <div className="mt-1">
             <PriceTag original={productData.price.original} discounted={productData.price.discounted} />
           </div>

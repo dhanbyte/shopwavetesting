@@ -7,33 +7,31 @@ export async function GET(request: NextRequest) {
     const code = searchParams.get('code')
     
     if (!code) {
-      return NextResponse.json({ error: 'Code is required' }, { status: 400 })
+      return NextResponse.json({ error: 'Code required' }, { status: 400 })
     }
     
     const db = await getDatabase()
     
-    // Search for referral code in all users' referral data
-    const allReferralData = await db.collection('user_data')
-      .find({ type: 'referrals' })
-      .toArray()
+    // Find referral code in all users' referral data
+    const allReferrals = await db.collection('user_data').find({ type: 'referrals' }).toArray()
     
-    for (const userData of allReferralData) {
-      if (userData.data && Array.isArray(userData.data)) {
-        const referralCode = userData.data.find(ref => 
-          ref.code === code && 
-          ref.isActive && 
-          ref.currentUses < ref.maxUses
-        )
-        
-        if (referralCode) {
-          return NextResponse.json({ data: referralCode })
-        }
+    let foundCode = null
+    for (const userReferrals of allReferrals) {
+      const codes = userReferrals.data || []
+      const matchingCode = codes.find((c: any) => c.code === code && c.isActive)
+      if (matchingCode) {
+        foundCode = matchingCode
+        break
       }
     }
     
-    return NextResponse.json({ error: 'Invalid or expired referral code' }, { status: 404 })
+    if (!foundCode) {
+      return NextResponse.json({ error: 'Invalid code' }, { status: 404 })
+    }
+    
+    return NextResponse.json({ data: foundCode })
   } catch (error) {
     console.error('Error validating referral code:', error)
-    return NextResponse.json({ error: 'Failed to validate referral code' }, { status: 500 })
+    return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }
 }

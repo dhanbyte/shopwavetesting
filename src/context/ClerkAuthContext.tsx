@@ -75,25 +75,55 @@ export const ClerkAuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }
 
+  const trackReferralSignup = async (referralCode: string, newUserId: string) => {
+    try {
+      await fetch('/api/referrals/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ referralCode, newUserId })
+      })
+    } catch (error) {
+      console.error('Error tracking referral signup:', error)
+    }
+  }
+
   useEffect(() => {
-    if (isLoaded) {
-      if (clerkUser) {
-        const customUser: CustomUser = {
-          id: clerkUser.id,
-          email: clerkUser.primaryEmailAddress?.emailAddress,
-          fullName: clerkUser.fullName || '',
-          createdAt: clerkUser.createdAt ? new Date(clerkUser.createdAt).getTime() : Date.now(),
+    try {
+      if (isLoaded) {
+        if (clerkUser) {
+          const customUser: CustomUser = {
+            id: clerkUser.id,
+            email: clerkUser.primaryEmailAddress?.emailAddress,
+            fullName: clerkUser.fullName || '',
+            createdAt: clerkUser.createdAt ? new Date(clerkUser.createdAt).getTime() : Date.now(),
+          }
+          setUser(customUser)
+          // Force re-initialization of stores to sync from database
+          setTimeout(() => {
+            initializeStoresForUser(customUser.id)
+          }, 100)
+          saveUserToDatabase(customUser)
+          
+          // Check for referral code in URL and track signup (client-side only)
+          if (typeof window !== 'undefined') {
+            try {
+              const urlParams = new URLSearchParams(window.location.search)
+              const referralCode = urlParams.get('ref')
+              if (referralCode) {
+                trackReferralSignup(referralCode, customUser.id)
+              }
+            } catch (urlError) {
+              console.warn('Error processing referral code:', urlError)
+            }
+          }
+        } else {
+          setUser(null)
+          clearAllStores()
         }
-        setUser(customUser)
-        // Force re-initialization of stores to sync from database
-        setTimeout(() => {
-          initializeStoresForUser(customUser.id)
-        }, 100)
-        saveUserToDatabase(customUser)
-      } else {
-        setUser(null)
-        clearAllStores()
+        setLoading(false)
       }
+    } catch (error) {
+      console.error('Auth context error:', error)
       setLoading(false)
     }
   }, [clerkUser, isLoaded])

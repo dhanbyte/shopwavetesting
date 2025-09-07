@@ -59,7 +59,12 @@ export default function AdminCustomersPage() {
                 fetch(`/api/user-data?userId=${customerId}&type=addresses`).then(r => r.json()),
                 fetch(`/api/user-data?userId=${customerId}&type=orders`).then(r => r.json())
             ])
-            setCustomerDetails({ cart, wishlist, addresses, orders })
+            setCustomerDetails({ 
+                cart: Array.isArray(cart) ? cart : [], 
+                wishlist: Array.isArray(wishlist) ? wishlist : [], 
+                addresses: Array.isArray(addresses) ? addresses : [], 
+                orders: Array.isArray(orders) ? orders : [] 
+            })
         } catch (error) {
             console.error('Error fetching customer details:', error)
         } finally {
@@ -110,25 +115,25 @@ export default function AdminCustomersPage() {
                                     <td className="p-3">{customer.email || 'N/A'}</td>
                                     <td className="p-3 text-center">
                                         <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">
-                                            {customer.cart}
+                                            {typeof customer.cart === 'object' ? customer.cart.count : customer.cart || 0}
                                         </span>
                                     </td>
                                     <td className="p-3 text-center">
                                         <span className="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">
-                                            {customer.wishlist}
+                                            {typeof customer.wishlist === 'object' ? customer.wishlist.count : customer.wishlist || 0}
                                         </span>
                                     </td>
                                     <td className="p-3 text-center">
                                         <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">
-                                            {customer.addresses}
+                                            {typeof customer.addresses === 'object' ? customer.addresses.count : customer.addresses || 0}
                                         </span>
                                     </td>
                                     <td className="p-3 text-center">
                                         <span className="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">
-                                            {customer.orders}
+                                            {typeof customer.orders === 'object' ? customer.orders.count : customer.orders || 0}
                                         </span>
                                     </td>
-                                    <td className="p-3 font-medium">₹{customer.totalSpent.toLocaleString()}</td>
+                                    <td className="p-3 font-medium">₹{(typeof customer.orders === 'object' ? customer.orders.totalSpent : customer.totalSpent || 0).toLocaleString()}</td>
                                     <td className="p-3">{new Date(customer.createdAt).toLocaleDateString('en-IN')}</td>
                                 </tr>
                             ))}
@@ -170,7 +175,7 @@ export default function AdminCustomersPage() {
                                     <div className="space-y-2 max-h-40 overflow-y-auto">
                                         {customerDetails.cart.map((item, i) => (
                                             <div key={i} className="text-sm border-b pb-1">
-                                                {item.name} - Qty: {item.quantity} - ₹{item.price}
+                                                {typeof item === 'object' && item.name ? item.name : 'Unknown Item'} - Qty: {typeof item === 'object' ? (item.qty || item.quantity || 1) : 1} - ₹{typeof item === 'object' && item.price ? item.price : 0}
                                             </div>
                                         ))}
                                         {customerDetails.cart.length === 0 && <p className="text-gray-500 text-sm">No items in cart</p>}
@@ -183,7 +188,7 @@ export default function AdminCustomersPage() {
                                     <div className="space-y-2 max-h-40 overflow-y-auto">
                                         {customerDetails.wishlist.map((item, i) => (
                                             <div key={i} className="text-sm border-b pb-1">
-                                                {item.name} - ₹{item.price}
+                                                {typeof item === 'object' && item.name ? item.name : 'Unknown Item'} - ₹{typeof item === 'object' && item.price ? item.price : 0}
                                             </div>
                                         ))}
                                         {customerDetails.wishlist.length === 0 && <p className="text-gray-500 text-sm">No wishlist items</p>}
@@ -196,9 +201,9 @@ export default function AdminCustomersPage() {
                                     <div className="space-y-2 max-h-40 overflow-y-auto">
                                         {customerDetails.addresses.map((addr, i) => (
                                             <div key={i} className="text-sm border-b pb-2">
-                                                <div className="font-medium">{addr.name}</div>
-                                                <div>{addr.street}, {addr.city} - {addr.pincode}</div>
-                                                <div>{addr.phone}</div>
+                                                <div className="font-medium">{typeof addr === 'object' && addr.name ? addr.name : addr.fullName || 'Unknown Name'}</div>
+                                                <div>{typeof addr === 'object' ? `${addr.street || addr.line1 || ''}, ${addr.city || ''} - ${addr.pincode || ''}` : 'Address not available'}</div>
+                                                <div>{typeof addr === 'object' && addr.phone ? addr.phone : ''}</div>
                                             </div>
                                         ))}
                                         {customerDetails.addresses.length === 0 && <p className="text-gray-500 text-sm">No addresses saved</p>}
@@ -211,10 +216,10 @@ export default function AdminCustomersPage() {
                                     <div className="space-y-2 max-h-40 overflow-y-auto">
                                         {customerDetails.orders.map((order, i) => (
                                             <div key={i} className="text-sm border-b pb-2">
-                                                <div className="font-medium">Order #{order.id?.slice(-6) || i+1}</div>
-                                                <div>₹{order.total} - {order.status}</div>
+                                                <div className="font-medium">Order #{typeof order === 'object' && order.id ? order.id.slice(-6) : i+1}</div>
+                                                <div>₹{typeof order === 'object' && order.total ? order.total : 0} - {typeof order === 'object' && order.status ? order.status : 'Unknown'}</div>
                                                 <div className="text-xs text-gray-500">
-                                                    {new Date(order.createdAt).toLocaleDateString()}
+                                                    {typeof order === 'object' && order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'Date not available'}
                                                 </div>
                                             </div>
                                         ))}
