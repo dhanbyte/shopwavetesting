@@ -143,7 +143,8 @@ export default function Home() {
               "@context": "https://schema.org",
               "@type": "Store",
               "name": "ShopWave",
-              "description": "Premium online shopping for tech accessories, home essentials & ayurvedic products",
+              "alternateName": "Shop Wave",
+              "description": "ShopWave - India's #1 online shopping destination! Cheapest prices guaranteed, free delivery, 50% off deals on tech accessories, home essentials & ayurvedic products across India.",
               "url": "https://shopwave.dhanbyte.me",
               "telephone": "+91-91574-99884",
               "address": {

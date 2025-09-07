@@ -1,7 +1,12 @@
-
+'use client'
+import { useState, useEffect } from 'react'
 import type { Product } from '@/lib/types'
 import RatingStars from './RatingStars'
 import Image from 'next/image'
+import { Button } from './ui/button'
+import { useAuth } from '@/context/ClerkAuthContext'
+import { useToast } from '@/hooks/use-toast'
+import { Star } from 'lucide-react'
 
 const mockReviews = [
     {
@@ -39,6 +44,71 @@ const mockReviews = [
 ]
 
 export default function CustomerReviews({ product }: { product: Product }) {
+    const { user } = useAuth()
+    const { toast } = useToast()
+    const [reviews, setReviews] = useState(mockReviews)
+    const [showForm, setShowForm] = useState(false)
+    const [rating, setRating] = useState(0)
+    const [title, setTitle] = useState('')
+    const [body, setBody] = useState('')
+    const [loading, setLoading] = useState(false)
+
+    useEffect(() => {
+        fetchReviews()
+    }, [product.id])
+
+    const fetchReviews = async () => {
+        try {
+            const response = await fetch(`/api/reviews?productId=${product.id}`)
+            if (response.ok) {
+                const data = await response.json()
+                setReviews([...data, ...mockReviews])
+            }
+        } catch (error) {
+            console.error('Error fetching reviews:', error)
+        }
+    }
+
+    const submitReview = async () => {
+        if (!user) {
+            toast({ title: "Login Required", description: "Please login to write a review", variant: "destructive" })
+            return
+        }
+        if (!rating || !title || !body) {
+            toast({ title: "Missing Information", description: "Please fill all fields", variant: "destructive" })
+            return
+        }
+
+        setLoading(true)
+        try {
+            const response = await fetch('/api/reviews', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    productId: product.id,
+                    userId: user.id,
+                    userName: user.fullName || user.email?.split('@')[0] || 'Anonymous',
+                    rating,
+                    title,
+                    body
+                })
+            })
+
+            if (response.ok) {
+                toast({ title: "Review Submitted!", description: "Thank you for your review" })
+                setShowForm(false)
+                setRating(0)
+                setTitle('')
+                setBody('')
+                fetchReviews()
+            }
+        } catch (error) {
+            toast({ title: "Error", description: "Failed to submit review", variant: "destructive" })
+        } finally {
+            setLoading(false)
+        }
+    }
+
     return (
         <div>
             <h2 className="text-2xl font-bold mb-4 text-center">Customer Reviews</h2>
@@ -54,8 +124,65 @@ export default function CustomerReviews({ product }: { product: Product }) {
                         <div className="text-sm text-center text-gray-400">Rating breakdown unavailable</div>
                     </div>
                 </div>
+                
+                <div className="mt-6 border-t pt-6">
+                    <div className="text-center mb-4">
+                        <h3 className="text-lg font-semibold mb-2">Share Your Experience</h3>
+                        <p className="text-sm text-gray-600">Help others by writing a review</p>
+                    </div>
+                    {!showForm ? (
+                        <div className="text-center">
+                            <Button onClick={() => setShowForm(true)} className="bg-brand hover:bg-brand/90 text-white px-8 py-3 text-lg font-semibold">
+                                ✍️ Write a Review
+                            </Button>
+                        </div>
+                    ) : (
+                        <div className="bg-gray-50 p-6 rounded-lg space-y-4">
+                            <h3 className="text-xl font-bold text-center">Write Your Review</h3>
+                            <div className="text-center">
+                                <label className="block text-sm font-medium mb-3">Rate this product</label>
+                                <div className="flex justify-center gap-2">
+                                    {[1,2,3,4,5].map(star => (
+                                        <button key={star} onClick={() => setRating(star)} className="p-2 hover:scale-110 transition-transform">
+                                            <Star className={`h-8 w-8 ${star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300 hover:text-yellow-200'}`} />
+                                        </button>
+                                    ))}
+                                </div>
+                                {rating > 0 && <p className="text-sm text-gray-600 mt-2">{rating} star{rating > 1 ? 's' : ''} selected</p>}
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-2">Title</label>
+                                <input 
+                                    value={title} 
+                                    onChange={(e) => setTitle(e.target.value)}
+                                    className="w-full border rounded-lg px-3 py-2" 
+                                    placeholder="Review title" 
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-2">Review</label>
+                                <textarea 
+                                    value={body} 
+                                    onChange={(e) => setBody(e.target.value)}
+                                    className="w-full border rounded-lg px-3 py-2" 
+                                    rows={4} 
+                                    placeholder="Write your review..." 
+                                />
+                            </div>
+                            <div className="flex gap-3 justify-center">
+                                <Button onClick={submitReview} disabled={loading} className="bg-brand hover:bg-brand/90 px-8 py-2">
+                                    {loading ? 'Submitting...' : '✓ Submit Review'}
+                                </Button>
+                                <Button variant="outline" onClick={() => setShowForm(false)} className="px-6">
+                                    Cancel
+                                </Button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+                
                 <div className="mt-6 space-y-6">
-                    {mockReviews.map((review, index) => (
+                    {reviews.map((review, index) => (
                         <div key={index} className="border-t pt-4">
                             <div className="flex items-center gap-2">
                                 <RatingStars value={review.rating} />

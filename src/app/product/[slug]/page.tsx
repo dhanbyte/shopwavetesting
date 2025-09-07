@@ -199,13 +199,13 @@ function ProductDetailContent() {
   return (
     <>
       <Head>
-        <title>{p.name} - Buy Online at Best Price | ShopWave</title>
-        <meta name="description" content={`Buy ${p.name} by ${p.brand} online at best price ₹${price}. ${p.shortDescription || p.description.substring(0, 150)}. Free shipping, easy returns, secure payment.`} />
+        <title>{p.name} - ShopWave | Cheapest Price India | Free Delivery | Best Deals</title>
+        <meta name="description" content={`${p.name} by ${p.brand} at cheapest price ₹${price} on ShopWave! ${p.shortDescription || p.description.substring(0, 100)}. Free delivery, best deals India!`} />
         <meta name="keywords" content={generateKeywords(p)} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         
         {/* Open Graph */}
-        <meta property="og:title" content={`${p.name} - Buy Online at ShopWave`} />
+        <meta property="og:title" content={`${p.name} - ShopWave`} />
         <meta property="og:description" content={`Buy ${p.name} by ${p.brand} at ₹${price}. ${p.shortDescription || p.description.substring(0, 150)}`} />
         <meta property="og:image" content={p.image} />
         <meta property="og:image:width" content="800" />
@@ -371,10 +371,11 @@ function ProductDetailContent() {
               </div>
             )}
             
-            <div className="grid grid-cols-2 gap-4 rounded-lg border p-3">
-              <ProductInfo icon={RotateCw} title="No Returns" subtitle="All sales final - refund only if damaged/undelivered" />
-              {p.warranty && <ProductInfo icon={ShieldCheck} title={p.warranty} subtitle="Brand warranty included" />}
-            </div>
+            {p.warranty && (
+              <div className="rounded-lg border p-3">
+                <ProductInfo icon={ShieldCheck} title={p.warranty} subtitle="Brand warranty included" />
+              </div>
+            )}
 
             {p.specifications && Object.keys(p.specifications).length > 0 && (
               <div>

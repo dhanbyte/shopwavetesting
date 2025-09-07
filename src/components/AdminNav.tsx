@@ -2,13 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { LayoutDashboard, Home, ShoppingCart, Package, Users, LogOut } from 'lucide-react'
+import { LayoutDashboard, Home, ShoppingCart, Package, Users, LogOut, Star } from 'lucide-react'
 
 const navItems = [
   { href: '/admin', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/admin/orders', icon: ShoppingCart, label: 'Orders' },
   { href: '/admin/products', icon: Package, label: 'Products' },
   { href: '/admin/customers', icon: Users, label: 'Customers' },
+  { href: '/admin/reviews', icon: Star, label: 'Reviews' },
 ]
 
 export default function AdminNav() {

@@ -1,114 +1,79 @@
 import { MetadataRoute } from 'next'
-import { TECH_PRODUCTS } from '@/lib/data/tech'
-import { HOME_PRODUCTS } from '@/lib/data/home'
-import { AYURVEDIC_PRODUCTS } from '@/lib/data/ayurvedic'
+import { getAllProducts } from '@/lib/data/allProducts'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://shopwave.dhanbyte.me'
+  const products = getAllProducts()
   
-  // Static pages
   const staticPages = [
     {
       url: baseUrl,
       lastModified: new Date(),
-      changeFrequency: 'daily' as const,
+      changeFrequency: 'daily',
       priority: 1,
     },
     {
       url: `${baseUrl}/search`,
       lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/search?sort=popular`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
+      changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/search?category=Tech`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'daily',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/search?category=Home`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'daily',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/search?category=Ayurvedic`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'daily',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/search?category=Pooja`,
+      url: `${baseUrl}/cart`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/search?category=Food%20%26%20Drinks`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    // Subcategory pages
-    {
-      url: `${baseUrl}/search?category=Home&subcategory=Kitchenware`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/search?category=Home&subcategory=Bathroom-Accessories`,
+      url: `${baseUrl}/wishlist`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/search?category=Tech&subcategory=Accessories`,
+      url: `${baseUrl}/account`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    },
-    // Search queries
-    {
-      url: `${baseUrl}/search?q=mobile`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
-      url: `${baseUrl}/search?q=fan`,
+      url: `${baseUrl}/return-policy`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
+      changeFrequency: 'monthly',
+      priority: 0.5,
     },
     {
-      url: `${baseUrl}/search?q=kitchen`,
+      url: `${baseUrl}/faq`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
+      changeFrequency: 'monthly',
+      priority: 0.5,
     },
   ]
-
-  // Product pages
-  const allProducts = [
-    ...TECH_PRODUCTS,
-    ...HOME_PRODUCTS,
-    ...AYURVEDIC_PRODUCTS,
-  ]
-
-  const productPages = allProducts.map((product) => ({
+  
+  const productPages = products.map(product => ({
     url: `${baseUrl}/product/${product.slug}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
-    priority: 0.7,
+    priority: 0.8,
   }))
-
+  
   return [...staticPages, ...productPages]
 }
