@@ -695,6 +695,46 @@ export const TECH_PRODUCTS: Product[] = [
   taxPercent: 18,
   sku: '15045_portable_7led_flashlight_1pc',
   specifications: { 'Country of Origin': 'China', 'Dimensions': '15cm x 10cm x 7cm', 'Weight': '181g' }
+},
+{
+  "id": "P_HAIR_A_385",
+  "slug": "2in1-hair-straightener-curler-machine-women",
+  "name": "2 in 1 Hair Straightener and Curler Machine For Women | Curl & Straight Hair Iron",
+  "brand": "Calm & Curl",
+  "category": "Hair",
+  "subcategory": "Accessories",
+  "price": {
+    "original": 684,
+    "discounted": 181,
+    "currency": "₹"
+  },
+  "quantity": 100,
+  "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/4_bb16746a-bfad-43b2-93c6-e795a83b3a53.webp",
+  "extraImages": [
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/nova_5_82e5bfab-cf51-454d-a508-591952560df0.webp",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/3_11638eca-6c3d-4443-8716-5179aaf2387a.webp",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/0385.webp",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/2_3d9c0426-d7a1-45ad-99d7-c6e7af88393c.webp",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/5_1a8c6778-f327-4e2e-b2f9-4979b71ecc54.webp",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/d42cad75-fffe-40bf-b332-f6d5f2cfeaf7.webp"
+  ],
+  "description": "In 1 the perfect hairstyling accessory - this hair styler will make you look like a diva in minutes. With this hair styler you can get straight, sleek and fine hair or wavy, glossy and bouncy hair. Easy to use ergonomically designed, this advanced hair straightener is extremely easy to use. All you have to do is glide your hair through the Teflon ceramic coated plates. Its 360-degree rotating cord ensures that each and every strand of your hair is styled.",
+  "shortDescription": "2 in 1 Hair Straightener & Curler with ceramic plates and 360° rotating cord.",
+  "features": [
+    "Straightens and curls in one device",
+    "Teflon ceramic coated plates",
+    "360° rotating cord",
+    "Ergonomic easy-to-use design"
+  ],
+  "ratings": {
+    "average": 4.6,
+    "count": 27
+  },
+  "taxPercent": 18,
+  "sku": "0385_hair_straightener",
+  "specifications": {
+    "Country of Origin": "China"
+  }
 }
 
 ];
