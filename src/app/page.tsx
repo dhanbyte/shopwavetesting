@@ -125,6 +125,24 @@ export default function Home() {
     localStorage.setItem(VISIBLE_COUNT_KEY, newCount.toString());
   };
 
+  const showTechSubcategories = () => {
+    const techSubcategories = [
+      { name: 'Mobile Accessories', href: '/search?category=Tech&subcategory=Mobile' },
+      { name: 'Computer Accessories', href: '/search?category=Tech&subcategory=Computer' },
+      { name: 'Audio & Video', href: '/search?category=Tech&subcategory=Audio' },
+      { name: 'Cables & Adapters', href: '/search?category=Tech&subcategory=Cables' },
+      { name: 'Power & Charging', href: '/search?category=Tech&subcategory=Power' },
+      { name: 'All Tech Products', href: '/search?category=Tech' }
+    ];
+    
+    const links = techSubcategories.map(sub => `• ${sub.name}`).join('\n');
+    const choice = prompt(`Choose Tech Category:\n\n${links}\n\nEnter number (1-6):`);
+    
+    if (choice && choice >= '1' && choice <= '6') {
+      window.location.href = techSubcategories[parseInt(choice) - 1].href;
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex justify-center py-10">
@@ -190,13 +208,13 @@ export default function Home() {
 
       <section>
         <div className="grid grid-cols-3 gap-3">
-            <Link href="/search?category=Tech" className="relative block h-24 md:h-48 overflow-hidden rounded-xl group">
+            <div className="relative block h-24 md:h-48 overflow-hidden rounded-xl group cursor-pointer" onClick={() => showTechSubcategories()}>
                 <Image src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=1000&auto=format&fit=crop" alt="Tech" fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="tech gadgets" />
                 <div className="absolute inset-0 bg-black/40"></div>
                 <div className="absolute inset-0 flex items-center justify-center p-2">
                     <h3 className="text-md font-bold text-white text-center">Tech Accessories</h3>
                 </div>
-            </Link>
+            </div>
             <Link href="/search?category=Home" className="relative block h-24 md:h-48 overflow-hidden rounded-xl group">
                 <Image src="https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=1000&auto=format&fit=crop" alt="Home" fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="modern living room" />
                 <div className="absolute inset-0 bg-black/40"></div>
