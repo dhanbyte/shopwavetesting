@@ -285,7 +285,8 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
         amount: order.amount,
         currency: order.currency,
         name: 'ShopWave',
-        description: 'E-Commerce Transaction',
+        description: 'Online Shopping Payment',
+        image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/shopwave-logo.png',
         order_id: order.id,
         handler: function (response: any) {
           console.log('✅ Payment SUCCESS:', response.razorpay_payment_id);
@@ -295,9 +296,11 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
         prefill: {
           name: addr.fullName,
           contact: addr.phone,
+          email: user?.emailAddresses?.[0]?.emailAddress || '',
         },
         notes: {
           address: `${addr.line1}, ${addr.city}`,
+          customer_id: user?.id || '',
         },
         theme: {
           color: '#3b82f6'
@@ -306,6 +309,32 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
           ondismiss: function() {
             console.log('❌ Payment modal dismissed by user');
             setIsProcessing(false);
+          }
+        },
+        config: {
+          display: {
+            blocks: {
+              banks: {
+                name: 'Pay using Net Banking',
+                instruments: [
+                  {
+                    method: 'netbanking'
+                  }
+                ]
+              },
+              utib: {
+                name: 'Pay using UPI',
+                instruments: [
+                  {
+                    method: 'upi'
+                  }
+                ]
+              }
+            },
+            sequence: ['block.utib', 'block.banks'],
+            preferences: {
+              show_default_blocks: true
+            }
           }
         }
       };
