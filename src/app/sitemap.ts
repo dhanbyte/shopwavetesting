@@ -1,11 +1,9 @@
 import { MetadataRoute } from 'next'
-import { getAllProducts } from '@/lib/data/allProducts'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://shopwave.dhanbyte.me'
-  const products = getAllProducts()
   
-  const staticPages = [
+  return [
     {
       url: baseUrl,
       lastModified: new Date(),
@@ -67,13 +65,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
   ]
-  
-  const productPages = products.map(product => ({
-    url: `${baseUrl}/product/${product.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }))
-  
-  return [...staticPages, ...productPages]
 }
