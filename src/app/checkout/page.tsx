@@ -25,7 +25,7 @@ const paymentOptions = [
 
 export default function Checkout(){
   const { user, loading: authLoading } = useAuth()
-  const { items, subtotal, totalShipping, totalTax, total, clearCartFromDB } = useCart()
+  const { items, subtotal, totalDiscount, totalShipping, totalTax, total, clearCartFromDB } = useCart()
   const { addresses, save, setDefault } = useAddressBook()
   const { placeOrder } = useOrders()
   const router = useRouter()
@@ -187,6 +187,28 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
           newOrder.id,
           finalTotal
         )
+      }
+      
+      // Track influencer conversion if referral from influencer
+      const influencerRef = sessionStorage.getItem('influencerRef')
+      if (influencerRef) {
+        console.log('📊 Recording influencer conversion:', influencerRef);
+        try {
+          await fetch('/api/referrals/record', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              influencerId: influencerRef,
+              productId: items[0]?.id, // First product for tracking
+              action: 'conversion',
+              orderAmount: finalTotal,
+              orderId: newOrder.id
+            })
+          })
+          sessionStorage.removeItem('influencerRef')
+        } catch (error) {
+          console.error('Failed to track influencer conversion:', error)
+        }
       }
       
       console.log('🛒 Clearing cart...');
@@ -426,8 +448,18 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
           </div>
           <div className="mt-4 space-y-2 border-t pt-4 text-sm">
             <div className="flex justify-between">
-              <span>Subtotal</span>
+              <span>Subtotal (MRP)</span>
               <span>₹{subtotal.toLocaleString('en-IN')}</span>
+            </div>
+            {totalDiscount > 0 && (
+              <div className="flex justify-between text-green-600">
+                <span>Discount</span>
+                <span>-₹{totalDiscount.toLocaleString('en-IN')}</span>
+              </div>
+            )}
+            <div className="flex justify-between font-medium">
+              <span>Item Total</span>
+              <span>₹{(subtotal - totalDiscount).toLocaleString('en-IN')}</span>
             </div>
              <div className="flex justify-between">
                   <span>Shipping</span>

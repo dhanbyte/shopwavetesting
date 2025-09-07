@@ -69,8 +69,8 @@ const calculateTotals = (items: CartItem[]) => {
     }
   }
 
-  // Platform fee instead of tax
-  const platformFee = subtotal * 0.02; // 2% platform fee
+  // Platform fee instead of tax (max ₹15)
+  const platformFee = Math.min(15, subtotal * 0.02); // 2% platform fee, capped at ₹15
 
   const total = (subtotal - totalDiscount) + totalShipping + platformFee
   return { subtotal, totalDiscount, totalShipping, totalTax: platformFee, total }

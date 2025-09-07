@@ -8,7 +8,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'PHOBIA',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 19, discounted: 6, currency: '₹' },
+    price: { original: 29, discounted: 9, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/0294.webp?updatedAt=1756627296166',
     extraImages: [
@@ -32,7 +32,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'PHOBIA',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 199, discounted: 43, currency: '₹' },
+    price: { original: 199, discounted: 49, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_53521c05-9caa-4905-9410-e18e9ee19322.webp?updatedAt=1756627475239',
     extraImages: [
@@ -56,7 +56,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'PHOBIA',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 15, discounted: 6, currency: '₹' },
+    price: { original: 15, discounted: 9, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/0260_otg_1.webp?updatedAt=1756627844923',
     extraImages: [
@@ -80,7 +80,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'PHOBIA',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 99, discounted: 23, currency: '₹' },
+    price: { original: 99, discounted: 29, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/2_02c0cd1d-c796-4ac8-9c62-319e79da4bd8.webp?updatedAt=1756627985921',
     extraImages: [
@@ -104,7 +104,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'Phonixio',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 199, discounted: 35, currency: '₹' },
+    price: { original: 199, discounted: 39, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_0748acd3-4797-400f-997d-6cecf6b22f5a.webp?updatedAt=1756628128432',
     extraImages: [
@@ -128,7 +128,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'Dustiva',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 149, discounted: 52, currency: '₹' },
+    price: { original: 149, discounted: 59, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/spring3.jpg?updatedAt=1756628450335',
     extraImages: [
@@ -152,7 +152,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'Tetherix',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 199, discounted: 63, currency: '₹' },
+    price: { original: 199, discounted: 69, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/07_4a3ac08b-5f90-4f47-9c6f-a48d0999f3e7.webp?updatedAt=1756628649421',
     extraImages: [
@@ -176,7 +176,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'Tetherix',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 99, discounted: 29, currency: '₹' },
+    price: { original: 99, discounted: 34, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/7259_5_way_2pin_multi_plug_socket_1pc.webp?updatedAt=1756628819783',
     extraImages: [
@@ -200,7 +200,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'DeoDap',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 299, discounted: 75, currency: '₹' },
+    price: { original: 299, discounted: 85, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_8e7a2a50-5f8e-4155-8141-8e2e0d10f081.webp?updatedAt=1756629225483',
     extraImages: [
@@ -224,7 +224,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'DeoDap',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 199, discounted: 96, currency: '₹' },
+    price: { original: 199, discounted: 108, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_a9a66c01-6170-4baa-949f-1ccaedc2c8ab.webp?updatedAt=1756629484554',
     extraImages: [
@@ -248,7 +248,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'Compshop',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 299, discounted: 179, currency: '₹' },
+    price: { original: 299, discounted: 186, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/2image_316276e3-8e6e-45b7-a4e7-823700729212.webp?updatedAt=1756629696556',
     extraImages: [
@@ -272,7 +272,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'PHOBIA',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 199, discounted: 47, currency: '₹' },
+    price: { original: 199, discounted: 54, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/13_a4f21314-c9cd-4a49-a7ab-018ac7e45b5c.webp?updatedAt=1756629860435',
     extraImages: [
@@ -296,7 +296,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'PHOBIA',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 199, discounted: 47, currency: '₹' },
+    price: { original: 199, discounted: 58, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/10b6182c-9bc0-43ca-93b5-f0a67c67598d.webp?updatedAt=1756630040159',
     extraImages: [
@@ -319,7 +319,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'PHOBIA',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 199, discounted: 100, currency: '₹' },
+    price: { original: 199, discounted: 110, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_851cb1fa-cf2f-4993-8d08-78b974be139b.webp?updatedAt=1756630284776',
     extraImages: [
@@ -343,7 +343,7 @@ export const TECH_PRODUCTS: Product[] = [
     brand: 'PHOBIA',
     category: 'Tech',
     subcategory: 'Accessories',
-    price: { original: 299, discounted: 34, currency: '₹' },
+    price: { original: 299, discounted: 44, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/10_c450ee16-f5ce-4b2c-b9df-4df8796b9fd2.webp?updatedAt=1756630937319',
     extraImages: [
@@ -367,7 +367,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'Airvanta',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 999, discounted: 295, currency: '₹' },
+  price: { original: 999, discounted: 315, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/12249d16-5521-4931-b03a-e672fc47fb87.webp?updatedAt=1757057794638',
   extraImages: [
@@ -391,7 +391,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'VoltDesk',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 299, discounted: 123, currency: '₹' },
+  price: { original: 299, discounted: 133, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/6565656_633cbc89-939b-4036-813d-a44d3903c1f0.avif?updatedAt=1757057919751',
   extraImages: [
@@ -415,7 +415,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'VoltDesk',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 299, discounted: 134, currency: '₹' },
+  price: { original: 299, discounted: 144, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/4810.avif?updatedAt=1757058066887',
   extraImages: [
@@ -439,7 +439,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'VoltDesk',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 499, discounted: 177, currency: '₹' },
+  price: { original: 499, discounted: 187, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/7714_mini_fancy_fan_no7.avif?updatedAt=1757058221480',
   extraImages: [
@@ -463,7 +463,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'VoltDesk',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 299, discounted: 134, currency: '₹' },
+  price: { original: 299, discounted: 144, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/03_11926ed7-2eb1-483d-85be-35817ebd1abd.webp?updatedAt=1757058423099',
   extraImages: [
@@ -487,7 +487,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'VoltDesk',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 299, discounted: 144, currency: '₹' },
+  price: { original: 299, discounted: 147, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_cb73403c-b287-4a89-8156-d0207cc3280b.webp?updatedAt=1757058621579',
   extraImages: [
@@ -511,7 +511,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'Indo Glow',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 199, discounted: 26, currency: '₹' },
+  price: { original: 199, discounted: 36, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/03_6b4128b2-562a-4d42-90ca-49ce8b78dbae.webp?updatedAt=1757058863207',
   extraImages: [
@@ -535,7 +535,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'Indo Glow',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 999, discounted: 193, currency: '₹' },
+  price: { original: 999, discounted: 198, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/1_2_f01846ee-41f6-47f2-a32a-b779928bc234.avif?updatedAt=1757059018234',
   extraImages: [
@@ -559,7 +559,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'Velvet Wellness',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 599, discounted: 188, currency: '₹' },
+  price: { original: 599, discounted: 198, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_622c5a3c-6928-4b0f-90f7-f1240ac755b2.avif?updatedAt=1757059355708',
   extraImages: [
@@ -583,7 +583,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'Indo Glow',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 199, discounted: 86, currency: '₹' },
+  price: { original: 199, discounted: 96, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/04_8f8b8985-4ca5-49a9-a349-3a0527cf2d12.avif?updatedAt=1757059561304',
   extraImages: [
@@ -607,7 +607,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'FitFuzion',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 499, discounted: 188, currency: '₹' },
+  price: { original: 499, discounted: 197, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_88219dc0-b78f-4e73-9813-e319282f4a5d.webp?updatedAt=1757059840143',
   extraImages: [
@@ -631,7 +631,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'Indo Glow',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 499, discounted: 209, currency: '₹' },
+  price: { original: 499, discounted: 219, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/79d27a5e-9a1b-4172-a0de-38b988d75132.webp?updatedAt=1757060196152',
   extraImages: [
@@ -655,7 +655,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'Indo Glow',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 399, discounted: 126, currency: '₹' },
+  price: { original: 399, discounted: 136, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/04_52f86b07-356f-4067-a113-2ff16bf44db1.webp?updatedAt=1757060660345',
   extraImages: [
@@ -679,7 +679,7 @@ export const TECH_PRODUCTS: Product[] = [
   brand: 'PHOBIA',
   category: 'Tech',
   subcategory: 'Accessories',
-  price: { original: 399, discounted: 168, currency: '₹' },
+  price: { original: 399, discounted: 178, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_38d28e9e-d6b0-488b-bd5b-661c1b29385f.avif?updatedAt=1757061144683',
   extraImages: [

@@ -1,6 +1,6 @@
 'use client'
 import { useMemo, useState, Suspense, useEffect } from 'react'
-import { useParams, useRouter } from 'next/navigation'
+import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import Head from 'next/head'
 import Gallery from '@/components/Gallery'
 import PriceTag from '@/components/PriceTag'
@@ -23,6 +23,7 @@ function ProductDetailContent() {
   const router = useRouter()
   const { user } = useAuth()
   const { slug } = useParams()
+  const searchParams = useSearchParams()
   const { toast } = useToast()
   const { products } = useProductStore()
   const { addNotification, hasNotification } = useNotificationStore()
@@ -30,6 +31,26 @@ function ProductDetailContent() {
   const [p, setP] = useState<Product | null | undefined>(undefined);
   const [qty, setQty] = useState(1)
   const { add } = useCart()
+
+  // Track influencer referral
+  useEffect(() => {
+    const influencerRef = searchParams.get('ref')
+    if (influencerRef && p) {
+      // Track click for influencer
+      fetch('/api/referrals/record', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          influencerId: influencerRef,
+          productId: p.id,
+          action: 'click'
+        })
+      }).catch(console.error)
+      
+      // Store in session for checkout tracking
+      sessionStorage.setItem('influencerRef', influencerRef)
+    }
+  }, [searchParams, p])
 
   useEffect(() => {
     setP(undefined); 
@@ -85,21 +106,26 @@ function ProductDetailContent() {
   };
 
   const handleShare = async () => {
+    const influencerRef = searchParams.get('ref')
+    const shareUrl = influencerRef 
+      ? `${window.location.origin}/product/${slug}?ref=${influencerRef}`
+      : window.location.href
+      
     const shareData = {
       title: p.name,
       text: p.shortDescription,
-      url: window.location.href,
+      url: shareUrl,
     };
     try {
       if (navigator.share) {
         await navigator.share(shareData);
       } else {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(shareUrl);
         toast({ title: "Link Copied!", description: "Product link copied to clipboard." });
       }
     } catch (error) {
       console.error('Share failed:', error);
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareUrl);
       toast({ title: "Link Copied!", description: "Product link copied to clipboard." });
     }
   };

@@ -60,12 +60,18 @@ export default function CartPage(){
             <div className="text-lg font-semibold">Price Details</div>
             <div className="mt-3 space-y-2 border-b pb-3 text-sm">
               <div className="flex justify-between">
-                <span>Subtotal</span>
+                <span>Subtotal (MRP)</span>
                 <span>₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between text-green-600">
-                <span>Discount</span>
-                <span>- ₹{totalDiscount.toLocaleString('en-IN')}</span>
+              {totalDiscount > 0 && (
+                <div className="flex justify-between text-green-600">
+                  <span>Discount</span>
+                  <span>-₹{totalDiscount.toLocaleString('en-IN')}</span>
+                </div>
+              )}
+              <div className="flex justify-between font-medium">
+                <span>Item Total</span>
+                <span>₹{(subtotal - totalDiscount).toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between">
                 <span>Shipping</span>

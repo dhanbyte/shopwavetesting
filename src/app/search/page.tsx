@@ -587,9 +587,56 @@ function SearchContent() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-10 rounded-xl border bg-white">
-                  <p className="text-gray-600">No products found.</p>
-                  <p className="text-sm text-gray-500">Try adjusting your filters.</p>
+              <div className="space-y-8">
+                <div className="text-center py-10 rounded-xl border bg-white">
+                    <p className="text-gray-600">No products found in this category.</p>
+                    <p className="text-sm text-gray-500">But here are some related products you might like:</p>
+                </div>
+                
+                {/* Show related products when category is empty */}
+                {(() => {
+                  let relatedProducts = [];
+                  
+                  // If searching in Tech category, show all tech products
+                  if (opts.category === 'Tech') {
+                    relatedProducts = products.filter(p => p.category === 'Tech' && p.quantity > 0).slice(0, 12);
+                  }
+                  // If searching in Home category, show home products
+                  else if (opts.category === 'Home') {
+                    relatedProducts = products.filter(p => p.category === 'Home' && p.quantity > 0).slice(0, 12);
+                  }
+                  // If searching in Ayurvedic category, show ayurvedic products
+                  else if (opts.category === 'Ayurvedic') {
+                    relatedProducts = products.filter(p => p.category === 'Ayurvedic' && p.quantity > 0).slice(0, 12);
+                  }
+                  // If searching in Food & Drinks category
+                  else if (opts.category === 'Food & Drinks') {
+                    relatedProducts = products.filter(p => p.category === 'Food & Drinks' && p.quantity > 0).slice(0, 12);
+                  }
+                  // If searching in Pooja category
+                  else if (opts.category === 'Pooja') {
+                    relatedProducts = products.filter(p => p.category === 'Pooja' && p.quantity > 0).slice(0, 12);
+                  }
+                  // Default: show popular products from all categories
+                  else {
+                    relatedProducts = products.filter(p => p.quantity > 0 && p.price.discounted).slice(0, 12);
+                  }
+                  
+                  if (relatedProducts.length === 0) {
+                    relatedProducts = products.filter(p => p.quantity > 0).slice(0, 12);
+                  }
+                  
+                  return relatedProducts.length > 0 ? (
+                    <div>
+                      <h3 className="text-xl font-bold mb-4 text-center">Related Products</h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
+                        {relatedProducts.map(p => (
+                          <ProductCard key={p.id} p={p} />
+                        ))}
+                      </div>
+                    </div>
+                  ) : null;
+                })()}
               </div>
             )}
           </section>
