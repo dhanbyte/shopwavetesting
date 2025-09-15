@@ -40,37 +40,52 @@ const calculateTotals = (items: CartItem[]) => {
      return s + (i.qty * originalPrice)
   }, 0)
   
-  // Check if cart has both Ayurvedic and other categories
-  const hasAyurvedic = items.some(item => {
+  // Separate items by category
+  const ayurvedicItems = items.filter(item => {
     const product = products.find(p => p.id === item.id)
     return product?.category === 'Ayurvedic'
   })
-  const hasOthers = items.some(item => {
+  const homeTechItems = items.filter(item => {
     const product = products.find(p => p.id === item.id)
-    return product?.category !== 'Ayurvedic'
+    return product?.category === 'Home' || product?.category === 'Tech'
   })
   
-  const totalItems = items.reduce((acc, item) => acc + item.qty, 0);
   let totalShipping = 0;
-  if (totalItems > 0) {
-    if (totalItems <= 2) {
-      totalShipping = 45;
-    } else if (totalItems <= 8) {
-      totalShipping = 65;
-    } else {
-      totalShipping = 100;
-      const remainingItems = totalItems - 8;
-      totalShipping += Math.ceil(remainingItems / 5) * 35;
-    }
+  
+  // Calculate shipping for Ayurvedic products (keep existing logic)
+  if (ayurvedicItems.length > 0) {
+    const ayurvedicQty = ayurvedicItems.reduce((acc, item) => acc + item.qty, 0)
     
-    // Double delivery charge if both Ayurvedic and other products
-    if (hasAyurvedic && hasOthers) {
-      totalShipping *= 2;
+    if (ayurvedicQty <= 2) {
+      totalShipping += 45
+    } else if (ayurvedicQty <= 8) {
+      totalShipping += 65
+    } else {
+      totalShipping += 100
+      const remainingItems = ayurvedicQty - 8
+      totalShipping += Math.ceil(remainingItems / 5) * 35
+    }
+  }
+  
+  // Calculate shipping for Home & Tech products
+  if (homeTechItems.length > 0) {
+    const homeTechQty = homeTechItems.reduce((acc, item) => acc + item.qty, 0)
+    
+    if (ayurvedicItems.length > 0) {
+      // Mixed cart: only ₹22 for Home & Tech
+      totalShipping += 22
+    } else {
+      // Only Home & Tech: normal pricing
+      if (homeTechQty <= 5) {
+        totalShipping += 27
+      } else {
+        totalShipping += 27 + ((homeTechQty - 5) * 2)
+      }
     }
   }
 
   // Platform fee instead of tax (max ₹15)
-  const platformFee = Math.min(15, subtotal * 0.02); // 2% platform fee, capped at ₹15
+  const platformFee = Math.min(15, subtotal * 0.02) // 2% platform fee, capped at ₹15
 
   const total = (subtotal - totalDiscount) + totalShipping + platformFee
   return { subtotal, totalDiscount, totalShipping, totalTax: platformFee, total }

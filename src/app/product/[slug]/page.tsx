@@ -10,7 +10,7 @@ import { useCart } from '@/lib/cartStore'
 import WishlistButton from '@/components/WishlistButton'
 import { ChevronLeft, Share2, ShieldCheck, RotateCw, BellRing, Check } from 'lucide-react'
 import CustomerReviews from '@/components/CustomerReviews'
-import ProductGrid from '@/components/ProductGrid'
+import RelatedProducts from '@/components/RelatedProducts'
 import { useToast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/context/ClerkAuthContext'
@@ -74,7 +74,7 @@ function ProductDetailContent() {
 
   const price = p.price.discounted ?? p.price.original
   const images = [p.image, ...(p.extraImages||[])]
-  const related = products.filter(x => x.category===p.category && x.id!==p.id).slice(0,4)
+  const related = products.filter(x => x.category===p.category && x.id!==p.id).slice(0,8)
 
   const handleAddToCart = () => {
     if (!user) {
@@ -353,11 +353,11 @@ function ProductDetailContent() {
       <button onClick={() => router.back()} className="md:hidden flex items-center gap-1 text-sm text-gray-600 mb-2">
         <ChevronLeft size={16} /> Back
       </button>
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12">
-        <div className="md:col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-12">
+        <div className="lg:col-span-2">
           <Gallery images={images} isOutOfStock={p.quantity === 0} />
         </div>
-        <div className="md:col-span-3 min-w-0">
+        <div className="lg:col-span-3 min-w-0">
             <div className="flex items-start justify-between gap-3">
               <h1 className="text-xl font-semibold md:text-2xl">{p.name}</h1>
               <div className="flex items-center gap-2">
@@ -422,12 +422,7 @@ function ProductDetailContent() {
         </div>
       </div>
       
-      {related.length > 0 && (
-        <div className="mt-12">
-          <h2 className="text-2xl font-bold mb-4 text-center">Related Products</h2>
-          <ProductGrid products={related} />
-        </div>
-      )}
+      <RelatedProducts products={related} />
 
       {p.ratings && (
         <div className="mt-12">

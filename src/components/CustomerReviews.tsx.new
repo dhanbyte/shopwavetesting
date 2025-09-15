@@ -1,0 +1,470 @@
+'use client'
+
+import { useState, useMemo } from 'react';
+import type { Product } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { useAuth } from '@/context/ClerkAuthContext';
+import { useToast } from '@/hooks/use-toast';
+import Image from 'next/image';
+import { Star, MessageSquare, X, Plus } from 'lucide-react';
+
+interface Review {
+  id: string;
+  productId: string;
+  userId: string;
+  author: string;
+  rating: number;
+  title: string;
+  body: string;
+  date: string;
+  images: string[];
+  createdAt: number;
+}
+
+interface ReviewFormData {
+  rating: number;
+  title: string;
+  body: string;
+  images: string[];
+}
+
+// Mock data for initial display
+const mockReviews: Review[] = [
+  {
+    id: '1',
+    productId: 'sample-product-1',
+    userId: 'user-1',
+    author: 'Priya S.',
+    rating: 5,
+    title: 'Excellent Product!',
+    body: 'I\'ve been using this for a few weeks now and I\'m very impressed. The quality is fantastic and it exceeded my expectations. Highly recommended!',
+    date: '15 Aug 2023',
+    images: ['/reviews/review-1.jpg'],
+    createdAt: Date.now()
+  },
+  {
+    id: '2',
+    productId: 'sample-product-1',
+    userId: 'user-2',
+    author: 'Amit K.',
+    rating: 4,
+    title: 'Good value for money',
+    body: 'Overall, a great product for the price. It does exactly what it says it will do. The only minor issue was with the packaging, but the product itself is solid.',
+    date: '12 Aug 2023',
+    images: ['/reviews/review-2.jpg'],
+    createdAt: Date.now() - 86400000
+  },
+  {
+    id: '3',
+    productId: 'sample-product-1',
+    userId: 'user-3',
+    author: 'Sunita M.',
+    rating: 5,
+    title: 'Just what I needed',
+    body: 'I was looking for a product like this for a long time. It fits my needs perfectly. The delivery was quick and the customer service was helpful.',
+    date: '10 Aug 2023',
+    images: [],
+    createdAt: Date.now() - 172800000
+  }
+];
+
+const StarRating = ({
+  rating,
+  setRating,
+  readOnly = false
+}: {
+  rating: number;
+  setRating?: (rating: number) => void;
+  readOnly?: boolean;
+}) => {
+  return (
+    <div className="flex">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <button
+          key={star}
+          type="button"
+          onClick={() => !readOnly && setRating?.(star)}
+          className={`${!readOnly ? 'cursor-pointer' : 'cursor-default'}`}
+          disabled={readOnly}
+        >
+          <Star
+            className={`w-5 h-5 ${star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+};
+
+export default function CustomerReviews({ product }: { product: Product }) {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  
+  const [activeTab, setActiveTab] = useState<'all' | 'withPhotos'>('all');
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  const [formData, setFormData] = useState<ReviewFormData>({
+    rating: 0,
+    title: '',
+    body: '',
+    images: []
+  });
+
+  // Filter reviews for the current product
+  const productReviews = useMemo(() => {
+    return mockReviews.filter(review => review.productId === product.id);
+  }, [product.id]);
+
+  // Filter reviews based on active tab
+  const filteredReviews = useMemo(() => {
+    if (activeTab === 'withPhotos') {
+      return productReviews.filter(review => review.images.length > 0);
+    }
+    return productReviews;
+  }, [activeTab, productReviews]);
+
+  // Calculate average rating
+  const averageRating = useMemo(() => {
+    if (productReviews.length === 0) return 0;
+    const sum = productReviews.reduce((acc, review) => acc + review.rating, 0);
+    return (sum / productReviews.length).toFixed(1);
+  }, [productReviews]);
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files) return;
+
+    if (formData.images.length + files.length > 5) {
+      toast({
+        title: 'Maximum 5 images allowed',
+        description: 'You can upload up to 5 images per review.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    Array.from(files).forEach((file) => {
+      if (!file.type.startsWith('image/')) {
+        toast({
+          title: 'Invalid file type',
+          description: 'Please upload an image file (JPEG, PNG, etc.)',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        toast({
+          title: 'File too large',
+          description: 'Maximum file size is 5MB',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setFormData(prev => ({
+          ...prev,
+          images: [...prev.images, event.target?.result as string]
+        }));
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const removeImage = (index: number) => {
+    setFormData(prev => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index)
+    }));
+  };
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!user) {
+      toast({
+        title: 'Sign in required',
+        description: 'Please sign in to submit a review',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    if (formData.rating === 0) {
+      toast({
+        title: 'Rating required',
+        description: 'Please select a star rating',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    if (!formData.title.trim() || !formData.body.trim()) {
+      toast({
+        title: 'Missing information',
+        description: 'Please fill in all required fields',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // In a real app, you would send this to your API
+      const newReview: Review = {
+        id: `review-${Date.now()}`,
+        productId: product.id,
+        userId: user.id,
+        author: user.name || 'Anonymous',
+        rating: formData.rating,
+        title: formData.title,
+        body: formData.body,
+        images: formData.images,
+        date: new Date().toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+        }),
+        createdAt: Date.now(),
+      };
+
+      // Add to mock data (in a real app, this would be an API call)
+      mockReviews.unshift(newReview);
+
+      // Reset form
+      setFormData({
+        rating: 0,
+        title: '',
+        body: '',
+        images: []
+      });
+      setShowReviewForm(false);
+
+      toast({
+        title: 'Review submitted!',
+        description: 'Thank you for your feedback!',
+      });
+    } catch (error) {
+      console.error('Error submitting review:', error);
+      toast({
+        title: 'Error',
+        description: 'There was an error submitting your review. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto py-8 px-4">
+      <div className="flex justify-between items-center mb-8">
+        <h2 className="text-2xl font-bold">Customer Reviews</h2>
+        <Button
+          onClick={() => setShowReviewForm(!showReviewForm)}
+          variant="outline"
+        >
+          {showReviewForm ? 'Cancel' : 'Write a Review'}
+        </Button>
+      </div>
+
+      {showReviewForm && (
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle>Write a Review</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmitReview}>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    Your Rating <span className="text-red-500">*</span>
+                  </label>
+                  <StarRating
+                    rating={formData.rating}
+                    setRating={(rating) =>
+                      setFormData({ ...formData, rating })
+                    }
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="title" className="block text-sm font-medium mb-2">
+                    Review Title <span className="text-red-500">*</span>
+                  </label>
+                  <Input
+                    id="title"
+                    value={formData.title}
+                    onChange={(e) =>
+                      setFormData({ ...formData, title: e.target.value })
+                    }
+                    placeholder="Summarize your experience"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="body" className="block text-sm font-medium mb-2">
+                    Your Review <span className="text-red-500">*</span>
+                  </label>
+                  <Textarea
+                    id="body"
+                    value={formData.body}
+                    onChange={(e) =>
+                      setFormData({ ...formData, body: e.target.value })
+                    }
+                    rows={4}
+                    placeholder="Share your experience with this product"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    Add Photos (Optional)
+                  </label>
+                  <div className="flex flex-wrap gap-4 mb-4">
+                    {formData.images.map((image, index) => (
+                      <div key={index} className="relative group">
+                        <div className="w-24 h-24 relative rounded-md overflow-hidden">
+                          <Image
+                            src={image}
+                            alt={`Preview ${index + 1}`}
+                            fill
+                            className="object-cover"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeImage(index)}
+                            className="absolute top-1 right-1 bg-black/70 text-white rounded-full p-1 hover:bg-black/90 transition-colors"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                    {formData.images.length < 5 && (
+                      <label className="w-24 h-24 border-2 border-dashed border-gray-300 rounded-md flex items-center justify-center cursor-pointer hover:border-blue-500 transition-colors">
+                        <Plus className="w-6 h-6 text-gray-400" />
+                        <input
+                          type="file"
+                          className="hidden"
+                          accept="image/*"
+                          multiple
+                          onChange={handleImageUpload}
+                        />
+                      </label>
+                    )}
+                  </div>
+                  <p className="text-xs text-gray-500">
+                    You can upload up to 5 images (max 5MB each)
+                  </p>
+                </div>
+
+                <div className="flex justify-end space-x-4 pt-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setShowReviewForm(false)}
+                    disabled={isSubmitting}
+                  >
+                    Cancel
+                  </Button>
+                  <Button type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? 'Submitting...' : 'Submit Review'}
+                  </Button>
+                </div>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      )}
+
+      <div className="mb-8">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center">
+            <div className="text-4xl font-bold mr-4">{averageRating}</div>
+            <div>
+              <div className="flex">
+                <StarRating rating={Math.round(Number(averageRating))} readOnly />
+              </div>
+              <div className="text-sm text-gray-500">
+                Based on {productReviews.length} review{productReviews.length !== 1 ? 's' : ''}
+              </div>
+            </div>
+          </div>
+          <div className="flex space-x-2">
+            <Button
+              variant={activeTab === 'all' ? 'default' : 'outline'}
+              onClick={() => setActiveTab('all')}
+            >
+              All Reviews ({productReviews.length})
+            </Button>
+            <Button
+              variant={activeTab === 'withPhotos' ? 'default' : 'outline'}
+              onClick={() => setActiveTab('withPhotos')}
+            >
+              With Photos ({productReviews.filter(r => r.images.length > 0).length})
+            </Button>
+          </div>
+        </div>
+
+        {filteredReviews.length === 0 ? (
+          <div className="text-center py-12 border rounded-lg">
+            <MessageSquare className="w-12 h-12 mx-auto text-gray-300 mb-4" />
+            <h3 className="text-lg font-medium mb-2">No reviews yet</h3>
+            <p className="text-gray-500 mb-4">Be the first to review this product</p>
+            <Button onClick={() => setShowReviewForm(true)}>
+              Write a Review
+            </Button>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {filteredReviews.map((review) => (
+              <Card key={review.id}>
+                <CardContent className="p-6">
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <h4 className="font-medium">{review.author}</h4>
+                      <div className="flex items-center">
+                        <StarRating rating={review.rating} readOnly />
+                        <span className="ml-2 text-sm text-gray-500">
+                          {review.date}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <h5 className="font-medium text-lg mt-2">{review.title}</h5>
+                  <p className="text-gray-700 mt-1">{review.body}</p>
+                  
+                  {review.images.length > 0 && (
+                    <div className="flex flex-wrap gap-3 mt-4">
+                      {review.images.map((img, idx) => (
+                        <div key={idx} className="w-20 h-20 relative rounded-md overflow-hidden">
+                          <Image
+                            src={img}
+                            alt={`Review image ${idx + 1}`}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

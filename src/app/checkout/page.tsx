@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button'
 import { useAuth } from '@/context/ClerkAuthContext'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import { referralService } from '@/lib/referralService'
+import SpinWheel from '@/components/SpinWheel'
 
 const paymentOptions = [
   { id: 'UPI', icon: QrCode, title: 'UPI / QR Code', description: 'Pay with any UPI app' },
@@ -35,17 +36,17 @@ export default function Checkout(){
   const [paymentMethod, setPaymentMethod] = useState('UPI')
   const [isProcessing, setIsProcessing] = useState(false)
   
-  // Referral code states
-  const [referralCode, setReferralCode] = useState('')
-  const [referralDiscount, setReferralDiscount] = useState(0)
-  const [isValidatingReferral, setIsValidatingReferral] = useState(false)
-  const [referralValidation, setReferralValidation] = useState<{
-    isValid: boolean
-    message: string
-  } | null>(null)
+  // Coins states
+  const [userCoins, setUserCoins] = useState(0)
+  const [coinsToUse, setCoinsToUse] = useState(0)
+  const [coinsDiscount, setCoinsDiscount] = useState(0)
+  const [coinsApplied, setCoinsApplied] = useState(false)
+  const [showWelcomeBonus, setShowWelcomeBonus] = useState(false)
+  const [showSpinWheel, setShowSpinWheel] = useState(false)
+  const [orderCompleted, setOrderCompleted] = useState(false)
   
-  // Calculate final total with referral discount
-  const finalTotal = total - referralDiscount
+  // Calculate final total with coins discount
+  const finalTotal = total - coinsDiscount
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -64,55 +65,54 @@ export default function Checkout(){
     }
   }, [addresses.length]);
 
-  // Referral code validation
-  const validateReferralCode = async (code: string) => {
-    if (!code.trim()) {
-      setReferralValidation(null)
-      setReferralDiscount(0)
-      return
-    }
-
-    setIsValidatingReferral(true)
-    try {
-      const result = await referralService.applyReferralCode(code.trim(), items)
-      
-      if (result.isValid) {
-        setReferralDiscount(result.discountAmount)
-        setReferralValidation({
-          isValid: true,
-          message: result.discountAmount > 0 
-            ? `Referral code applied! You saved ₹${result.discountAmount} on eligible products`
-            : 'Referral code valid but no eligible products in cart (excludes Ayurvedic)'
-        })
-      } else {
-        setReferralDiscount(0)
-        setReferralValidation({
-          isValid: false,
-          message: 'Invalid or expired referral code'
-        })
+  // Fetch user coins - always ensure 5 coins minimum
+  useEffect(() => {
+    const fetchUserCoins = async () => {
+      if (user) {
+        try {
+          const response = await fetch(`/api/user-data?userId=${user.id}&type=coins`)
+          if (response.ok) {
+            const coins = await response.json()
+            if (coins === null || coins === undefined) {
+              // New user - set 5 coins
+              setUserCoins(5)
+              await fetch('/api/user-data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: user.id, type: 'coins', data: 5 })
+              })
+            } else {
+              setUserCoins(coins)
+            }
+          }
+        } catch (error) {
+          console.error('Error fetching user coins:', error)
+          setUserCoins(5)
+        }
       }
-    } catch (error) {
-      console.error('Error validating referral code:', error)
-      setReferralDiscount(0)
-      setReferralValidation({
-        isValid: false,
-        message: 'Error validating referral code'
-      })
-    } finally {
-      setIsValidatingReferral(false)
+    }
+    fetchUserCoins()
+  }, [user])
+
+  const handleCoinsChange = (value: number) => {
+    const maxCoins = Math.min(userCoins, Math.floor(total))
+    const coinsToApply = Math.max(0, Math.min(maxCoins, value))
+    setCoinsToUse(coinsToApply)
+    // Don't apply discount until user clicks Apply
+    if (!coinsApplied) {
+      setCoinsDiscount(0)
     }
   }
 
-  const applyReferralCode = async () => {
-    if (!referralCode.trim()) {
-      setReferralValidation(null)
-      setReferralDiscount(0)
-      return
-    }
-    
-    setIsValidatingReferral(true)
-    await validateReferralCode(referralCode.trim())
-    setIsValidatingReferral(false)
+  const applyCoins = () => {
+    setCoinsDiscount(coinsToUse)
+    setCoinsApplied(true)
+  }
+
+  const removeCoins = () => {
+    setCoinsDiscount(0)
+    setCoinsApplied(false)
+    setCoinsToUse(0)
   }
 
   const redirectToWhatsApp = (order: Order) => {
@@ -173,20 +173,27 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
         addr, 
         finalTotal, 
         paymentMethod as any, 
-        referralCode.trim() || undefined
+undefined
       )
       
       console.log('✅ Order created:', newOrder.id);
       
-      // Record referral usage if referral code was used
-      if (referralCode.trim()) {
-        console.log('🎁 Recording referral usage:', referralCode.trim());
-        await referralService.recordReferralUsage(
-          referralCode.trim(),
-          user.id,
-          newOrder.id,
-          finalTotal
-        )
+      // Deduct coins if applied
+      if (coinsApplied && coinsToUse > 0) {
+        console.log('💰 Deducting coins:', coinsToUse);
+        try {
+          await fetch('/api/user-data', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+              userId: user.id, 
+              type: 'coins', 
+              data: userCoins - coinsToUse 
+            })
+          })
+        } catch (error) {
+          console.error('Error deducting coins:', error)
+        }
       }
       
       // Track influencer conversion if referral from influencer
@@ -214,17 +221,25 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
       console.log('🛒 Clearing cart...');
       await clearCartFromDB(user.id);
       
+      // Show spin wheel after order completion
+      console.log('🎯 Setting spin wheel to show...');
+      setOrderCompleted(true)
+      setShowSpinWheel(true)
+      
+      // Force show spin wheel after a small delay
+      setTimeout(() => {
+        console.log('🎯 Force showing spin wheel...');
+        setShowSpinWheel(true)
+      }, 500)
+      
       console.log('✅ Order process completed successfully');
       toast({ 
         title: "🎉 Order Placed Successfully!", 
-        description: `Order #${newOrder.id} confirmed. Redirecting to your profile...` 
+        description: `Order #${newOrder.id} confirmed. Try your luck to win coins!` 
       });
       
-      // Redirect to profile page after a short delay
-      setTimeout(() => {
-        console.log('🔄 Redirecting to profile page...');
-        router.push('/account');
-      }, 2000);
+      // Don't redirect automatically - let spin wheel handle it
+      return; // Stop here to show spin wheel
       
     } catch (error) {
       console.error('💥 Order placement failed:', error);
@@ -402,6 +417,32 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
     }
   }
 
+  const handleSpinWin = async (wonCoins: number) => {
+    const newCoins = userCoins - (coinsApplied ? coinsToUse : 0) + wonCoins
+    setUserCoins(newCoins)
+    
+    try {
+      await fetch('/api/user-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          userId: user?.id, 
+          type: 'coins', 
+          data: newCoins 
+        })
+      })
+    } catch (error) {
+      console.error('Error updating coins:', error)
+    }
+  }
+
+  const handleSpinClose = () => {
+    setShowSpinWheel(false)
+    if (orderCompleted) {
+      router.push('/account')
+    }
+  }
+
   return (
     <>
       <Script
@@ -500,55 +541,69 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
               </div>
           </div>
           
-          {/* Referral Code Section */}
+          {/* Coins Section */}
           <div className="mt-4 space-y-3 border-t pt-4">
-            <div className="flex items-center gap-2">
-              <Tag className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium">Have a referral code?</span>
-            </div>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                placeholder="Enter referral code"
-                value={referralCode}
-                onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
-              />
-              <Button
-                onClick={applyReferralCode}
-                disabled={isValidatingReferral || !referralCode.trim()}
-                size="sm"
-                variant="outline"
-              >
-                {isValidatingReferral ? 'Checking...' : 'Apply'}
-              </Button>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-xs font-bold text-white">₹</div>
+                <span className="text-sm font-medium">Use Coins</span>
+              </div>
+              <span className="text-sm text-gray-600">Available: {userCoins} coins</span>
             </div>
             
-            {referralValidation && (
-              <div className={`flex items-center gap-2 text-sm ${
-                referralValidation.isValid ? 'text-green-600' : 'text-red-600'
-              }`}>
-                {referralValidation.isValid ? (
-                  <CheckCircle className="h-4 w-4" />
-                ) : (
-                  <XCircle className="h-4 w-4" />
-                )}
-                <span>{referralValidation.message}</span>
-              </div>
-            )}
+            <div className="space-y-2">
+              {!coinsApplied ? (
+                <>
+                  <div className="flex gap-2">
+                    <input
+                      type="number"
+                      placeholder="Enter coins to use"
+                      value={coinsToUse || ''}
+                      onChange={(e) => handleCoinsChange(parseInt(e.target.value) || 0)}
+                      min="0"
+                      max={Math.min(userCoins, Math.floor(total))}
+                      className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    />
+                    <Button
+                      onClick={applyCoins}
+                      disabled={coinsToUse === 0}
+                      size="sm"
+                      variant="outline"
+                    >
+                      Apply
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium text-green-800">
+                      {coinsToUse} coins applied (-₹{coinsDiscount})
+                    </span>
+                    <Button
+                      onClick={removeCoins}
+                      size="sm"
+                      variant="outline"
+                      className="text-xs"
+                    >
+                      Remove
+                    </Button>
+                  </div>
+                </div>
+              )}
+              
+              <p className="text-xs text-gray-500">
+                1 coin = ₹1 discount • Max {Math.min(userCoins, Math.floor(total))} coins can be used
+              </p>
+            </div>
             
-            {referralDiscount > 0 && (
-              <div className="flex justify-between text-sm text-green-600 font-medium">
-                <span>Referral Discount</span>
-                <span>-₹{referralDiscount.toLocaleString('en-IN')}</span>
-              </div>
-            )}
+
           </div>
           
           <div className="mt-3 flex justify-between font-semibold border-t pt-3">
             <span>Total Amount</span>
             <div className="text-right">
-              {referralDiscount > 0 && (
+              {coinsDiscount > 0 && (
                 <div className="text-sm text-gray-500 line-through">
                   ₹{total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
@@ -595,6 +650,12 @@ ${order.address.landmark ? `Landmark: ${order.address.landmark}` : ''}
           </Button>
         </div>
       </div>
+      
+      <SpinWheel 
+        isOpen={showSpinWheel}
+        onClose={handleSpinClose}
+        onWin={handleSpinWin}
+      />
     </>
   )
 }

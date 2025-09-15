@@ -7,10 +7,12 @@ import Image from 'next/image'
 import { Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/context/ClerkAuthContext'
+import { useProductStore } from '@/lib/productStore'
 
 export default function CartPage(){
   const { user } = useAuth()
   const { items, setQty, remove, subtotal, totalDiscount, totalShipping, totalTax, total } = useCart()
+  const { products } = useProductStore()
   
   const handleRemove = (itemId: string) => {
     if (user) {
@@ -46,7 +48,16 @@ export default function CartPage(){
                 </div>
                 <div className="flex-1">
                   <div className="line-clamp-2 font-medium text-sm">{it.name}</div>
-                  <div className="mt-1"><PriceTag original={it.price} /></div>
+                  <div className="mt-1">
+                    {(() => {
+                      const product = products.find(p => p.id === it.id)
+                      const originalPrice = product?.price.original || it.price
+                      const discountedPrice = it.price
+                      return originalPrice !== discountedPrice ? 
+                        <PriceTag original={originalPrice} discounted={discountedPrice} /> :
+                        <PriceTag original={originalPrice} />
+                    })()}
+                  </div>
                   <div className="mt-2"><QtyCounter value={it.qty} onChange={n=>handleSetQty(it.id, n)} /></div>
                 </div>
                 <button onClick={()=>handleRemove(it.id)} className="rounded-lg border p-2 text-gray-500 hover:bg-red-50 hover:text-red-600 hover:border-red-200" aria-label="Remove item">

@@ -16,10 +16,19 @@ export default function BottomNav(){
 
   const navItems = [
     { href: "/", icon: Home, label: "Home" },
-    { href: "/cart", icon: ShoppingBag, label: "Cart", count: cartItemCount },
-    { href: "/wishlist", icon: Heart, label: "Wishlist", count: wishlistIds.length },
-    { href: "/account", icon: User, label: "Account" },
-    { href: "/referral", icon: Gift, label: "Earn" },
+    { 
+      href: "/cart", 
+      icon: ShoppingBag, 
+      label: "Cart", 
+      count: cartItemCount > 0 ? cartItemCount : undefined 
+    },
+    { 
+      href: "/wishlist", 
+      icon: Heart, 
+      label: "Wishlist", 
+      count: wishlistIds.length > 0 ? wishlistIds.length : undefined 
+    },
+    { href: "/account", icon: Gift, label: "Earn" },
   ];
   
   const Item = ({ href, icon:Icon, label, count }:{ href:string; icon:any; label:string, count?: number }) => {

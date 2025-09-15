@@ -12,7 +12,7 @@ export default function Gallery({ images, isOutOfStock }: { images: string[]; is
 
   return (
     <div>
-      <div className="relative mb-3 aspect-square w-full overflow-hidden rounded-2xl">
+      <div className="relative mb-3 aspect-square w-full max-w-md mx-auto md:max-w-none overflow-hidden rounded-2xl">
         <AnimatePresence initial={false}>
           <motion.div
             key={active}

@@ -1,7 +1,8 @@
 
 'use client'
 import { useState, useEffect } from 'react'
-import { User, Package, Heart, MapPin, LifeBuoy, LogOut, ChevronRight, Edit, Gift } from 'lucide-react'
+import React from 'react'
+import { User, Package, Heart, MapPin, LifeBuoy, LogOut, ChevronRight, Edit, Gift, Star } from 'lucide-react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import AddressManager from '@/components/AddressManager'
@@ -14,12 +15,15 @@ import { Button } from '@/components/ui/button'
 import { useToast } from '@/hooks/use-toast'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import { referralService } from '@/lib/referralService'
+import LuckCard from '@/components/LuckCard'
+import CoinsSection from '@/components/CoinsSection'
 
 const accountSections = {
   DASHBOARD: 'DASHBOARD',
   ADDRESSES: 'ADDRESSES',
   EDIT_PROFILE: 'EDIT_PROFILE',
   REFERRALS: 'REFERRALS',
+  COINS: 'COINS',
 }
 
 const AuthForm = () => {
@@ -86,9 +90,12 @@ export default function AccountPage() {
   const { user, loading, logout } = useAuth()
   const [activeSection, setActiveSection] = useState(accountSections.DASHBOARD)
   const [referralStats, setReferralStats] = useState({ totalEarned: 0, totalReferrals: 0 })
-  const { hasNewOrder } = useOrders()
+  const { hasNewOrder, orders } = useOrders()
   const { hasNewItem } = useWishlist()
   const [isLoadingStats, setIsLoadingStats] = useState(true)
+  const [userCoins, setUserCoins] = useState(5)
+  const [usedScratchCards, setUsedScratchCards] = useState<string[]>([])
+  const [usedSpins, setUsedSpins] = useState<string[]>([])
 
   useEffect(() => {
     const loadReferralStats = async () => {
@@ -107,6 +114,40 @@ export default function AccountPage() {
     }
     
     loadReferralStats()
+  }, [user?.id])
+
+  // Fetch user coins and used scratch cards
+  useEffect(() => {
+    const fetchUserData = async () => {
+      if (!user?.id) return
+      
+      try {
+        // Get coins
+        const coinsResponse = await fetch(`/api/user-data?userId=${user.id}&type=coins`)
+        if (coinsResponse.ok) {
+          const coins = await coinsResponse.json()
+          setUserCoins(coins || 5)
+        }
+        
+        // Get used scratch cards
+        const scratchResponse = await fetch(`/api/user-data?userId=${user.id}&type=scratchCards`)
+        if (scratchResponse.ok) {
+          const used = await scratchResponse.json()
+          setUsedScratchCards(used || [])
+        }
+        
+        // Get used spins
+        const spinsResponse = await fetch(`/api/user-data?userId=${user.id}&type=usedSpins`)
+        if (spinsResponse.ok) {
+          const usedSpinsList = await spinsResponse.json()
+          setUsedSpins(usedSpinsList || [])
+        }
+      } catch (error) {
+        console.error('Error fetching user data:', error)
+      }
+    }
+    
+    fetchUserData()
   }, [user?.id])
   
   if (loading) {
@@ -139,6 +180,26 @@ export default function AccountPage() {
             <ReferralManager />
           </div>
         )
+      case accountSections.COINS:
+        return (
+          <CoinsSection 
+            onBack={() => setActiveSection(accountSections.DASHBOARD)} 
+            userCoins={userCoins} 
+            onCoinsUpdate={setUserCoins}
+            orders={orders || []}
+            usedSpins={usedSpins}
+            referralEarnings={referralStats.totalEarned}
+            onSpinUsed={(orderId) => {
+              const newUsedSpins = [...usedSpins, orderId]
+              setUsedSpins(newUsedSpins)
+              fetch('/api/user-data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: user?.id, type: 'usedSpins', data: newUsedSpins })
+              })
+            }}
+          />
+        )
       case accountSections.DASHBOARD:
       default:
         return (
@@ -164,7 +225,42 @@ export default function AccountPage() {
                   onClick={() => setActiveSection(accountSections.REFERRALS)} 
                 />
                 <DashboardCard icon={Edit} title="Edit Profile" onClick={() => setActiveSection(accountSections.EDIT_PROFILE)} />
+                <DashboardCard 
+                  icon={() => <span className="text-xl">🪙</span>} 
+                  title="My Coins" 
+                  subtitle={`${userCoins} coins available`}
+                  onClick={() => setActiveSection(accountSections.COINS)} 
+                />
             </div>
+
+            {/* Coins & Try Your Luck Card */}
+            {orders && orders.length > 0 && (
+              <div className="mb-6">
+                <LuckCard 
+                  userCoins={userCoins}
+                  orders={orders}
+                  usedScratchCards={usedScratchCards}
+                  onScratchWin={(wonCoins, orderId) => {
+                    const newCoins = userCoins + wonCoins
+                    setUserCoins(newCoins)
+                    const newUsedCards = [...usedScratchCards, orderId]
+                    setUsedScratchCards(newUsedCards)
+                    
+                    // Update database
+                    fetch('/api/user-data', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ userId: user?.id, type: 'coins', data: newCoins })
+                    })
+                    fetch('/api/user-data', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ userId: user?.id, type: 'scratchCards', data: newUsedCards })
+                    })
+                  }}
+                />
+              </div>
+            )}
 
             {/* Referral Stats Banner */}
             {!isLoadingStats && (
@@ -193,6 +289,8 @@ export default function AccountPage() {
         )
     }
   }
+
+
 
   return (
      <motion.div

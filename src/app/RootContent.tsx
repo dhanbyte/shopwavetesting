@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import { Toaster } from '@/components/ui/toast';
 
 import BackInStockPopup from '@/components/BackInStockPopup';
+import WelcomePopup from '@/components/WelcomePopup';
 import { useProductStore } from '@/lib/productStore';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import { useAuth } from '@/context/ClerkAuthContext';
@@ -64,6 +65,7 @@ function RootContentInner({ children }: { children: React.ReactNode }) {
       <BottomNav />
 
       <BackInStockPopup />
+      <WelcomePopup />
       <Toaster />
     </>
   );
