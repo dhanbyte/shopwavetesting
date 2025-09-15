@@ -24,30 +24,37 @@ const nextConfig: NextConfig = {
     return config
   },
   images: {
+    domains: [
+      'images.unsplash.com',
+      'source.unsplash.com',
+      'ik.imagekit.io',
+      'ashramestore.com'
+    ],
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'images.unsplash.com'
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
       },
       {
         protocol: 'https',
-        hostname: 'ashramestore.com'
+        hostname: 'source.unsplash.com',
+        pathname: '/**',
       },
       {
         protocol: 'https',
-        hostname: 'ik.imagekit.io'
+        hostname: 'ik.imagekit.io',
+        pathname: '/**',
       },
       {
         protocol: 'https',
-        hostname: '*.ik.imagekit.io'
+        hostname: '*.ik.imagekit.io',
+        pathname: '/**',
       },
       {
         protocol: 'https',
-        hostname: 'ik.imagekit.io'
-      },
-      {
-        protocol: 'https',
-        hostname: '*.ik.imagekit.io'
+        hostname: 'ashramestore.com',
+        pathname: '/**',
       },
       {
         protocol: 'https',
