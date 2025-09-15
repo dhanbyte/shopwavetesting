@@ -71,35 +71,3 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
-}
-    }
-
-    // Save user to database
-    const result = await db.collection('users').insertOne(newUser);
-
-    return NextResponse.json(
-      { 
-        success: true, 
-        userId: result.insertedId,
-        referredBy: newUser.referredBy
-      },
-      { status: 201 }
-    );
-
-  } catch (error) {
-    console.error('Registration error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
-  }
-}
-
-function generateReferralCode(): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  let result = '';
-  for (let i = 0; i < 8; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return result;
-}
