@@ -2,9 +2,12 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/ClerkAuthContext'
 import { referralService, type ReferralCode, type ReferralStats } from '@/lib/referralService'
-import { Copy, Plus, Share2, Coins } from 'lucide-react'
+import { Copy, Plus, Share2, Users, ArrowUpRight, Loader2, Coins } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
 import { Button } from './ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
+import { Skeleton } from './ui/skeleton'
+import { Badge } from './ui/badge'
 
 export default function ReferralManager() {
   const { user } = useAuth()
@@ -87,122 +90,207 @@ export default function ReferralManager() {
 
   if (!user) return null
 
+  // Loading state
   if (isLoading) {
-    return <div className="text-center py-4">Loading referral codes...</div>
+    return (
+      <div className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Skeleton className="h-32 rounded-lg" />
+          <Skeleton className="h-32 rounded-lg" />
+        </div>
+        <Skeleton className="h-24 w-full rounded-lg" />
+        <Skeleton className="h-48 w-full rounded-lg" />
+      </div>
+    )
   }
 
   return (
-    <div className="space-y-4">
-      {/* Stats Cards */}
-      {stats && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="card p-3 text-center">
-            <div className="text-2xl font-bold text-orange-600">{stats.totalSignups || 0}</div>
-            <div className="text-xs text-gray-600">Total Signups</div>
-          </div>
-          <div className="card p-3 text-center">
-            <div className="text-2xl font-bold text-brand">{stats.totalReferrals}</div>
-            <div className="text-xs text-gray-600">Paid Referrals</div>
-          </div>
-          <div className="card p-3 text-center">
-            <div className="text-2xl font-bold text-blue-600 flex items-center justify-center gap-1">
-              <Coins className="h-5 w-5" />
-              {stats.availableCoins}
-            </div>
-            <div className="text-xs text-gray-600">Available Coins</div>
-          </div>
-          <div className="card p-3 text-center">
-            <div className="text-2xl font-bold text-purple-600">{stats.activeReferralCodes}</div>
-            <div className="text-xs text-gray-600">Active Codes</div>
-          </div>
-        </div>
-      )}
-
-      <div className="flex justify-between items-center">
-        <h2 className="text-xl font-semibold">My Referral Codes</h2>
-        <Button onClick={createReferralCode} disabled={isCreating}>
-          <Plus className="h-4 w-4 mr-2" />
-          {isCreating ? 'Creating...' : 'Create Code'}
-        </Button>
-      </div>
-
-      {referralCodes.length === 0 ? (
-        <div className="text-center py-8 text-gray-500">
-          <p>No referral codes yet.</p>
-          <p className="text-sm">Create your first referral code to start earning!</p>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {referralCodes.map((code) => (
-            <div key={code.id} className="card p-4 flex justify-between items-center">
+    <div className="space-y-6 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      {/* Stats Overview */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Card className="border-l-4 border-blue-500 hover:shadow-md transition-shadow">
+          <CardHeader className="p-4 sm:p-6">
+            <div className="flex items-center justify-between">
               <div>
-                <div className="font-mono text-lg font-bold text-brand">{code.code}</div>
-                <div className="text-sm text-gray-600">
-                  5% discount • Used {code.currentUses}/{code.maxUses} times
-                </div>
-                <div className="text-xs text-gray-500">
-                  Created: {new Date(code.createdAt).toLocaleDateString()}
-                </div>
+                <CardDescription className="text-sm font-medium text-gray-500">Total Earnings</CardDescription>
+                <CardTitle className="text-2xl font-bold text-gray-800">₹{stats?.totalEarned?.toFixed(2) || '0.00'}</CardTitle>
               </div>
-              <div className="flex items-center gap-2">
-                <span className={`px-2 py-1 rounded-full text-xs ${
-                  code.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
-                }`}>
-                  {code.isActive ? 'Active' : 'Inactive'}
-                </span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => shareReferralLink(code.code)}
-                >
-                  <Share2 className="h-4 w-4" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => copyToClipboard(referralService.getShareLink(code.code))}
-                >
-                  <Copy className="h-4 w-4" />
-                </Button>
+              <div className="p-2 rounded-full bg-blue-50">
+                <Coins className="h-6 w-6 text-blue-600" />
               </div>
             </div>
-          ))}
-        </div>
-      )}
+            <div className="mt-2 flex items-center text-sm text-gray-500">
+              <Users className="mr-1 h-4 w-4" />
+              <span>{stats?.totalReferrals || 0} successful referrals</span>
+            </div>
+          </CardHeader>
+        </Card>
 
-      <div className="card p-4 bg-blue-50 border-blue-200">
-        <h3 className="font-semibold text-blue-800 mb-2">How Referrals Work</h3>
-        <ul className="text-sm text-blue-700 space-y-1">
-          <li>• Share your referral link with friends</li>
-          <li>• They get ₹5 discount on eligible products</li>
-          <li>• You get 5 coins only when they make their first purchase</li>
-          <li>• Signups are tracked but coins given only on purchase</li>
-          <li>• 1 coin = ₹1 discount on your orders</li>
-        </ul>
+        <Card className="border-l-4 border-green-500 hover:shadow-md transition-shadow">
+          <CardHeader className="p-4 sm:p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <CardDescription className="text-sm font-medium text-gray-500">Available Balance</CardDescription>
+                <CardTitle className="text-2xl font-bold text-gray-800">₹{stats?.availableBalance?.toFixed(2) || '0.00'}</CardTitle>
+              </div>
+              <div className="p-2 rounded-full bg-green-50">
+                <Coins className="h-6 w-6 text-green-600" />
+              </div>
+            </div>
+            <Button size="sm" className="w-full mt-3 bg-green-600 hover:bg-green-700 text-white">
+              <Coins className="mr-2 h-4 w-4" />
+              Withdraw Earnings
+            </Button>
+          </CardHeader>
+        </Card>
       </div>
 
-      {/* Referral History */}
-      {stats && stats.referralHistory.length > 0 && (
-        <div className="card p-4">
-          <h3 className="font-semibold mb-3">Recent Referrals</h3>
-          <div className="space-y-2">
-            {stats.referralHistory.slice(0, 5).map((reward) => (
-              <div key={reward.id} className="flex justify-between items-center text-sm">
-                <div>
-                  <span className="font-medium">Order #{reward.orderId}</span>
-                  <span className="text-gray-500 ml-2">
-                    {new Date(reward.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1 text-green-600 font-medium">
-                  <Coins className="h-4 w-4" />
-                  +{reward.coins}
-                </div>
-              </div>
-            ))}
+      {/* Referral Link Card */}
+      <Card className="hover:shadow-md transition-shadow">
+        <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle className="text-lg font-semibold text-gray-800">Your Referral Link</CardTitle>
+              <CardDescription className="text-sm text-gray-500">Share this link with friends to earn rewards</CardDescription>
+            </div>
+            <Button 
+              onClick={createReferralCode} 
+              disabled={isCreating}
+              className="mt-3 sm:mt-0 gap-2 bg-blue-600 hover:bg-blue-700 text-white"
+              size="sm"
+            >
+              {isCreating ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Plus className="h-4 w-4" />
+              )}
+              Create New Code
+            </Button>
           </div>
-        </div>
-      )}
+        </CardHeader>
+        <CardContent className="p-4 sm:p-6 pt-0">
+          {referralCodes.length > 0 ? (
+            <div className="space-y-4">
+              {referralCodes.map((code) => (
+                <div key={code.id} className="space-y-3 p-4 bg-gray-50 rounded-lg">
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <div className="flex-1 flex items-center bg-white border rounded-lg px-4 py-2 text-sm font-mono overflow-x-auto">
+                      {referralService.getShareLink(code.code)}
+                    </div>
+                    <div className="flex gap-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        className="w-full sm:w-auto"
+                        onClick={() => copyToClipboard(referralService.getShareLink(code.code))}
+                      >
+                        <Copy className="h-4 w-4 mr-1" /> Copy
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        className="w-full sm:w-auto"
+                        onClick={() => shareReferralLink(code.code)}
+                      >
+                        <Share2 className="h-4 w-4 mr-1" /> Share
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                      {code.discountPercentage}% OFF
+                    </Badge>
+                    <span className="text-gray-500">Used {code.usedCount || 0} times</span>
+                    {code.isActive ? (
+                      <Badge variant="success" className="ml-auto">Active</Badge>
+                    ) : (
+                      <Badge variant="outline" className="ml-auto">Inactive</Badge>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-8 space-y-4">
+              <p className="text-gray-500">You don't have any referral codes yet.</p>
+              <Button 
+                onClick={createReferralCode} 
+                disabled={isCreating}
+                className="gap-2 bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                {isCreating ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Plus className="h-4 w-4" />
+                )}
+                Create Your First Referral Code
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Recent Referrals */}
+      <Card className="hover:shadow-md transition-shadow">
+        <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle className="text-lg font-semibold text-gray-800">Recent Referrals</CardTitle>
+              <CardDescription className="text-sm text-gray-500">People who joined using your referral</CardDescription>
+            </div>
+            <Button variant="ghost" size="sm" className="gap-1 text-blue-600 hover:text-blue-700 mt-2 sm:mt-0">
+              View All <ArrowUpRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent className="p-4 sm:p-6 pt-0">
+          {stats?.recentReferrals && stats.recentReferrals.length > 0 ? (
+            <div className="space-y-3">
+              {stats.recentReferrals.map((ref, index) => (
+                <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+                  <div className="flex items-center space-x-3">
+                    <div className="flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full bg-blue-100">
+                      <Users className="h-5 w-5 text-blue-600" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-gray-900 truncate">{ref.email || 'New User'}</p>
+                      <p className="text-xs text-gray-500">
+                        Joined on {new Date(ref.joinedAt).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </div>
+                  <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                    +₹{ref.earnedAmount?.toFixed(2) || '0.00'}
+                  </Badge>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-50">
+                <Users className="h-6 w-6 text-blue-600" />
+              </div>
+              <h3 className="mt-3 text-sm font-medium text-gray-900">No referrals yet</h3>
+              <p className="mt-1 text-sm text-gray-500">Share your referral link to start earning rewards</p>
+              {referralCodes.length > 0 && (
+                <div className="mt-6">
+                  <Button 
+                    variant="outline"
+                    className="border-blue-100 bg-blue-50 text-blue-700 hover:bg-blue-100"
+                    onClick={() => {
+                      const link = referralService.getShareLink(referralCodes[0].code);
+                      copyToClipboard(link);
+                    }}
+                  >
+                    <Copy className="h-4 w-4 mr-2" />
+                    Copy Referral Link
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   )
 }

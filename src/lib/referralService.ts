@@ -177,17 +177,39 @@ export class ReferralService {
 
   // Get referral statistics for a user
   async getReferralStats(userId: string): Promise<ReferralStats> {
+    if (!userId) {
+      console.error('User ID is required to fetch referral stats')
+      return this.getDefaultStats()
+    }
+    
     try {
-      const response = await fetch(`/api/referrals/stats?userId=${userId}`)
-      if (response.ok) {
-        return await response.json()
+      const response = await fetch(`/api/referrals/stats?userId=${userId}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache'
+        }
+      })
+      
+      if (!response.ok) {
+        console.error('Failed to fetch referral stats:', response.status, response.statusText)
+        return this.getDefaultStats()
       }
+      
+      const data = await response.json()
+      return data
+      
     } catch (error) {
       console.error('Error getting referral stats:', error)
+      return this.getDefaultStats()
     }
+  }
+  
+  // Return default stats object
+  private getDefaultStats(): ReferralStats {
     return { 
       totalReferrals: 0,
-      totalSignups: 0, 
+      totalSignups: 0,
       totalEarnings: 0, 
       totalCoins: 0,
       usedCoins: 0,

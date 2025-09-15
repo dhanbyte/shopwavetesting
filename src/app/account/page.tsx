@@ -13,6 +13,7 @@ import { SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { Button } from '@/components/ui/button'
 import { useToast } from '@/hooks/use-toast'
 import LoadingSpinner from '@/components/LoadingSpinner'
+import { referralService } from '@/lib/referralService'
 
 const accountSections = {
   DASHBOARD: 'DASHBOARD',
@@ -84,8 +85,29 @@ const EditProfileSection = ({ onBack }: { onBack: () => void }) => {
 export default function AccountPage() {
   const { user, loading, logout } = useAuth()
   const [activeSection, setActiveSection] = useState(accountSections.DASHBOARD)
+  const [referralStats, setReferralStats] = useState({ totalEarned: 0, totalReferrals: 0 })
   const { hasNewOrder } = useOrders()
   const { hasNewItem } = useWishlist()
+  const [isLoadingStats, setIsLoadingStats] = useState(true)
+
+  useEffect(() => {
+    const loadReferralStats = async () => {
+      if (!user?.id) return
+      try {
+        const stats = await referralService.getReferralStats(user.id)
+        setReferralStats({
+          totalEarned: stats?.totalEarned || 0,
+          totalReferrals: stats?.totalReferrals || 0
+        })
+      } catch (error) {
+        console.error('Error loading referral stats:', error)
+      } finally {
+        setIsLoadingStats(false)
+      }
+    }
+    
+    loadReferralStats()
+  }, [user?.id])
   
   if (loading) {
     return <div className="flex justify-center py-10"><LoadingSpinner /></div>
@@ -135,9 +157,34 @@ export default function AccountPage() {
                 <DashboardCard icon={Package} title="My Orders" href="/orders" hasNotification={hasNewOrder} />
                 <DashboardCard icon={Heart} title="Wishlist" href="/wishlist" hasNotification={hasNewItem} />
                 <DashboardCard icon={MapPin} title="My Addresses" onClick={() => setActiveSection(accountSections.ADDRESSES)} />
-                <DashboardCard icon={Gift} title="Referrals" onClick={() => setActiveSection(accountSections.REFERRALS)} />
+                <DashboardCard 
+                  icon={Gift} 
+                  title="Referrals" 
+                  subtitle={!isLoadingStats ? `${referralStats.totalReferrals} friends joined` : 'Loading...'}
+                  onClick={() => setActiveSection(accountSections.REFERRALS)} 
+                />
                 <DashboardCard icon={Edit} title="Edit Profile" onClick={() => setActiveSection(accountSections.EDIT_PROFILE)} />
             </div>
+
+            {/* Referral Stats Banner */}
+            {!isLoadingStats && (
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 mb-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-medium text-gray-900">Your Referral Earnings</h3>
+                    <p className="text-2xl font-bold text-indigo-600">₹{referralStats.totalEarned.toFixed(2)}</p>
+                    <p className="text-sm text-gray-500">Earned from {referralStats.totalReferrals} referrals</p>
+                  </div>
+                  <Button 
+                    onClick={() => setActiveSection(accountSections.REFERRALS)}
+                    variant="outline"
+                    className="border-indigo-200 text-indigo-600 hover:bg-indigo-50"
+                  >
+                    View Details
+                  </Button>
+                </div>
+              </div>
+            )}
 
             <div className="card p-4">
                  <AccountLink title="Logout" icon={LogOut} onClick={logout} />
@@ -160,12 +207,29 @@ export default function AccountPage() {
   )
 }
 
-const DashboardCard = ({ icon: Icon, title, href, onClick, hasNotification }: { icon: React.ElementType, title: string, href?: string, onClick?: () => void, hasNotification?: boolean }) => {
+const DashboardCard = ({ 
+  icon: Icon, 
+  title, 
+  subtitle,
+  href, 
+  onClick, 
+  hasNotification 
+}: { 
+  icon: React.ElementType, 
+  title: string, 
+  subtitle?: string,
+  href?: string, 
+  onClick?: () => void, 
+  hasNotification?: boolean 
+}) => {
   const content = (
       <div className="card p-4 text-center flex flex-col items-center justify-center h-full relative">
           {hasNotification && <div className="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full blinking-dot"></div>}
-          <Icon className="w-8 h-8 text-brand" />
-          <h3 className="font-semibold">{title}</h3>
+          <div className="p-2 mb-2 rounded-full bg-indigo-50">
+            <Icon className="w-6 h-6 text-indigo-600" />
+          </div>
+          <h3 className="font-semibold text-sm">{title}</h3>
+          {subtitle && <p className="text-xs text-gray-500 mt-1">{subtitle}</p>}
       </div>
   );
 

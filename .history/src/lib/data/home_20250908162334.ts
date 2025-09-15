@@ -8,7 +8,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 90, discounted: 75, currency: '₹' },
+    price: { original: 90, discounted: 87, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/1.webp?updatedAt=1756551012208',
     extraImages: [
@@ -38,7 +38,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 90, discounted: 75, currency: '₹' },
+    price: { original: 90, discounted: 85, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/CungRgcJXa.webp?updatedAt=1756551868645',
     extraImages: [
@@ -67,7 +67,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 540, discounted: 450, currency: '₹' },
+    price: { original: 540, discounted: 472, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/6CMjJcPE2R.webp?updatedAt=1756551868700',
     extraImages: [
@@ -98,7 +98,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 540, discounted: 450, currency: '₹' },
+    price: { original: 540, discounted: 470, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/7W4Dam1Bue.webp?updatedAt=1756551876948',
     extraImages: [
@@ -128,7 +128,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 149, discounted: 59, currency: '₹' },
+    price: { original: 149, discounted: 78, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/01_a035a900-f3f6-4c88-86c0-5d278cf6fb98.webp?updatedAt=1756551877255',
     extraImages: [
@@ -159,7 +159,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 110, discounted: 89, currency: '₹' },
+    price: { original: 110, discounted: 92, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/L9PhUAQPgV.webp?updatedAt=1756551876797',
     extraImages: [
@@ -187,7 +187,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 250, discounted: 199, currency: '₹' },
+    price: { original: 250, discounted: 214, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/2/3/cT5BpKi2Ow.webp?updatedAt=1756552180247',
     extraImages: [
@@ -215,7 +215,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 70, discounted: 59, currency: '₹' },
+    price: { original: 70, discounted: 66, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/2/3/4/lL5t88hCbz.webp?updatedAt=1756552309483',
     extraImages: [
@@ -243,7 +243,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'LT',
     category: 'Home',
     subcategory: 'Puja-Essentials',
-    price: { original: 90, discounted: 75, currency: '₹' },
+    price: { original: 190, discounted: 84, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/5/26vfq3hj5V.webp?updatedAt=1756552849450',
     extraImages: [
@@ -269,7 +269,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'MintGuard',
     category: 'Home',
     subcategory: 'Bathroom-Accessories',
-    price: { original: 49, discounted: 15, currency: '₹' },
+    price: { original: 149, discounted: 26, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/6/e7f464c4-3c4f-4b07-82f4-e4d1eee94930_1.b3569a78f0f854174520dbe2b1ef52d8.webp?updatedAt=1756553055215',
     extraImages: [
@@ -299,7 +299,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'hydrozilla',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 199, discounted: 48, currency: '₹' },
+    price: { original: 199, discounted: 56, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/5_d1720387-45fc-43af-bcd8-ba7c37986e76.webp?updatedAt=1756553382584',
     extraImages: [
@@ -329,7 +329,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'hydrozilla',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 299, discounted: 110, currency: '₹' },
+    price: { original: 299, discounted: 129, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1_31242c97-2033-47e7-94cf-fd24e03fd330.webp?updatedAt=1756553608008',
     extraImages: [
@@ -358,7 +358,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Serve Stellar',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 499, discounted: 204, currency: '₹' },
+    price: { original: 499, discounted: 218, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/bd66b63f-f0f4-42a4-8f68-e30f27b88ab3.webp?updatedAt=1756554625992',
     extraImages: [
@@ -388,7 +388,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 399, discounted: 177, currency: '₹' },
+    price: { original: 399, discounted: 181, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%20saman/01_a4e3c239-73ae-4939-8b28-aa03ed6f760f%20(1).webp',
     extraImages: [
@@ -462,7 +462,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'ToolMate Pro',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 199, discounted: 57, currency: '₹' },
+    price: { original: 199, discounted: 68, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%20saman/02_76c58758-d248-41d7-8ab1-ec841eec541b.jpg?updatedAt=1756555743795',
     extraImages: [
@@ -510,7 +510,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Liger',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 30, discounted: 12, currency: '₹' },
+    price: { original: 30, discounted: 16, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%20saman/Dry-Fruit-Slicer-01.webp?updatedAt=1756556107715',
     extraImages: [
@@ -534,7 +534,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Bake &amp; Dwell',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 99, discounted: 19, currency: '₹' },
+    price: { original: 99, discounted: 21, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%20saman/silicone-spatula-0_f8542c73-3fb5-4893-a53f-ef39163db274.webp?updatedAt=1756565944122',
     extraImages: [
@@ -558,7 +558,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 99, discounted: 16, currency: '₹' },
+    price: { original: 99, discounted: 22, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%20saman/4image_abeba7a7-2049-46cb-8970-62c3a5c23d78.webp?updatedAt=1756568977303',
     extraImages: [
@@ -582,7 +582,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 399, discounted: 155, currency: '₹' },
+    price: { original: 399, discounted: 165, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%20saman/Chopping-Board-01.webp?updatedAt=1756569319126',
     extraImages: [
@@ -606,7 +606,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'XcelCraft',
     category: 'Home',
     subcategory: 'Household-Appliances',
-    price: { original: 199, discounted: 73, currency: '₹' },
+    price: { original: 199, discounted: 83, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%20saman/02_13a215dc-07e6-4d05-98bc-dd30f55e92dc.webp?updatedAt=1756570041249',
     extraImages: [
@@ -628,7 +628,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'DeoDap',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 149, discounted: 45, currency: '₹' },
+    price: { original: 149, discounted: 68, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%20saman/05_2612225e-b365-47d5-8f6d-91b2f64d6373.webp?updatedAt=1756555305078',
     extraImages: [
@@ -652,7 +652,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Dabster',
     category: 'Home',
     subcategory: 'Household-Appliances',
-    price: { original: 245, discounted: 51, currency: '₹' },
+    price: { original: 245, discounted: 59, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/0060_power_free_blender.webp?updatedAt=1756575252825',
     extraImages: [
@@ -676,7 +676,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Apex',
     category: 'Home',
     subcategory: 'Household-Appliances',
-    price: { original: 399, discounted: 109, currency: '₹' },
+    price: { original: 399, discounted: 116, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/01_605b09bc-2596-43ba-879e-cb674ebb53fc.webp?updatedAt=1756575414373',
     extraImages: [
@@ -700,7 +700,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 90, discounted: 21, currency: '₹' },
+    price: { original: 90, discounted: 34, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/0087_apple_cutter%20(1).webp',
     extraImages: [
@@ -724,7 +724,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 199, discounted: 38, currency: '₹' },
+    price: { original: 199, discounted: 49, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/4/06_3ee6aae0-986a-4635-9ba4-ad1a724bbba1.webp?updatedAt=1756575786690',
     extraImages: [
@@ -748,7 +748,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 99, discounted: 24, currency: '₹' },
+    price: { original: 99, discounted: 34, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/5/02_01442f2e-c767-42c1-b760-bfcb8474520c.webp?updatedAt=1756576041034',
     extraImages: [
@@ -772,7 +772,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 499, discounted: 258, currency: '₹' },
+    price: { original: 499, discounted: 268, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/01_77cdefb0-c1c5-4f13-a75e-17d6e32347dd%20(1).webp',
     extraImages: [
@@ -796,7 +796,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 199, discounted: 67, currency: '₹' },
+    price: { original: 199, discounted: 78, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/8/4_16ad88c6-dc34-4e48-a418-ee763234ca32.webp?updatedAt=1756576489894',
     extraImages: [
@@ -820,7 +820,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 299, discounted: 90, currency: '₹' },
+    price: { original: 299, discounted: 107, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/01_cc5a92dd-0a00-4c39-96ae-9b2712800de5%20(1).webp',
     extraImages: [
@@ -844,7 +844,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'Quickslice',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 199, discounted: 70, currency: '₹' },
+    price: { original: 199, discounted: 87, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/13/6112kAbw9SL._SL1000__1.webp?updatedAt=1756577109467',
     extraImages: [
@@ -867,7 +867,7 @@ export const HOME_PRODUCTS: Product[] = [
     brand: 'ToolMate Pro',
     category: 'Home',
     subcategory: 'Kitchenware',
-    price: { original: 199, discounted: 101, currency: '₹' },
+    price: { original: 199, discounted: 111, currency: '₹' },
     quantity: 100,
     image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/kichan%202/15/02_f301d440-9c0b-4b54-a1c2-025f99fabcfc.webp?updatedAt=1756577520429',
     extraImages: [
@@ -894,7 +894,7 @@ export const HOME_PRODUCTS: Product[] = [
     "subcategory": "Kitchenware",
     "price": {
       "original": 199,
-      "discounted": 96,
+      "discounted": 112,
       "currency": "₹"
     },
     "quantity": 100,
@@ -936,7 +936,7 @@ export const HOME_PRODUCTS: Product[] = [
     "subcategory": "Kitchenware",
     "price": {
       "original": 79,
-      "discounted": 29,
+      "discounted": 34,
       "currency": "₹"
     },
     "quantity": 100,
@@ -976,7 +976,7 @@ export const HOME_PRODUCTS: Product[] = [
     "subcategory": "Kitchenware",
     "price": {
       "original": 249,
-      "discounted": 109,
+      "discounted": 119,
       "currency": "₹"
     },
     "quantity": 100,
@@ -1019,7 +1019,7 @@ export const HOME_PRODUCTS: Product[] = [
     "subcategory": "Kitchenware",
     "price": {
       "original": 499,
-      "discounted": 205,
+      "discounted": 215,
       "currency": "₹"
     },
     "quantity": 100,
@@ -1061,7 +1061,7 @@ export const HOME_PRODUCTS: Product[] = [
     "subcategory": "Kitchenware",
     "price": {
       "original": 149,
-      "discounted": 77,
+      "discounted": 84,
       "currency": "₹"
     },
     "quantity": 100,
@@ -1144,7 +1144,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'Supermom',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 320, discounted: 143, currency: '₹' },
+  price: { original: 320, discounted: 153, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/Slicer-03_e1cc5383-f73c-4b4c-be6e-66ec9d2212a0.webp?updatedAt=1757053183823',
   extraImages: [
@@ -1168,7 +1168,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'Vastate',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 652, discounted: 155, currency: '₹' },
+  price: { original: 652, discounted: 167, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/300-30003_b3f1da46-5f4f-49e5-bf52-cbfd371c59d8.webp?updatedAt=1757053396031',
   extraImages: [
@@ -1192,7 +1192,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'Vastate',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 199, discounted: 49, currency: '₹' },
+  price: { original: 199, discounted: 54, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/03_85a51842-069a-4f87-8ef2-002254a476e5.webp?updatedAt=1757053645972',
   extraImages: [
@@ -1216,7 +1216,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'Vastate',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 399, discounted: 154, currency: '₹' },
+  price: { original: 399, discounted: 164, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/06_dfa960fe-ef63-4d01-a06a-058b1dbc331f.webp?updatedAt=1757054285274',
   extraImages: [
@@ -1240,7 +1240,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'Quickslice',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 140, discounted: 41, currency: '₹' },
+  price: { original: 140, discounted: 67, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/4_4706b4ab-6e7e-4c48-92db-9b715a6901b6.webp?updatedAt=1757054791713',
   extraImages: [
@@ -1264,7 +1264,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'Quickslice',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 199, discounted: 45, currency: '₹' },
+  price: { original: 199, discounted: 68, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/18_8df6458f-f740-4387-94c7-1ac040e8505d.webp?updatedAt=1757055016937',
   extraImages: [
@@ -1288,7 +1288,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'Quickslice',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 240, discounted: 67, currency: '₹' },
+  price: { original: 240, discounted: 84, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/4_562255a8-4f3d-4321-88e2-7593ccc14425.webp?updatedAt=1757055316393',
   extraImages: [
@@ -1312,7 +1312,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'ToolMate Pro',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 199, discounted: 26, currency: '₹' },
+  price: { original: 199, discounted: 32, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_1da6f851-411e-4a91-b9cd-32f8857c7579.webp?updatedAt=1757056912175',
   extraImages: [
@@ -1336,7 +1336,7 @@ export const HOME_PRODUCTS: Product[] = [
   brand: 'ToolMate Pro',
   category: 'Home',
   subcategory: 'Kitchenware',
-  price: { original: 199, discounted: 90, currency: '₹' },
+  price: { original: 199, discounted: 99, currency: '₹' },
   quantity: 100,
   image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/3_768254d2-17c1-4785-8b7b-4ef528426977.webp?updatedAt=1757057059509',
   extraImages: [
@@ -1385,7 +1385,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "Tidy Table",
     "category": "Home",
     "subcategory": "Food Storage",
-    "price": { "original": 299, "discounted": 113, "currency": "₹" },
+    "price": { "original": 299, "discounted": 126, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/03_57364491-e50c-40c1-a673-91264c302430.webp?updatedAt=1757179473491",
     "extraImages": [
@@ -1409,7 +1409,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "hydrozilla",
     "category": "Home",
     "subcategory": "Drinkware",
-    "price": { "original": 699, "discounted": 347, "currency": "₹" },
+    "price": { "original": 699, "discounted": 355, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/Tumbler-04_8520f518-fd21-4ca9-98f2-149e361dda36.webp?updatedAt=1757179631247",
     "extraImages": [
@@ -1433,7 +1433,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "DeoDap",
     "category": "Home",
     "subcategory": "Drinkware",
-    "price": { "original": 699, "discounted": 346, "currency": "₹" },
+    "price": { "original": 699, "discounted": 356, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/Tumbler-04.webp?updatedAt=1757179786552",
     "extraImages": [
@@ -1457,7 +1457,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "Supermom",
     "category": "Home",
     "subcategory": "Drinkware",
-    "price": { "original": 399, "discounted": 129, "currency": "₹" },
+    "price": { "original": 399, "discounted": 139, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/Panda-ship-mug-04.webp?updatedAt=1757179935253",
     "extraImages": [
@@ -1481,7 +1481,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "Supermom",
     "category": "Home",
     "subcategory": "Drinkware",
-    "price": { "original": 899, "discounted": 310, "currency": "₹" },
+    "price": { "original": 899, "discounted": 328, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/Coffee-Mug-03.webp?updatedAt=1757180076108",
     "extraImages": [
@@ -1505,7 +1505,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "Supermom",
     "category": "Home",
     "subcategory": "Kitchenware",
-    "price": { "original": 225, "discounted": 75, "currency": "₹" },
+    "price": { "original": 225, "discounted": 79, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/sku_ada24fcc-b312-42c0-8723-595d9f96b36f.webp?updatedAt=1757180349427",
     "extraImages": [
@@ -1529,7 +1529,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "Supermom",
     "category": "Home",
     "subcategory": "Drinkware",
-    "price": { "original": 420, "discounted": 176, "currency": "₹" },
+    "price": { "original": 420, "discounted": 186, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/Matt-glass-01.avif?updatedAt=1757180576347",
     "extraImages": [
@@ -1553,7 +1553,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "Supermom",
     "category": "Home",
     "subcategory": "Drinkware",
-    "price": { "original": 299, "discounted": 155, "currency": "₹" },
+    "price": { "original": 299, "discounted": 165, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/ShakeGlass-Liveimage.webp?updatedAt=1757180945998",
     "extraImages": [
@@ -1577,7 +1577,7 @@ export const HOME_PRODUCTS: Product[] = [
     "brand": "Ganesh",
     "category": "Home",
     "subcategory": "Food Storage",
-    "price": { "original": 299, "discounted": 145, "currency": "₹" },
+    "price": { "original": 299, "discounted": 155, "currency": "₹" },
     "quantity": 100,
     "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_fa5c12ae-d2d3-4687-9d11-4ba8dbad4d74.webp?updatedAt=1757181728539",
     "extraImages": [
@@ -1593,10 +1593,361 @@ export const HOME_PRODUCTS: Product[] = [
     "taxPercent": 18,
     "sku": "8109_ganesh_sprout_maker_2lay",
     "specifications": { "Country of Origin": "India", "Dimensions": "21cm x 11cm x 11cm", "Weight": "325g" }
+  },
+  {
+  "id": "2374",
+  "slug": "electric-mini-garlic-chopper-250ml",
+  "name": "Electric Mini Garlic Chopper (250ml)",
+  "brand": "Quickslice",
+  "category": "Electronics",
+  "subcategory": "Kitchen Appliances",
+  "price": { "original": 599, "discounted": 195, "currency": "₹" },
+  "quantity": 100,
+  "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/2_869434bf-ee0b-489c-9523-f47273b77e69.avif?updatedAt=1757138819966",
+  "extraImages": [
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/1_e43bcfe1-4ce2-4cf3-9ed8-a56d8b9013be.webp?updatedAt=1757138819977",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/04ef184e-dec6-4d7c-a84c-161acd0935ca.jpg?updatedAt=1757138820134",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/60a702f6-36db-4ceb-b385-42d9bac83edc.jpg?updatedAt=1757138820070"
+  ],
+  "description": "Kitchen Portable USB Rechargeable Electric Fruit Vegetable Onion Garlic Cutter/Chopper/Slicer/Food Processor with one touch button operation",
+  "shortDescription": "USB rechargeable electric garlic chopper with one-touch operation",
+  "features": ["USB rechargeable", "One-touch operation", "Wireless design", "Easy to clean", "Portable and compact"],
+  "ratings": { "average": 4.2, "count": 31 },
+  "taxPercent": 18,
+  "sku": "2374_usb_garlic_chopper",
+  "specifications": { "Country of Origin": "China", "Capacity": "250ml", "Power": "USB Rechargeable" }
+},
+{
+  "id": "7160",
+  "slug": "stainless-steel-watermelon-cutter-windmill-slicer",
+  "name": "Stainless Steel Washable Watermelon Cutter – Windmill Slicer & Peeler",
+  "brand": "Quickslice",
+  "category": "Home",
+  "subcategory": "Kitchen Tools",
+  "price": { "original": 299, "discounted": 73, "currency": "₹" },
+  "quantity": 100,
+  "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_af19803f-0274-4f7b-829b-3974c9c6365d.avif?updatedAt=1757139103515",
+  "extraImages": [
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_372861f3-47ac-40de-b185-1f39a8cf5abf.avif?updatedAt=1757139103833",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_70943d99-9b0e-414a-9045-806709570e32.avif?updatedAt=1757139103686",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/7160_watermelon_slice_cutter.avif?updatedAt=1757139103796"
+  ],
+  "description": "Stainless Steel Washable Watermelon Cutter Windmill Slicer Cutter Peeler for Home/Smart Kitchen Tool Easy to Use",
+  "shortDescription": "Windmill automatic watermelon cutter with push-to-cut design",
+  "features": ["Windmill automatic cutter", "One-push cut", "Safe for kids", "Easy to clean", "Stainless steel construction"],
+  "ratings": { "average": 4.1, "count": 25 },
+  "taxPercent": 18,
+  "sku": "7160_watermelon_slice_cutter",
+  "specifications": { "Country of Origin": "China", "Dimensions": "30cm x 7cm x 4cm", "Weight": "140g" }
+},
+{
+  "id": "2812",
+  "slug": "triangle-3-tier-plastic-storage-rack",
+  "name": "Triangle 3-Tier Plastic Storage Rack for Kitchen, Bathroom & Office",
+  "brand": "VoltDesk",
+  "category": "Home",
+  "subcategory": "Storage & Organization",
+  "price": { "original": 299, "discounted": 110, "currency": "₹" },
+  "quantity": 100,
+  "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/06_d748bf1f-ff1c-42fe-9c83-826bd1544147.avif?updatedAt=1757139337543",
+  "extraImages": [
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_0d6cad72-48f6-4147-a577-18144bf093aa.avif?updatedAt=1757139337614",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_42cc491f-37b6-46ef-85d1-5f6d082e1416.avif?updatedAt=1757139337738",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/03_671daafb-5628-4513-9744-cf2b679e1666.avif?updatedAt=1757139337810"
+  ],
+  "description": "Triangle Storage Plastic 3-Tier Rack Shelf For Kitchen, Living Room, Bathroom, Office with multi-purpose usage",
+  "shortDescription": "Multi-purpose 3-tier triangle storage rack for home organization",
+  "features": ["Virgin plastic material", "Multi-purpose usage", "Lightweight and portable", "Odorless and non-toxic", "Easy to clean"],
+  "ratings": { "average": 4.4, "count": 39 },
+  "taxPercent": 18,
+  "sku": "2812_triangle_storage_rack_50cm",
+  "specifications": { "Country of Origin": "India", "Dimensions": "39cm x 23cm x 7cm", "Weight": "535g" }
+},
+{
+  "id": "2065",
+  "slug": "6-blade-2in1-manual-food-chopper-1000ml",
+  "name": "6 BLADE 2IN1 MANUAL FOOD CHOPPER, COMPACT & POWERFUL HAND HELD VEGETABLE CHOPPER (1000Ml)",
+  "brand": "Quickslice",
+  "category": "Home",
+  "subcategory": "Kitchen Tools",
+  "price": { "original": 199, "discounted": 90, "currency": "₹" },
+  "quantity": 100,
+  "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_bcb0e7cb-e52c-4233-b3dc-4c4a6d2e139a.avif?updatedAt=1757139553969",
+  "extraImages": [
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/03_e60ddcb7-6794-48be-892f-052e503c5f0b.webp?updatedAt=1757139554343",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/07_96a5d59a-190c-4eb3-bbfb-75e734e4943b.webp?updatedAt=1757139554403",
+    "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_0051f7de-e273-4754-bae7-8183dcd0565e.avif?updatedAt=1757139553665"
+  ],
+  "description": "Vegetable Chopper, Cutter, Mixer for Kitchen with Stainless Steel Blade. Perfect for Processing onions, garlic, tomatoes, vegetables, salads, herbs, fruits, boneless meat, nuts",
+  "shortDescription": "6-blade manual food chopper with stainless steel blades",
+  "features": ["6 stainless steel blades", "Unbreakable ABS plastic", "Dishwasher safe", "Easy to clean", "Compact design"],
+  "ratings": { "average": 4.3, "count": 27 },
+  "taxPercent": 18,
+  "sku": "2065_6blade_1000ml_chopper",
+  "specifications": { "Country of Origin": "India", "Capacity": "1000ml", "Dimensions": "13cm x 13cm x 14cm", "Weight": "290g" }
+},
+
+  {
+    "id": "2374",
+    "slug": "electric-mini-garlic-chopper-250ml",
+    "name": "Electric Mini Garlic Chopper (250ml)",
+    "brand": "Quickslice",
+    "category": "Electronics",
+    "subcategory": "Kitchen Appliances",
+    "price": { "original": 599, "discounted": 195, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/2_869434bf-ee0b-489c-9523-f47273b77e69.avif?updatedAt=1757138819966",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/1_e43bcfe1-4ce2-4cf3-9ed8-a56d8b9013be.webp?updatedAt=1757138819977"],
+    "description": "USB Rechargeable Electric Garlic Chopper with one-touch operation",
+    "shortDescription": "Electric garlic chopper with USB charging",
+    "features": ["USB rechargeable", "One-touch operation", "Portable"],
+    "ratings": { "average": 4.2, "count": 31 },
+    "taxPercent": 18,
+    "sku": "2374_usb_garlic_chopper",
+    "specifications": { "Country of Origin": "China", "Capacity": "250ml" }
+  },
+  {
+    "id": "7160",
+    "slug": "watermelon-cutter-windmill-slicer",
+    "name": "Stainless Steel Watermelon Cutter – Windmill Slicer",
+    "brand": "Quickslice",
+    "category": "Home",
+    "subcategory": "Kitchen Tools",
+    "price": { "original": 299, "discounted": 73, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_af19803f-0274-4f7b-829b-3974c9c6365d.avif?updatedAt=1757139103515",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_372861f3-47ac-40de-b185-1f39a8cf5abf.avif?updatedAt=1757139103833"],
+    "description": "Windmill automatic watermelon cutter with push-to-cut design",
+    "shortDescription": "Automatic watermelon slicer",
+    "features": ["Windmill cutter", "One-push cut", "Safe for kids"],
+    "ratings": { "average": 4.1, "count": 25 },
+    "taxPercent": 18,
+    "sku": "7160_watermelon_slice_cutter",
+    "specifications": { "Country of Origin": "China", "Weight": "140g" }
+  },
+  {
+    "id": "2812",
+    "slug": "triangle-3-tier-storage-rack",
+    "name": "Triangle 3-Tier Plastic Storage Rack",
+    "brand": "VoltDesk",
+    "category": "Home",
+    "subcategory": "Storage & Organization",
+    "price": { "original": 299, "discounted": 110, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/06_d748bf1f-ff1c-42fe-9c83-826bd1544147.avif?updatedAt=1757139337543",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_0d6cad72-48f6-4147-a577-18144bf093aa.avif?updatedAt=1757139337614"],
+    "description": "Multi-purpose 3-tier storage rack for kitchen, bathroom, office",
+    "shortDescription": "Triangle storage rack for home organization",
+    "features": ["Virgin plastic", "Multi-purpose", "Lightweight"],
+    "ratings": { "average": 4.4, "count": 39 },
+    "taxPercent": 18,
+    "sku": "2812_triangle_storage_rack_50cm",
+    "specifications": { "Country of Origin": "India", "Weight": "535g" }
+  },
+  {
+    "id": "2065",
+    "slug": "6-blade-manual-food-chopper-1000ml",
+    "name": "6 Blade Manual Food Chopper (1000ml)",
+    "brand": "Quickslice",
+    "category": "Home",
+    "subcategory": "Kitchen Tools",
+    "price": { "original": 199, "discounted": 90, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_bcb0e7cb-e52c-4233-b3dc-4c4a6d2e139a.avif?updatedAt=1757139553969",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/03_e60ddcb7-6794-48be-892f-052e503c5f0b.webp?updatedAt=1757139554343"],
+    "description": "Manual vegetable chopper with 6 stainless steel blades",
+    "shortDescription": "6-blade manual food chopper",
+    "features": ["6 steel blades", "Dishwasher safe", "Compact design"],
+    "ratings": { "average": 4.3, "count": 27 },
+    "taxPercent": 18,
+    "sku": "2065_6blade_1000ml_chopper",
+    "specifications": { "Country of Origin": "India", "Capacity": "1000ml" }
+  },
+  {
+    "id": "2670",
+    "slug": "2in1-handy-chopper-slicer-1ltr",
+    "name": "2 in 1 Handy Chopper & Slicer (1L)",
+    "brand": "Quickslice",
+    "category": "Home",
+    "subcategory": "Kitchen Tools",
+    "price": { "original": 199, "discounted": 112, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/4image_91a757cb-7e0a-4bfb-901e-779bc29199c4.webp?updatedAt=1757139682940",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/1image_1061d2a9-f6b5-43e3-b48c-1b0a27a4e46d.webp?updatedAt=1757139683043"],
+    "description": "2 in 1 handy chopper and slicer for fruits, vegetables, cheese",
+    "shortDescription": "Dual function chopper and slicer",
+    "features": ["2 in 1 design", "Safe to use", "Transportable"],
+    "ratings": { "average": 4.0, "count": 3 },
+    "taxPercent": 18,
+    "sku": "2670_2in1_handy_chopper_1ltr",
+    "specifications": { "Country of Origin": "India", "Weight": "260g" }
+  },
+  {
+    "id": "11552",
+    "slug": "apex-stainless-steel-2in1-slicer",
+    "name": "Apex Stainless Steel Slicer (2-in-1)",
+    "brand": "Apex",
+    "category": "Home",
+    "subcategory": "Kitchen Tools",
+    "price": { "original": 499, "discounted": 159, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/sku_872ac7b8-0efd-405f-98f0-9872105ddb09.webp?updatedAt=1757150467988",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_73e9d212-8c24-4565-abf9-5d65745f4425.webp?updatedAt=1757150467776"],
+    "description": "2-in-1 stainless steel slicer and grater with dual function",
+    "shortDescription": "Dual function slicer and grater",
+    "features": ["Stainless steel", "Dual functionality", "Dishwasher safe"],
+    "ratings": { "average": 4.5, "count": 51 },
+    "taxPercent": 18,
+    "sku": "11552_apex_2in1_slicer_n_grater_21sg",
+    "specifications": { "Country of Origin": "India", "Dimensions": "24cm x 10cm x 4cm" }
+  },
+  {
+    "id": "5688",
+    "slug": "silicone-spatula-baking-cooking",
+    "name": "Silicone Spatula for Baking & Cooking (1 Pc)",
+    "brand": "Bake & Dwell",
+    "category": "Home",
+    "subcategory": "Baking Tools",
+    "price": { "original": 99, "discounted": 19, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/7636fc2e-a31a-4ba5-bd9a-d985e02e1f0f_f44e78eb-ccad-4b77-9eb4-3ef45c19b93d.webp",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/silicone-spatula-04_6779d59d-2128-4b80-8318-909101fa1874.webp"],
+    "description": "Heat resistant silicone spatula for baking and cooking",
+    "shortDescription": "Food-grade silicone spatula",
+    "features": ["Heat resistant", "Food-grade silicone", "Dishwasher safe"],
+    "ratings": { "average": 4.6, "count": 49 },
+    "taxPercent": 18,
+    "sku": "5688_silicone_cooking_spatula_1pc",
+    "specifications": { "Country of Origin": "China", "Dimensions": "21cm x 6cm x 1cm" }
+  },
+  {
+    "id": "15879",
+    "slug": "4-layer-movable-storage-rack-trolley",
+    "name": "Movable Storage Rack Trolley",
+    "brand": "Home Chef",
+    "category": "Home",
+    "subcategory": "Storage & Organization",
+    "price": { "original": 699, "discounted": 300, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_0e7bc18b-a0d7-4761-a6f6-9becbc4344cc.avif",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/06_2af7e97a-b388-4f89-8acb-452c5a6751fe.webp"],
+    "description": "4-layer multi-purpose movable storage rack with wheels",
+    "shortDescription": "4-tier mobile storage trolley",
+    "features": ["4-tier design", "360° wheels", "Heavy duty plastic"],
+    "ratings": { "average": 4.3, "count": 40 },
+    "taxPercent": 18,
+    "sku": "15879_4l_movable_storage_rack_trolley",
+    "specifications": { "Country of Origin": "China", "Weight": "1608g" }
+  },
+  {
+    "id": "12053",
+    "slug": "6in1-vegetable-chopper-drain-basket",
+    "name": "Vegetable Choppers with Drain Basket | 6 in 1",
+    "brand": "Quickslice",
+    "category": "Home",
+    "subcategory": "Kitchen Tools",
+    "price": { "original": 399, "discounted": 155, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/01_0693f05b-0418-49ea-8478-b24a001f33e9.avif",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_8b81c560-360b-40f7-b9f4-bf797ba5817f.webp"],
+    "description": "6 in 1 vegetable slicer with drain basket and interchangeable blades",
+    "shortDescription": "6-in-1 vegetable chopper with drain basket",
+    "features": ["6 interchangeable blades", "Drain basket", "Stainless steel"],
+    "ratings": { "average": 4.2, "count": 17 },
+    "taxPercent": 18,
+    "sku": "12053_6in1_vegetable_cutter_n_drain_basket",
+    "specifications": { "Country of Origin": "China", "Weight": "290g" }
+  },
+  {
+    "id": "8247",
+    "slug": "6in1-multi-cutter-slicer-hand-machine",
+    "name": "6 in 1 Multi functional Vegetable Cutter & Slicer",
+    "brand": "Quickslice",
+    "category": "Home",
+    "subcategory": "Kitchen Tools",
+    "price": { "original": 599, "discounted": 275, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/5.webp",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/f3608c44-e43d-427f-aa4e-e8224381bc2b.webp"],
+    "description": "6 in 1 multi functional hand machine for cutting, slicing vegetables",
+    "shortDescription": "6-in-1 rotary vegetable cutter",
+    "features": ["6 removable blades", "Vacuum suction base", "BPA-free plastic"],
+    "ratings": { "average": 4.4, "count": 30 },
+    "taxPercent": 18,
+    "sku": "8247_6in1_multi_cutter_n_slicer",
+    "specifications": { "Country of Origin": "China", "Weight": "655g" }
+  },
+  {
+    "id": "14050",
+    "slug": "premium-travel-mug-tumbler-mixed-design",
+    "name": "Premium Travel Mug Tumbler Cup (1 Pc / Mixed Design)",
+    "brand": "hydrozilla",
+    "category": "Home",
+    "subcategory": "Drinkware",
+    "price": { "original": 399, "discounted": 152, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/mix-bottle02.webp",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/ColorfulTumblersonWoodSurface.avif"],
+    "description": "Premium assorted metal and plastic travel mug with mixed designs",
+    "shortDescription": "Travel mug with mixed design",
+    "features": ["Leak-proof lid", "Temperature retention", "Mixed designs"],
+    "ratings": { "average": 4.3, "count": 40 },
+    "taxPercent": 12,
+    "sku": "14050_mix_des_coffee_tumbler_1pc_no4",
+    "specifications": { "Country of Origin": "China", "Weight": "356g" }
+  },
+  {
+    "id": "12508",
+    "slug": "stainless-steel-coffee-travel-bottle-450ml",
+    "name": "Stainless Steel Coffee Travel bottle with Lid 450 ML",
+    "brand": "hydrozilla",
+    "category": "Home",
+    "subcategory": "Drinkware",
+    "price": { "original": 399, "discounted": 166, "currency": "₹" },
+    "quantity": 100,
+    "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/WhatsAppImage2025-08-06at14.33.02_f953818e.webp",
+    "extraImages": ["https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/bottle-05_4318c5a9-12ff-49f4-ac1e-61bddd38a3b8.webp"],
+    "description": "450 ML stainless steel coffee travel bottle with leak-proof flip lid",
+    "shortDescription": "Insulated stainless steel travel bottle",
+    "features": ["Stainless steel body", "Flip-top lid", "Thermal insulation"],
+    "ratings": { "average": 4.2, "count": 20 },
+    "taxPercent": 12,
+    "sku": "12508_ss_coffee_tumbler_450ml_1pc_no7",
+    "specifications": { "Country of Origin": "China", "Capacity": "450ml" }
   }
 
 
 
 
 
-];
+
+
+// dgdf
+  // {
+  //   "id": "8109",
+  //   "slug": "ganesh-sprout-maker-bean-bowl-1800ml",
+  //   "name": "Ganesh Sprout Maker Bean Bowl (1800 Ml)",
+  //   "brand": "Ganesh",
+  //   "category": "Home",
+  //   "subcategory": "Food Storage",
+  //   "price": { "original": 299, "discounted": 155, "currency": "₹" },
+  //   "quantity": 100,
+  //   "image": "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/05_fa5c12ae-d2d3-4687-9d11-4ba8dbad4d74.webp?updatedAt=1757181728539",
+  //   "extraImages": [
+  //     "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/02_4fb6e844-03b9-40e5-943d-bc60c1046319.webp?updatedAt=1757181728478",
+  //     "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/7118YaVfEIL._SL1500.webp?updatedAt=1757181728462",
+  //     "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/03_b97ec3ac-e3f1-41e2-8cf1-1e2c91afa2b0.webp?updatedAt=1757181728442",
+  //     "https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/04_7567887e-be25-4e69-9c74-7281f7c25553.webp?updatedAt=1757181728384"
+  //   ],
+  //   "description": "Ganesh Sprout Maker Bean Bowl - Virgin plastic sprout maker for clean and hygienic sprouts with easy cleaning",
+  //   "shortDescription": "Virgin plastic sprout maker for clean and hygienic sprouts.",
+  //   "features": ["Virgin plastic construction", "Clean and hygienic sprouting", "Easy to clean", "Tight lid ensures freshness"],
+  //   "ratings": { "average": 4.3, "count": 26 },
+  //   "taxPercent": 18,
+  //   "sku": "8109_ganesh_sprout_maker_2lay",
+  //   "specifications": { "Country of Origin": "India", "Dimensions": "21cm x 11cm x 11cm", "Weight": "325g" }
+  // } aab jo product dugaa usaka json bana dena our home ke jis cetegry ka product ho usako us cetegry our subcetegry ke hisab se set kar dena  aab me porducts dena me porduct deta hu 
+
+
+
+]

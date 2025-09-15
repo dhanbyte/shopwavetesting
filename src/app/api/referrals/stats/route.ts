@@ -2,12 +2,21 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getDatabase } from '@/lib/db'
 
 export async function GET(request: NextRequest) {
+  // Set CORS headers
+  const headers = new Headers()
+  headers.set('Access-Control-Allow-Origin', '*')
+  headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS')
+  headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  
   try {
     const { searchParams } = new URL(request.url)
     const userId = searchParams.get('userId')
     
     if (!userId) {
-      return NextResponse.json({ error: 'User ID required' }, { status: 400 })
+      return new NextResponse(
+        JSON.stringify({ error: 'User ID is required' }), 
+        { status: 400, headers }
+      )
     }
     
     const db = await getDatabase()
@@ -39,9 +48,32 @@ export async function GET(request: NextRequest) {
     const activeCodes = referralCodes?.data?.filter((code: any) => code.isActive) || []
     stats.activeReferralCodes = activeCodes.length
     
-    return NextResponse.json(stats)
+    // Ensure all required fields are present
+    const response = {
+      totalReferrals: stats.totalReferrals || 0,
+      totalSignups: stats.totalSignups || 0,
+      totalEarnings: stats.totalEarnings || 0,
+      totalCoins: stats.totalCoins || 0,
+      usedCoins: stats.usedCoins || 0,
+      availableCoins: stats.availableCoins || 0,
+      activeReferralCodes: stats.activeReferralCodes || 0,
+      referralHistory: stats.referralHistory || [],
+      signupHistory: stats.signupHistory || []
+    }
+    
+    return new NextResponse(JSON.stringify(response), { 
+      status: 200, 
+      headers 
+    })
+    
   } catch (error) {
     console.error('Error getting referral stats:', error)
-    return NextResponse.json({ error: 'Server error' }, { status: 500 })
+    return new NextResponse(
+      JSON.stringify({ 
+        error: 'Failed to fetch referral stats',
+        details: error instanceof Error ? error.message : 'Unknown error'
+      }), 
+      { status: 500, headers }
+    )
   }
 }

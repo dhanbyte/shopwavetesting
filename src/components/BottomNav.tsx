@@ -1,7 +1,7 @@
 
 'use client'
 import Link from 'next/link'
-import { Home, Search, ShoppingBag, Heart, User } from 'lucide-react'
+import { Home, Search, ShoppingBag, Heart, User, Gift } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useCart } from '@/lib/cartStore'
 import { useWishlist } from '@/lib/wishlistStore'
@@ -16,10 +16,10 @@ export default function BottomNav(){
 
   const navItems = [
     { href: "/", icon: Home, label: "Home" },
-    { href: "/search", icon: Search, label: "Search" },
     { href: "/cart", icon: ShoppingBag, label: "Cart", count: cartItemCount },
     { href: "/wishlist", icon: Heart, label: "Wishlist", count: wishlistIds.length },
     { href: "/account", icon: User, label: "Account" },
+    { href: "/referral", icon: Gift, label: "Earn" },
   ];
   
   const Item = ({ href, icon:Icon, label, count }:{ href:string; icon:any; label:string, count?: number }) => {
