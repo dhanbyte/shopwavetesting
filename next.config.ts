@@ -24,51 +24,32 @@ const nextConfig: NextConfig = {
     return config
   },
   images: {
+    // List of allowed domains for image optimization
     domains: [
       'images.unsplash.com',
       'source.unsplash.com',
       'ik.imagekit.io',
-      'ashramestore.com'
+      'ashramestore.com',
+      'via.placeholder.com',
+      'www.shopwave.social'
     ],
+    // Remote patterns for more specific control
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'images.unsplash.com',
-        pathname: '/**',
+        hostname: '**', // Allow all domains (be cautious with this in production)
       },
-      {
-        protocol: 'https',
-        hostname: 'source.unsplash.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ik.imagekit.io',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.ik.imagekit.io',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ashramestore.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'via.placeholder.com'
-      }
     ],
-    minimumCacheTTL: 300,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    formats: ['image/avif', 'image/webp'],
-    unoptimized: false,
+    // Performance optimizations
+    minimumCacheTTL: 60 * 60 * 24 * 7, // 1 week cache
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
+    imageSizes: [64, 96, 128, 256, 384, 512],
+    formats: ['image/webp'], // Using only webp for better compatibility
+    // Disable optimization in development for faster builds
+    unoptimized: process.env.NODE_ENV === 'development',
+    // Security settings
     dangerouslyAllowSVG: true,
-    contentDispositionType: 'inline',
-    contentSecurityPolicy: "default-src 'self'; img-src *; media-src *;"
+    contentSecurityPolicy: "default-src 'self' https: data:; img-src * 'self' data: https:; media-src * 'self' data: https:;"
   },
   env: {
     NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || 'pk_test_Y2xlcmsuaW5jbHVkZWQua2F0eWRpZC05Mi5sY2wuZGV2JA'

@@ -1,5 +1,10 @@
 import { useEffect, useState, useReducer } from "react"
 
+// Simple class name combiner function
+const cn = (...classes: (string | undefined)[]) => {
+  return classes.filter(Boolean).join(' ');
+}
+
 const TOAST_LIMIT = 5;
 const TOAST_REMOVE_DELAY = 1000;
 
@@ -16,6 +21,10 @@ type Toast = {
 
 type ToasterToast = Omit<Toast, "id"> & {
   id?: string
+  className?: string
+  variant?: "default" | "destructive" | "success" | "warning" | "info"
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 type ToastState = {
@@ -33,7 +42,7 @@ let memoryState: ToastState = { toasts: [] }
 
 const listeners: Array<(state: ToastState) => void> = []
 
-const toast = ({ ...props }: ToasterToast) => {
+const toast = ({ variant, className, ...props }: ToasterToast) => {
   const id = String(Date.now());
 
   const update = (props: ToasterToast) =>
@@ -43,10 +52,25 @@ const toast = ({ ...props }: ToasterToast) => {
     });
   const dismiss = () => dispatch({ type: "DISMISS_TOAST", toastId: id });
 
+  // Map variant to appropriate classes
+  const variantClasses = {
+    default: "bg-white text-slate-950",
+    destructive: "bg-red-500 text-white",
+    success: "bg-green-500 text-white",
+    warning: "bg-yellow-500 text-white",
+    info: "bg-blue-500 text-white"
+  };
+
+  const toastClass = cn(
+    variant ? variantClasses[variant] : variantClasses.default,
+    className
+  );
+
   dispatch({
     type: "ADD_TOAST",
     toast: {
       ...props,
+      className: toastClass,
       id,
       open: true,
       onOpenChange: (open) => {
@@ -88,7 +112,7 @@ const reducer = (state: ToastState, action: Action): ToastState => {
     case "ADD_TOAST":
       return {
         ...state,
-        toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT),
+        toasts: [...state.toasts, action.toast as Toast].slice(0, TOAST_LIMIT),
       }
     case "UPDATE_TOAST":
       return {

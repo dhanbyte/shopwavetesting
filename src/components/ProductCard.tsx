@@ -4,15 +4,15 @@ import Link from 'next/link'
 import PriceTag from './PriceTag'
 import RatingStars from './RatingStars'
 import WishlistButton from './WishlistButton'
-import { useCart } from '@/lib/cartStore'
+import { useCart } from '../lib/cartStore'
 import { motion } from 'framer-motion'
 import ProductSuggestionsRow from './ProductSuggestionsRow'
 import OptimizedImage from './OptimizedImage'
-import type { Product } from '@/lib/types'
+import type { Product } from '../lib/types'
 import { Button } from './ui/button'
-import { useAuth } from '@/context/ClerkAuthContext'
-import { useToast } from '@/hooks/use-toast'
-import { useNotificationStore } from '@/lib/notificationStore'
+import { useAuth } from '../context/ClerkAuthContext'
+import { useToast } from '../hooks/use-toast'
+import { useNotificationStore } from '../lib/notificationStore'
 import { BellRing, Check } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
@@ -29,21 +29,37 @@ export default function ProductCard({ p, product, suggest }: { p?: Product; prod
   
   const handleAddToCart = () => {
     if (!user) {
-      toast({ title: "Login Required", description: "Please login to add items to cart", variant: "destructive" });
+      toast({
+        title: "Login Required",
+        description: "Please login to add items to cart",
+        className: "bg-destructive text-destructive-foreground"
+      });
       return;
     }
     add(user.id, { id: productData.id, qty: 1, price, name: productData.name, image: productData.image });
-    toast({ title: "Added to Cart", description: `${productData.name} has been added to your cart.` });
+    toast({
+      title: "Added to Cart",
+      description: `${productData.name} has been added to your cart.`,
+      className: "bg-green-500 text-white"
+    });
   };
 
   const handleNotifyMe = () => {
     if (!user) {
-      toast({ title: "Login Required", description: "Please login to get notifications", variant: "destructive" });
+      toast({
+        title: "Login Required",
+        description: "Please login to get notifications",
+        className: "bg-destructive text-destructive-foreground"
+      });
       return;
     }
     if (!hasNotification(productData.id)) {
       addNotification(user.id, productData.id);
-      toast({ title: "You're on the list!", description: `We'll notify you when ${productData.name} is back in stock.` });
+      toast({ 
+        title: "You're on the list!", 
+        description: `We'll notify you when ${productData.name} is back in stock.`,
+        className: "bg-blue-500 text-white"
+      });
     }
   };
 
@@ -54,24 +70,24 @@ export default function ProductCard({ p, product, suggest }: { p?: Product; prod
       transition={{ duration: 0.3 }}
       className="card p-2 flex flex-col group"
     >
-      <div className="relative">
-        <Link href={`/product/${productData.slug}`}>
-          <div className="relative w-full h-32 overflow-hidden rounded-lg">
-            <div className="aspect-w-1 aspect-h-1 w-full h-full">
-              <OptimizedImage
-                src={productData.image}
-                alt={productData.name}
-                width={400}
-                height={400}
-                className="rounded-lg object-cover w-full h-full transform transition-transform duration-300 group-hover:scale-105"
-                priority={false}
-              />
-              {productData.quantity === 0 && (
-                <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                  <span className="text-white text-xs font-bold bg-black/50 px-2 py-1 rounded-full">OUT OF STOCK</span>
-                </div>
-              )}
-            </div>
+      <div className="relative aspect-square">
+        <Link href={`/product/${productData.slug}`} className="block h-full">
+          <div className="relative w-full h-full overflow-hidden rounded-lg">
+            <OptimizedImage
+              src={productData.image}
+              alt={productData.name}
+              width={400}
+              height={400}
+              className="rounded-lg object-cover w-full h-full transform transition-transform duration-300 group-hover:scale-105"
+              priority={false}
+              quality={65}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            />
+            {productData.quantity === 0 && (
+              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <span className="text-white text-xs font-bold bg-black/50 px-2 py-1 rounded-full">OUT OF STOCK</span>
+              </div>
+            )}
           </div>
         </Link>
         <div className="absolute right-1 top-1">

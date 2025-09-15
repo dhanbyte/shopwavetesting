@@ -1,20 +1,27 @@
 import { Metadata } from 'next'
 import { headers } from 'next/headers'
 
-type Props = {
-  searchParams: { [key: string]: string | string[] | undefined }
+interface SearchParams {
+  q?: string | string[]
+  category?: string | string[]
+  [key: string]: string | string[] | undefined
 }
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const query = searchParams.q
-  const category = searchParams.category
+interface Props {
+  searchParams?: SearchParams
+}
+
+export async function generateMetadata({ searchParams = {} }: Props): Promise<Metadata> {
+  const query = searchParams?.q
+  const category = searchParams?.category
   
   let title = 'Search Products - ShopWave'
   let description = 'Search for products across our wide range of categories. Find the best deals and offers on ShopWave.'
   
   if (query) {
-    title = `Search Results for "${query}" - ShopWave`
-    description = `Find the best products matching "${query}" on ShopWave. Browse our collection and enjoy great deals!`
+    const searchQuery = Array.isArray(query) ? query[0] : query
+    title = `Search Results for "${searchQuery}" - ShopWave`
+    description = `Find the best products matching "${searchQuery}" on ShopWave. Browse our collection and enjoy great deals!`
   } 
   
   if (category) {
