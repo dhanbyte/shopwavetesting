@@ -1,0 +1,115 @@
+import { MetadataRoute } from 'next';
+import dbConnect from '@/lib/dbConnect';
+import Product from '@/models/Product';
+import Category from '@/models/Category';
+
+const baseUrl = 'https://shopwave.social';
+
+type ChangeFrequency = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
+
+interface SitemapEntry {
+  url: string;
+  lastModified?: Date;
+  changeFrequency?: ChangeFrequency;
+  priority?: number;
+}
+
+async function generateSitemap(): Promise<MetadataRoute.Sitemap> {
+  await dbConnect();
+  
+  // Static pages with their priorities
+  const staticPages: SitemapEntry[] = [
+    { url: baseUrl, changeFrequency: 'daily' as ChangeFrequency, priority: 1.0 },
+    { url: `${baseUrl}/search`, changeFrequency: 'hourly' as ChangeFrequency, priority: 0.9 },
+    { url: `${baseUrl}/cart`, changeFrequency: 'always' as ChangeFrequency, priority: 0.8 },
+    { url: `${baseUrl}/wishlist`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.8 },
+    { url: `${baseUrl}/account`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.7 },
+    { url: `${baseUrl}/orders`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.7 },
+    { url: `${baseUrl}/contact`, changeFrequency: 'monthly' as ChangeFrequency, priority: 0.6 },
+    { url: `${baseUrl}/faq`, changeFrequency: 'monthly' as ChangeFrequency, priority: 0.6 },
+    { url: `${baseUrl}/return-policy`, changeFrequency: 'monthly' as ChangeFrequency, priority: 0.5 },
+    { url: `${baseUrl}/shipping-policy`, changeFrequency: 'monthly' as ChangeFrequency, priority: 0.5 }
+  ].map(page => ({ ...page, lastModified: new Date() }));
+
+  try {
+    // Get all products
+    const products = await Product.find({}, 'slug updatedAt categories tags').lean();
+    const productPages: SitemapEntry[] = products.map(product => ({
+      url: `${baseUrl}/product/${product.slug}`,
+      lastModified: new Date(product.updatedAt),
+      changeFrequency: 'daily',
+      priority: 0.8
+    }));
+
+    // Get all categories
+    const categories = await Category.find({}, 'slug updatedAt').lean();
+    const categoryPages: SitemapEntry[] = categories.map(category => ({
+      url: `${baseUrl}/search?category=${encodeURIComponent(category.slug)}`,
+      lastModified: new Date(category.updatedAt),
+      changeFrequency: 'daily',
+      priority: 0.9
+    }));
+
+    // Get all subcategories and their combinations
+    const subcategoryPages: SitemapEntry[] = [];
+    for (const category of categories) {
+      const subcategories = await Category.find({ parent: category._id }, 'slug').lean();
+      for (const subcategory of subcategories) {
+        subcategoryPages.push({
+          url: `${baseUrl}/search?category=${encodeURIComponent(category.slug)}&subcategory=${encodeURIComponent(subcategory.slug)}`,
+          lastModified: new Date(),
+          changeFrequency: 'daily',
+          priority: 0.8
+        });
+      }
+    }
+
+    // Special product listing pages
+    const specialPages: SitemapEntry[] = [
+      { url: `${baseUrl}/products/new-arrivals`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.9 },
+      { url: `${baseUrl}/products/best-sellers`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.9 },
+      { url: `${baseUrl}/products/on-sale`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.9 },
+      { url: `${baseUrl}/products/tech`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.8 },
+      { url: `${baseUrl}/products/home`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.8 },
+      { url: `${baseUrl}/products/ayurvedic`, changeFrequency: 'daily' as ChangeFrequency, priority: 0.8 }
+    ].map(page => ({ ...page, lastModified: new Date() }));
+
+    // Tags/Keywords pages
+    const allTags = [...new Set(products.flatMap(product => product.tags || []))];
+    const tagPages: SitemapEntry[] = allTags.map(tag => ({
+      url: `${baseUrl}/search?tag=${encodeURIComponent(String(tag))}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7
+    }));
+
+    // Combine all entries
+    return [
+      ...staticPages,
+      ...productPages,
+      ...categoryPages,
+      ...subcategoryPages,
+      ...specialPages,
+      ...tagPages,
+    ];
+  } catch (error) {
+    console.error('Error generating dynamic sitemap entries:', error);
+    return staticPages;
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  try {
+    return await generateSitemap();
+  } catch (error) {
+    console.error('Error generating sitemap:', error);
+    return [{ 
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 1.0
+    }];
+  }
+}
+
+export const dynamic = 'force-static';

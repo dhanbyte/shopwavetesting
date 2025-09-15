@@ -2,11 +2,21 @@ import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
-    sitemap: 'https://shopwave.dhanbyte.me/sitemap.xml',
+    rules: [
+      {
+        userAgent: '*',
+        allow: ['/'],
+        disallow: [
+          '/api/',
+          '/admin/',
+          '/test-*',
+          '/*.json$',
+          '/private/',
+        ],
+      },
+    ],
+    sitemap: 'https://shopwave.social/sitemap.xml',
+    host: 'https://shopwave.social',
   }
 }
 

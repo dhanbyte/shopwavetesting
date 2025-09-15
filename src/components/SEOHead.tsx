@@ -13,7 +13,7 @@ export default function SEOHead({
   description = "ShopWave India - Best online shopping site for tech accessories, home essentials, ayurvedic products. Lowest prices, fast delivery across India.",
   keywords = "ShopWave, ShopWave India, online shopping India, best online shopping, tech accessories India, home products online, ayurvedic products online",
   canonical,
-  ogImage = "https://shopwave.dhanbyte.me/og-image.jpg"
+  ogImage = "https://shopwave.social/og-image.jpg"
 }: SEOHeadProps) {
   return (
     <Head>
@@ -28,7 +28,7 @@ export default function SEOHead({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:url" content={canonical || "https://shopwave.dhanbyte.me"} />
+      <meta property="og:url" content={canonical || "https://shopwave.social"} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="ShopWave" />
       
