@@ -1,47 +1,53 @@
 import { NextResponse } from 'next/server';
-import { getDatabase } from '@/lib/db';
 import { AYURVEDIC_PRODUCTS } from '@/lib/data/ayurvedic';
 import { TECH_PRODUCTS } from '@/lib/data/tech';
 import { HOME_PRODUCTS } from '@/lib/data/home';
 import type { Product } from '@/lib/types';
+import { ensureValidImageUrl } from '@/lib/utils/image';
 
 // GET all products with filtering support
-export async function GET(request: Request, context?: { params?: Promise<any> }) {
+export async function GET(request: Request) {
     try {
         const { searchParams } = new URL(request.url);
-        const category = searchParams.get('category');
-        const search = searchParams.get('search');
+        const categoryParam = searchParams.get('category');
+        const searchParam = searchParams.get('search');
+        const categoryLower = categoryParam?.toLowerCase();
+        const searchLower = searchParam?.toLowerCase();
 
-        const db = await getDatabase();
-        let query: any = {};
+        // Start with static data
+        let products = [...TECH_PRODUCTS, ...HOME_PRODUCTS, ...AYURVEDIC_PRODUCTS].map(p => ({
+            ...p,
+            image: ensureValidImageUrl(p.image),
+            extraImages: p.extraImages?.map(img => ensureValidImageUrl(img)) || []
+        }));
 
-        if (category) {
-            query.category = category;
-        }
-
-        if (search) {
-            query.$or = [
-                { name: { $regex: search, $options: 'i' } },
-                { description: { $regex: search, $options: 'i' } }
-            ];
-        }
-
-        const mongoProducts = await db.collection('products').find(query).toArray();
-        
-        // Filter JSON products based on query
-        let jsonProducts = [...TECH_PRODUCTS, ...HOME_PRODUCTS, ...AYURVEDIC_PRODUCTS];
-        if (category) {
-            jsonProducts = jsonProducts.filter(p => p.category.toLowerCase() === category.toLowerCase());
-        }
-        if (search) {
-            jsonProducts = jsonProducts.filter(p => 
-                p.name.toLowerCase().includes(search.toLowerCase()) ||
-                p.description.toLowerCase().includes(search.toLowerCase())
+        // Apply filters if any
+        if (categoryLower) {
+            products = products.filter(p => 
+                p.category.toLowerCase() === categoryLower
             );
         }
         
-        // Combine both sources
-        const allProducts = [...mongoProducts, ...jsonProducts];
+        if (searchLower) {
+            products = products.filter(p => 
+                p.name.toLowerCase().includes(searchLower) ||
+                p.description.toLowerCase().includes(searchLower)
+            );
+        }
+
+        return NextResponse.json({
+            success: true,
+            data: products,
+            count: products.length
+        });
+    } catch (error) {
+        console.error('Error in GET /api/products:', error);
+        return NextResponse.json({ 
+            success: false, 
+            error: 'Failed to fetch products' 
+        }, { status: 500 });
+    }
+}
 
         return NextResponse.json({ 
             success: true,

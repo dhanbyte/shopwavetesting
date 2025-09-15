@@ -29,23 +29,28 @@ export const useProductStore = create<ProductState>()((set, get) => ({
   
   init: async () => {
     if (get().initialized) {
+      console.log('ProductStore already initialized');
       return;
     }
     
     set({ isLoading: true });
+    console.log('Initializing ProductStore...');
     
     try {
-      // Use static data instead of API calls for better reliability
+      console.log('Loading static products...');
+      console.log(`TECH_PRODUCTS: ${TECH_PRODUCTS.length}`);
+      console.log(`HOME_PRODUCTS: ${HOME_PRODUCTS.length}`);
+      console.log(`AYURVEDIC_PRODUCTS: ${AYURVEDIC_PRODUCTS.length}`);
+      
       const allProducts = [...TECH_PRODUCTS, ...AYURVEDIC_PRODUCTS, ...HOME_PRODUCTS];
+      console.log(`Total products loaded: ${allProducts.length}`);
       
-      console.log(`Successfully loaded ${allProducts.length} products from static data`);
       set({ products: allProducts, isLoading: false, initialized: true });
+      console.log('ProductStore initialized successfully');
       return;
-      
     } catch (error) {
       console.error("Error loading products:", error);
-      // Fallback to sample data if all APIs fail
-      set({ products: ALL_SAMPLE_PRODUCTS, isLoading: false, initialized: true });
+      set({ products: [], isLoading: false, initialized: true });
     }
   },
 

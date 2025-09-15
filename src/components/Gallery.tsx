@@ -1,7 +1,7 @@
 
 'use client'
 import { useState } from 'react'
-import Image from 'next/image'
+import OptimizedImage from './OptimizedImage'
 import { motion, AnimatePresence } from 'framer-motion'
 
 export default function Gallery({ images, isOutOfStock }: { images: string[]; isOutOfStock: boolean; }) {
@@ -22,18 +22,21 @@ export default function Gallery({ images, isOutOfStock }: { images: string[]; is
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             className="absolute inset-0"
           >
-            <Image 
-              src={images[active]} 
-              alt={`Product image ${active + 1}`} 
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover" 
-            />
-             {isOutOfStock && (
+            <div className="relative w-full h-full">
+              <OptimizedImage 
+                src={images[active]} 
+                alt={`Product image ${active + 1}`} 
+                width={800}
+                height={800}
+                priority={true}
+                className="object-cover w-full h-full" 
+              />
+              {isOutOfStock && (
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <span className="text-white text-lg font-bold bg-black/50 px-4 py-2 rounded-full">OUT OF STOCK</span>
+                  <span className="text-white text-lg font-bold bg-black/50 px-4 py-2 rounded-full">OUT OF STOCK</span>
                 </div>
-            )}
+              )}
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -46,7 +49,7 @@ export default function Gallery({ images, isOutOfStock }: { images: string[]; is
             aria-label={`View image ${i + 1}`}
           >
             <div className="relative h-full w-full">
-                <Image src={src} alt={`thumbnail ${i + 1}`} fill className="object-cover" />
+                <OptimizedImage src={src} alt={`thumbnail ${i + 1}`} width={64} height={64} className="object-cover w-full h-full" />
             </div>
           </button>
         ))}

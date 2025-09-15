@@ -1,12 +1,10 @@
 import mongoose from 'mongoose';
 
-interface MongooseConnection {
-  conn: typeof mongoose | null;
-  promise: Promise<typeof mongoose> | null;
-}
-
 declare global {
-  var mongoose: MongooseConnection | undefined;
+  var mongoose: {
+    conn: typeof mongoose | null;
+    promise: Promise<typeof mongoose> | null;
+  };
 }
 
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/shopwave';
@@ -21,9 +19,9 @@ if (!cached) {
   cached = global.mongoose = { conn: null, promise: null };
 }
 
-async function dbConnect(): Promise<MongooseConnection> {
+async function dbConnect() {
   if (cached.conn) {
-    return cached;
+    return cached.conn;
   }
 
   if (!cached.promise) {
@@ -31,20 +29,17 @@ async function dbConnect(): Promise<MongooseConnection> {
       bufferCommands: false,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      cached.conn = mongoose;
-      return mongoose;
-    });
+    cached.promise = mongoose.connect(MONGODB_URI, opts).then(() => mongoose);
   }
 
   try {
-    await cached.promise;
+    const conn = await cached.promise;
+    cached.conn = conn;
+    return conn;
   } catch (e) {
     cached.promise = null;
     throw e;
   }
-
-  return cached;
 }
 
 export default dbConnect;

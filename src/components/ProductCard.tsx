@@ -7,7 +7,7 @@ import WishlistButton from './WishlistButton'
 import { useCart } from '@/lib/cartStore'
 import { motion } from 'framer-motion'
 import ProductSuggestionsRow from './ProductSuggestionsRow'
-import Image from 'next/image'
+import OptimizedImage from './OptimizedImage'
 import type { Product } from '@/lib/types'
 import { Button } from './ui/button'
 import { useAuth } from '@/context/ClerkAuthContext'
@@ -56,19 +56,22 @@ export default function ProductCard({ p, product, suggest }: { p?: Product; prod
     >
       <div className="relative">
         <Link href={`/product/${productData.slug}`}>
-          <div className="relative w-full h-32 overflow-hidden">
-            <Image
-              src={productData.image}
-              alt={productData.name}
-              fill
-              sizes="(max-width: 768px) 50vw, (max-width: 1200px) 20vw, 15vw"
-              className="rounded-lg object-cover transform transition-transform duration-300 group-hover:scale-105"
-            />
-             {productData.quantity === 0 && (
+          <div className="relative w-full h-32 overflow-hidden rounded-lg">
+            <div className="aspect-w-1 aspect-h-1 w-full h-full">
+              <OptimizedImage
+                src={productData.image}
+                alt={productData.name}
+                width={400}
+                height={400}
+                className="rounded-lg object-cover w-full h-full transform transition-transform duration-300 group-hover:scale-105"
+                priority={false}
+              />
+              {productData.quantity === 0 && (
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <span className="text-white text-xs font-bold bg-black/50 px-2 py-1 rounded-full">OUT OF STOCK</span>
+                  <span className="text-white text-xs font-bold bg-black/50 px-2 py-1 rounded-full">OUT OF STOCK</span>
                 </div>
-            )}
+              )}
+            </div>
           </div>
         </Link>
         <div className="absolute right-1 top-1">
