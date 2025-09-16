@@ -13,7 +13,7 @@ import CustomerReviews from '@/components/CustomerReviews'
 import RelatedProducts from '@/components/RelatedProducts'
 import { useToast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
-import { useAuth } from '@/context/ClerkAuthContext'
+import { useRequireAuth } from '@/hooks/use-require-auth'
 import { useProductStore } from '@/lib/productStore'
 import type { Product } from '@/lib/types'
 import LoadingSpinner from '@/components/LoadingSpinner'
@@ -21,7 +21,7 @@ import { useNotificationStore } from '@/lib/notificationStore'
 
 function ProductDetailContent() {
   const router = useRouter()
-  const { user } = useAuth()
+  const { requireAuth, user } = useRequireAuth()
   const { slug } = useParams()
   const searchParams = useSearchParams()
   const { toast } = useToast()
@@ -77,8 +77,7 @@ function ProductDetailContent() {
   const related = products.filter(x => x.category===p.category && x.id!==p.id).slice(0,8)
 
   const handleAddToCart = () => {
-    if (!user) {
-      toast({ title: "Login Required", description: "Please login to add items to cart", variant: "destructive" });
+    if (!requireAuth('add items to cart')) {
       return;
     }
     add(user.id, { id:p.id, qty, price, name:p.name, image:p.image });
@@ -86,8 +85,7 @@ function ProductDetailContent() {
   }
 
   const handleBuyNow = () => {
-    if (!user) {
-      toast({ title: "Login Required", description: "Please login to buy items", variant: "destructive" });
+    if (!requireAuth('proceed to checkout')) {
       return;
     }
     add(user.id, { id:p.id, qty, price, name:p.name, image:p.image });
@@ -95,8 +93,7 @@ function ProductDetailContent() {
   }
 
   const handleNotifyMe = () => {
-    if (!user) {
-      toast({ title: "Login Required", description: "Please login to get notifications", variant: "destructive" });
+    if (!requireAuth('get notifications for this product')) {
       return;
     }
     if (!hasNotification(p.id)) {

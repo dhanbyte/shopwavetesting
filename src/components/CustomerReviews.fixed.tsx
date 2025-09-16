@@ -23,7 +23,7 @@ interface Review {
   approved: boolean;
 }
 
-const StarRating = ({ 
+const StarRating = React.memo(({ 
   rating, 
   setRating, 
   readOnly = false 
@@ -32,22 +32,34 @@ const StarRating = ({
   setRating?: (rating: number) => void, 
   readOnly?: boolean 
 }) => {
+  // Generate a unique ID for this component instance
+  const componentId = React.useMemo(() => Math.random().toString(36).substr(2, 9), []);
+  
   return (
     <div className="flex">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <button
-          key={star}
-          type="button"
-          onClick={() => !readOnly && setRating && setRating(star)}
-          className={`text-2xl ${rating >= star ? 'text-yellow-400' : 'text-gray-300'} hover:text-yellow-500 transition-colors`}
-          disabled={readOnly}
-        >
-          ★
-        </button>
-      ))}
+      {[1, 2, 3, 4, 5].map((star) => {
+        // Create a unique key using component ID, star number, and current rating
+        const uniqueKey = `star-${componentId}-${star}-${rating}`;
+        
+        return (
+          <button
+            key={uniqueKey}
+            type="button"
+            onClick={() => !readOnly && setRating?.(star)}
+            className={`text-2xl ${rating >= star ? 'text-yellow-400' : 'text-gray-300'} hover:text-yellow-500 transition-colors`}
+            disabled={readOnly}
+            aria-label={`Rate ${star} out of 5`}
+          >
+            ★
+          </button>
+        );
+      })}
     </div>
-  )
-}
+  );
+});
+
+// Add display name for better debugging
+StarRating.displayName = 'StarRating';
 
 const ReviewCard = ({ review }: { review: Review }) => {
   const [expanded, setExpanded] = useState(false)
@@ -237,9 +249,13 @@ export default function CustomerReviews({ product }: { product: Product }) {
         <div className="animate-pulse">
           <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
           <div className="space-y-4">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-32 bg-gray-200 rounded"></div>
-            ))}
+            {[1, 2, 3].map((i) => {
+              // Create a unique key for each skeleton using index and timestamp
+              const skeletonKey = `skeleton-${i}-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
+              return (
+                <div key={skeletonKey} className="h-32 bg-gray-200 rounded"></div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -360,9 +376,16 @@ export default function CustomerReviews({ product }: { product: Product }) {
       {/* Reviews List */}
       {reviews.length > 0 ? (
         <div className="space-y-6">
-          {reviews.map((review) => (
-            <ReviewCard key={review._id || review.productId + review.userId} review={review} />
-          ))}
+          {reviews.map((review) => {
+            // Create a more stable key using review ID, user ID, and timestamp
+            const reviewKey = `review-${review._id || 'new'}-${review.userId}-${review.createdAt || Date.now()}`;
+            return (
+              <ReviewCard 
+                key={reviewKey}
+                review={review} 
+              />
+            );
+          })}
         </div>
       ) : (
         <div className="text-center py-12 bg-gray-50 rounded-lg">

@@ -28,7 +28,7 @@ export default function BottomNav(){
       label: "Wishlist", 
       count: wishlistIds.length > 0 ? wishlistIds.length : undefined 
     },
-    { href: "/account", icon: Gift, label: "Earn" },
+    { href: "/account", icon: User, label: "Account" },
   ];
   
   const Item = ({ href, icon:Icon, label, count }:{ href:string; icon:any; label:string, count?: number }) => {

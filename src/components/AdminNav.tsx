@@ -9,7 +9,6 @@ const navItems = [
   { href: '/admin/orders', icon: ShoppingCart, label: 'Orders' },
   { href: '/admin/products', icon: Package, label: 'Products' },
   { href: '/admin/customers', icon: Users, label: 'Customers' },
-  { href: '/admin/reviews', icon: Star, label: 'Reviews' },
 ]
 
 export default function AdminNav() {

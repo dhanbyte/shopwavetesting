@@ -1,39 +1,30 @@
-
 'use client'
 import Link from 'next/link'
 import PriceTag from './PriceTag'
 import RatingStars from './RatingStars'
 import WishlistButton from './WishlistButton'
 import { useCart } from '../lib/cartStore'
+import { toast } from '@/hooks/use-toast'
 import { motion } from 'framer-motion'
 import ProductSuggestionsRow from './ProductSuggestionsRow'
 import OptimizedImage from './OptimizedImage'
 import type { Product } from '../lib/types'
 import { Button } from './ui/button'
-import { useAuth } from '../context/ClerkAuthContext'
-import { useToast } from '../hooks/use-toast'
+import { useRequireAuth } from '@/hooks/use-require-auth';
 import { useNotificationStore } from '../lib/notificationStore'
 import { BellRing, Check } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 
 export default function ProductCard({ p, product, suggest }: { p?: Product; product?: Product; suggest?: any[] }) {
   const productData = p || product;
   if (!productData) return null;
   
-  const { add } = useCart()
-  const { user } = useAuth()
-  const { toast } = useToast()
-  const router = useRouter();
-  const { addNotification, hasNotification } = useNotificationStore()
-  const price = productData.price.discounted ?? productData.price.original
+  const { add } = useCart();
+  const { requireAuth, user } = useRequireAuth();
+  const { addNotification, hasNotification } = useNotificationStore();
+  const price = productData.price.discounted ?? productData.price.original;
   
   const handleAddToCart = () => {
-    if (!user) {
-      toast({
-        title: "Login Required",
-        description: "Please login to add items to cart",
-        className: "bg-destructive text-destructive-foreground"
-      });
+    if (!requireAuth('add items to cart')) {
       return;
     }
     add(user.id, { id: productData.id, qty: 1, price, name: productData.name, image: productData.image });
@@ -45,12 +36,7 @@ export default function ProductCard({ p, product, suggest }: { p?: Product; prod
   };
 
   const handleNotifyMe = () => {
-    if (!user) {
-      toast({
-        title: "Login Required",
-        description: "Please login to get notifications",
-        className: "bg-destructive text-destructive-foreground"
-      });
+    if (!requireAuth('get notified about this product')) {
       return;
     }
     if (!hasNotification(productData.id)) {

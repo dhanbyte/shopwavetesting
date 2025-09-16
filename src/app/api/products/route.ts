@@ -1,54 +1,42 @@
 import { NextResponse } from 'next/server';
-import { TECH_PRODUCTS } from '@/lib/data/tech';
-import { HOME_PRODUCTS } from '@/lib/data/home';
-
-type Product = {
-    id: string;
-    name: string;
-    description: string;
-    price: { original: number; discounted: number; currency: string };
-    category: string;
-    subcategory: string;
-    image: string;
-    extraImages: string[];
-    features: string[];
-    ratings: { average: number; count: number };
-};
+import dbConnect from '@/lib/dbConnect';
+import Product from '@/models/Product';
 
 // GET all products with filtering support
 export async function GET(request: Request) {
+    await dbConnect();
+
     try {
         const { searchParams } = new URL(request.url);
         const categoryParam = searchParams.get('category');
         const searchParam = searchParams.get('search');
-        const categoryLower = categoryParam?.toLowerCase();
-        const searchLower = searchParam?.toLowerCase();
 
-        // Combine all products
-        let products = [...TECH_PRODUCTS, ...HOME_PRODUCTS];
+        let query: any = {};
 
-        // Apply filters if any
-        if (categoryLower) {
-            products = products.filter(p => 
-                p.category.toLowerCase() === categoryLower
-            );
+        if (categoryParam) {
+            query.category = categoryParam;
         }
+
+        if (searchParam) {
+            query.$or = [
+                { name: { $regex: searchParam, $options: 'i' } },
+                { description: { $regex: searchParam, $options: 'i' } },
+                { brand: { $regex: searchParam, $options: 'i' } },
+                { category: { $regex: searchParam, $options: 'i' } },
+                { subcategory: { $regex: searchParam, $options: 'i' } }
+            ];
+        }
+
+        const products = await Product.find(query).lean();
         
-        if (searchLower) {
-            products = products.filter(p => 
-                p.name.toLowerCase().includes(searchLower) ||
-                (p.description && p.description.toLowerCase().includes(searchLower))
-            );
-        }
+        // Transform MongoDB _id to id for frontend compatibility
+        const transformedProducts = products.map(product => ({
+            ...product,
+            id: product._id.toString(),
+            _id: product._id.toString()
+        }));
 
-        return NextResponse.json({ 
-            success: true,
-            data: products,
-            count: products.length,
-            sources: {
-                json: products.length
-            }
-        });
+        return NextResponse.json(transformedProducts);
         
     } catch (error) {
         console.error('Error in GET /api/products:', error);
@@ -59,31 +47,44 @@ export async function GET(request: Request) {
     }
 }
 
-// POST - create a new product (stub implementation)
+// POST - create a new product
 export async function POST(request: Request) {
+    await dbConnect();
+
     try {
         const productData = await request.json();
+        console.log('Received product data:', productData);
         
-        // Validate required fields
-        if (!productData.name || !productData.price?.original || !productData.category) {
-            return NextResponse.json(
-                { error: 'Missing required fields: name, price.original, category' },
-                { status: 400 }
-            );
+        // Check for duplicate slug
+        const existingProduct = await Product.findOne({ slug: productData.slug });
+        if (existingProduct) {
+            return NextResponse.json({ 
+                success: false, 
+                error: 'Product with this slug already exists' 
+            }, { status: 400 });
         }
+        
+        const product = new Product(productData);
+        const savedProduct = await product.save();
+        console.log('Product saved successfully:', savedProduct._id);
+        
+        // Transform for frontend compatibility
+        const transformedProduct = {
+            ...savedProduct.toObject(),
+            id: savedProduct._id.toString(),
+            _id: savedProduct._id.toString()
+        };
 
-        // This is a stub - in a real app, you would save to a database here
         return NextResponse.json({ 
             success: true,
-            message: 'Product creation endpoint is in read-only mode',
-            data: productData
-        }, { status: 200 });
+            data: transformedProduct 
+        }, { status: 201 });
         
     } catch (error) {
         console.error('Error in POST /api/products:', error);
         return NextResponse.json({ 
             success: false, 
-            error: 'Failed to create product' 
+            error: error instanceof Error ? error.message : 'Failed to create product' 
         }, { status: 500 });
     }
 }

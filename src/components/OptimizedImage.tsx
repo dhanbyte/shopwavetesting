@@ -26,7 +26,7 @@ export default function OptimizedImage({
   const [isLoading, setIsLoading] = useState(true);
   
   // Fallback for broken images
-  const fallbackImage = 'https://www.shopwave.social/images/placeholder.jpg';
+  const fallbackImage = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=400&fit=crop&crop=center';
 
   // Handle image loading state and errors
   useEffect(() => {
@@ -52,7 +52,7 @@ export default function OptimizedImage({
   const blurClass = isLoading ? 'blur-sm scale-95' : 'blur-0 scale-100';
 
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ aspectRatio: '1/1' }}>
+    <div className={`relative overflow-hidden ${className} aspect-square`}>
       <Image
         src={imageSrc}
         alt={alt}

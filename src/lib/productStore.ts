@@ -37,20 +37,23 @@ export const useProductStore = create<ProductState>()((set, get) => ({
     console.log('Initializing ProductStore...');
     
     try {
-      console.log('Loading static products...');
-      console.log(`TECH_PRODUCTS: ${TECH_PRODUCTS.length}`);
-      console.log(`HOME_PRODUCTS: ${HOME_PRODUCTS.length}`);
-      console.log(`AYURVEDIC_PRODUCTS: ${AYURVEDIC_PRODUCTS.length}`);
+      // Fetch products from the API
+      const response = await fetch('/api/products');
+      const dbProducts = await response.json();
       
-      const allProducts = [...TECH_PRODUCTS, ...AYURVEDIC_PRODUCTS, ...HOME_PRODUCTS];
-      console.log(`Total products loaded: ${allProducts.length}`);
+      // API returns products directly, not wrapped in data
+      const apiProducts = Array.isArray(dbProducts) ? dbProducts : [];
+      
+      // Combine with static products
+      const allProducts = [...apiProducts, ...TECH_PRODUCTS, ...AYURVEDIC_PRODUCTS, ...HOME_PRODUCTS];
       
       set({ products: allProducts, isLoading: false, initialized: true });
-      console.log('ProductStore initialized successfully');
-      return;
+      console.log('ProductStore initialized successfully with', allProducts.length, 'products');
     } catch (error) {
       console.error("Error loading products:", error);
-      set({ products: [], isLoading: false, initialized: true });
+      // Fallback to static products if API fails
+      const allProducts = [...TECH_PRODUCTS, ...AYURVEDIC_PRODUCTS, ...HOME_PRODUCTS];
+      set({ products: allProducts, isLoading: false, initialized: true });
     }
   },
 
@@ -61,22 +64,52 @@ export const useProductStore = create<ProductState>()((set, get) => ({
   addProduct: async (productData) => {
     try {
       const baseUrl = process.env.NEXT_PUBLIC_APP_URL || '';
-      const response = await fetch(`${baseUrl}/api/products`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(productData)
-      });
       
+      // Transform the data to match the API expected format
+      const apiProductData = {
+        name: productData.name,
+        slug: productData.slug || productData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+        description: productData.description || '',
+        price: {
+          original: Number(productData.price_original) || 0,
+          currency: productData.price_currency || '₹'
+        },
+        category: productData.category || 'Pooja',
+        subcategory: productData.subcategory || 'Aasan and Mala',
+        image: productData.extraImages?.[0] || '/images/placeholder.jpg',
+        extraImages: productData.extraImages || [],
+        features: productData.features || [],
+        ratings: { 
+          average: Number(productData.ratings_average) || 0, 
+          count: Number(productData.ratings_count) || 0 
+        },
+        brand: productData.brand || '',
+        quantity: Number(productData.quantity) || 0
+      };
+
+      const response = await fetch('/api/products', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(apiProductData),
+      });
+
       if (!response.ok) {
         const error = await response.json();
         throw new Error(error.error || 'Failed to add product');
       }
-      
+
       const result = await response.json();
       const newProduct = result.data;
       
-      const currentProducts = get().products;
-      set({ products: [...currentProducts, newProduct] });
+      if (newProduct) {
+        // Update local state with the new product
+        const currentProducts = get().products;
+        const updatedProducts = [...currentProducts, newProduct];
+        set({ products: updatedProducts });
+      }
+      
       return newProduct;
     } catch (error) {
       console.error("Error adding product:", error);
@@ -86,8 +119,7 @@ export const useProductStore = create<ProductState>()((set, get) => ({
 
   updateProduct: async (id: string, updates: Partial<Product>) => {
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_APP_URL || '';
-      const response = await fetch(`${baseUrl}/api/products/${id}`, {
+      const response = await fetch(`/api/products/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updates)
@@ -117,8 +149,7 @@ export const useProductStore = create<ProductState>()((set, get) => ({
 
   deleteProduct: async (id: string) => {
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_APP_URL || '';
-      const response = await fetch(`${baseUrl}/api/products/${id}`, {
+      const response = await fetch(`/api/products/${id}`, {
         method: 'DELETE'
       });
       
@@ -139,11 +170,10 @@ export const useProductStore = create<ProductState>()((set, get) => ({
 
   searchProducts: async (query: string) => {
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_APP_URL || '';
-      const response = await fetch(`${baseUrl}/api/products?search=${encodeURIComponent(query)}`);
+      const response = await fetch(`/api/products?search=${encodeURIComponent(query)}`);
       if (response.ok) {
         const result = await response.json();
-        return result.data || [];
+        return Array.isArray(result) ? result : [];
       }
       return [];
     } catch (error) {
@@ -154,11 +184,10 @@ export const useProductStore = create<ProductState>()((set, get) => ({
 
   getProductsByCategory: async (category: string) => {
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_APP_URL || '';
-      const response = await fetch(`${baseUrl}/api/products?category=${encodeURIComponent(category)}`);
+      const response = await fetch(`/api/products?category=${encodeURIComponent(category)}`);
       if (response.ok) {
         const result = await response.json();
-        return result.data || [];
+        return Array.isArray(result) ? result : [];
       }
       return [];
     } catch (error) {

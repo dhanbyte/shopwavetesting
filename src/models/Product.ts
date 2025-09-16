@@ -1,45 +1,52 @@
 import mongoose from 'mongoose';
 
-export interface IProduct extends mongoose.Document {
-  slug: string;
-  name: string;
-  description: string;
-  price: number;
-  salePrice?: number;
-  images: string[];
-  categories: string[];
-  tags: string[];
-  stock: number;
-  ratings: number[];
-  reviews: mongoose.Types.ObjectId[];
-  createdAt: Date;
-  updatedAt: Date;
+// Delete existing model to avoid cache issues
+if (mongoose.models.Product) {
+  delete mongoose.models.Product;
 }
 
 const productSchema = new mongoose.Schema({
   slug: { type: String, required: true, unique: true },
   name: { type: String, required: true },
+  brand: String,
   description: { type: String, required: true },
-  price: { type: Number, required: true },
-  salePrice: { type: Number },
-  images: [{ type: String }],
-  categories: [{ type: String }],
-  tags: [{ type: String }],
-  stock: { type: Number, default: 0 },
-  ratings: [{ type: Number }],
-  reviews: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Review' }],
+  shortDescription: String,
+  price: {
+    original: { type: Number, required: true },
+    discounted: Number,
+    currency: { type: String, default: '₹' }
+  },
+  image: { type: String, required: true },
+  extraImages: [String],
+  video: String,
+  category: { type: String, required: true },
+  subcategory: String,
+  tertiaryCategory: String,
+  tags: [String],
+  features: [String],
+  specifications: mongoose.Schema.Types.Mixed,
+  quantity: { type: Number, default: 0 },
+  sku: String,
+  shippingCost: { type: Number, default: 0 },
+  taxPercent: { type: Number, default: 18 },
+  inventory: {
+    inStock: { type: Boolean, default: true },
+    lowStockThreshold: { type: Number, default: 5 }
+  },
+  ratings: {
+    average: { type: Number, default: 0 },
+    count: { type: Number, default: 0 }
+  },
+  status: { type: String, enum: ['active', 'inactive', 'out_of_stock', 'discontinued'], default: 'active' },
+  returnPolicy: {
+    eligible: { type: Boolean, default: true },
+    duration: { type: Number, default: 7 }
+  },
+  warranty: { type: String, default: '1 Year Warranty' }
 }, {
   timestamps: true
 });
 
-// Add text index for search
-productSchema.index({ 
-  name: 'text', 
-  description: 'text',
-  tags: 'text',
-  categories: 'text'
-});
-
-const Product = mongoose.models.Product || mongoose.model<IProduct>('Product', productSchema);
+const Product = mongoose.model('Product', productSchema);
 
 export default Product;

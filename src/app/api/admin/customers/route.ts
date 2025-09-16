@@ -1,85 +1,108 @@
 import { NextResponse } from 'next/server'
 import { getDatabase } from '@/lib/db'
 
-export async function GET(request: Request, context?: { params?: Promise<any> }) {
+interface Customer {
+  id: string
+  name: string
+  email: string
+  phone: string
+  orders: number
+  totalSpent: number
+  lastOrder: string | null
+  createdAt?: string
+  isActive?: boolean
+}
+
+// Mock data for development
+const mockCustomers: Customer[] = [
+  {
+    id: '1',
+    name: 'John Doe',
+    email: 'john@example.com',
+    phone: '+91 98765 43210',
+    orders: 5,
+    totalSpent: 12500,
+    lastOrder: '2023-09-15',
+    createdAt: '2023-01-15T10:30:00Z',
+    isActive: true
+  },
+  {
+    id: '2',
+    name: 'Jane Smith',
+    email: 'jane@example.com',
+    phone: '+91 98765 12345',
+    orders: 3,
+    totalSpent: 8500,
+    lastOrder: '2023-09-10',
+    createdAt: '2023-02-20T14:45:00Z',
+    isActive: true
+  },
+  {
+    id: '3',
+    name: 'Bob Johnson',
+    email: 'bob@example.com',
+    phone: '+91 98765 67890',
+    orders: 2,
+    totalSpent: 4500,
+    lastOrder: '2023-09-05',
+    createdAt: '2023-03-10T09:15:00Z',
+    isActive: true
+  }
+]
+
+export async function GET() {
   try {
-    const db = await getDatabase()
+    // In production, you would fetch from the database
+    // const db = await getDatabase()
+    // const customers = await db.collection('customers').find({}).toArray()
+    // return NextResponse.json(customers)
     
-    // Get all users
-    const users = await db.collection('users').find({}).toArray()
-    console.log('Total users:', users.length)
-    console.log('Sample users:', users.slice(0, 3))
+    // For now, return mock data
+    const sortedCustomers = [...mockCustomers].sort((a, b) => 
+      new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+    )
     
-    // Get all user data (cart, wishlist, addresses, orders)
-    const allUserData = await db.collection('user_data').find({}).toArray()
-    console.log('Total user data records:', allUserData.length)
-    console.log('Sample user data:', allUserData.slice(0, 3))
-    
-    const customersData = []
-    
-    for (const user of users) {
-      const userId = user._id.toString()
-      const userEmail = user.email || user.emailAddress
-      
-      // Find user's data - try both string ID and email as userId
-      const userData = allUserData.filter(data => 
-        data.userId === userId || 
-        data.userId === userEmail || 
-        data.userId === user.email ||
-        data.userId === user.emailAddress
-      )
-      
-      const cart = userData.find(d => d.type === 'cart')?.data || []
-      const wishlist = userData.find(d => d.type === 'wishlist')?.data || []
-      const addresses = userData.find(d => d.type === 'addresses')?.data || []
-      const orders = userData.find(d => d.type === 'orders')?.data || []
-      const paymentMethods = userData.find(d => d.type === 'payment_methods')?.data || []
-      
-      // Get payment gateway usage from orders
-      const paymentGateways = orders.reduce((acc, order) => {
-        if (order.paymentMethod) {
-          acc[order.paymentMethod] = (acc[order.paymentMethod] || 0) + 1
-        }
-        return acc
-      }, {})
-      
-      customersData.push({
-        id: userId,
-        email: user.email || user.emailAddress,
-        fullName: user.full_name || user.fullName || (user.firstName ? user.firstName + ' ' + (user.lastName || '') : null),
-        phone: user.phone || addresses[0]?.phone || null,
-        createdAt: user.created_at || user.createdAt,
-        cart: {
-          count: cart.length,
-          items: cart
-        },
-        wishlist: {
-          count: wishlist.length,
-          items: wishlist
-        },
-        addresses: {
-          count: addresses.length,
-          list: addresses
-        },
-        orders: {
-          count: orders.length,
-          list: orders.slice(0, 5), // Show last 5 orders
-          totalSpent: orders.reduce((sum, order) => sum + (order.total || 0), 0)
-        },
-        paymentMethods: {
-          saved: paymentMethods,
-          gatewayUsage: paymentGateways
-        },
-        lastActivity: orders.length > 0 ? new Date(Math.max(...orders.map(o => new Date(o.createdAt || o.orderDate).getTime()))) : user.created_at || user.createdAt
-      })
-    }
-    
-    // Sort by creation date, newest first
-    customersData.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    
-    return NextResponse.json(customersData)
+    return NextResponse.json(sortedCustomers)
   } catch (error) {
     console.error('Error fetching customers:', error)
-    return NextResponse.json({ error: 'Failed to fetch customers' }, { status: 500 })
+    return NextResponse.json(
+      { error: 'Failed to fetch customers' }, 
+      { status: 500 }
+    )
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const newCustomer = await request.json()
+    
+    // In production, you would save to the database
+    // const db = await getDatabase()
+    // const result = await db.collection('customers').insertOne(newCustomer)
+    // const createdCustomer = { id: result.insertedId, ...newCustomer }
+    
+    // For now, add to mock data
+    const createdCustomer: Customer = {
+      id: (mockCustomers.length + 1).toString(),
+      name: newCustomer.name || 'New Customer',
+      email: newCustomer.email || '',
+      phone: newCustomer.phone || '',
+      orders: 0,
+      totalSpent: 0,
+      lastOrder: null,
+      createdAt: new Date().toISOString(),
+      isActive: true
+    }
+    
+    // In a real app, you would save to the database here
+    // mockCustomers.push(createdCustomer)
+    
+    return NextResponse.json(createdCustomer, { status: 201 })
+  } catch (error) {
+    console.error('Error creating customer:', error)
+    return NextResponse.json(
+      { error: 'Failed to create customer' },
+      { status: 500 }
+    )
   }
 }

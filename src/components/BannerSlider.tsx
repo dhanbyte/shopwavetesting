@@ -5,9 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 
 const BANNERS = [
-  { id:1, img:'https://images.unsplash.com/photo-1515940175183-6798529cb860?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsYXRlc3QlMjBnYWRnZXRzfGVufDB8fHx8MTc1NjM4MDEyMHww&ixlib=rb-4.1.0&q=80&w=1080', title:'Big Tech Deals', link:'/search?category=Tech', dataAiHint: 'latest gadgets' },
-  { id:2, img:'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=1600&auto=format&fit=crop', title:'Festive Fashion Sale', link:'/search?category=Fashion', dataAiHint: 'stylish apparel' },
-  { id:3, img:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1600&auto=format&fit=crop', title:'Ayurvedic Essentials', link:'/search?category=Ayurvedic', dataAiHint: 'natural remedies' },
+  { id: 1, img: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/Dropshipping_1305x506px_1_11zon.webp', title: 'Start Your Dropshipping Journey', link: '/search?category=All', dataAiHint: 'dropshipping business' },
+  { id: 2, img: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/Corporate_gifting_2401x1381px_1_11zon.webp', title: 'Corporate Gifting Solutions', link: '/search?category=Gifts', dataAiHint: 'corporate gifts' },
+  { id: 3, img: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/Customized_Product_2401x1381px_1_11zon.webp', title: 'Customized Products', link: '/search?category=Customized', dataAiHint: 'custom products' },
+  { id: 4, img: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/Car_and_Motorbike_2401x1381px.webp', title: 'Car & Motorbike Accessories', link: '/search?category=Automotive', dataAiHint: 'auto accessories' },
 ]
 
 export default function BannerSlider(){
@@ -15,18 +16,28 @@ export default function BannerSlider(){
   useEffect(() => { const t = setInterval(()=> setIdx(i => (i+1)%BANNERS.length), 4000); return ()=>clearInterval(t) }, [])
   const b = BANNERS[idx]
   return (
-    <div className="relative h-52 w-full overflow-hidden rounded-2xl md:h-80">
-      <AnimatePresence>
+    <div className="relative h-64 w-full overflow-hidden rounded-2xl md:h-[32rem] bg-gray-100">
+      <AnimatePresence mode="wait">
         <motion.a 
           key={b.id} 
           href={b.link} 
-          className="absolute inset-0"
+          className="absolute inset-0 flex items-center justify-center"
           initial={{opacity:0, scale:1.05}} 
           animate={{opacity:1, scale:1}} 
-          exit={{opacity:0, scale:1.05}} 
+          exit={{opacity:0, scale:1.05}}
           transition={{duration:0.7, ease: 'easeInOut'}}
         >
-          <Image src={b.img} alt={b.title} fill sizes="100vw" className="object-cover" data-ai-hint={b.dataAiHint}/>
+          <div className="relative w-full h-full">
+            <Image 
+              src={b.img} 
+              alt={b.title} 
+              fill 
+              sizes="(max-width: 768px) 100vw, 100vw" 
+              className="object-contain" 
+              priority={b.id === 1}
+              data-ai-hint={b.dataAiHint}
+            />
+          </div>
         </motion.a>
       </AnimatePresence>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>

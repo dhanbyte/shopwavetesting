@@ -20,12 +20,12 @@ import { useProductStore } from '@/lib/productStore';
 import LoadingSpinner from '@/components/LoadingSpinner';
 
 const techCategories = [
-  { name: 'Mobile Accessories', href: '/search?category=Tech&q=mobile', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/0294.webp?updatedAt=1756627296166', dataAiHint: 'mobile accessories' },
-  { name: 'Fans & Cooling', href: '/search?category=Tech&q=fan', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/12249d16-5521-4931-b03a-e672fc47fb87.webp?updatedAt=1757057794638', dataAiHint: 'cooling fans' },
-  { name: 'Audio & Headphones', href: '/search?category=Tech&q=headphone', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/79d27a5e-9a1b-4172-a0de-38b988d75132.webp?updatedAt=1757060196152', dataAiHint: 'headphones audio' },
-  { name: 'Lighting & LED', href: '/search?category=Tech&q=light', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/1_2_f01846ee-41f6-47f2-a32a-b779928bc234.avif?updatedAt=1757059018234', dataAiHint: 'led lights' },
-  { name: 'Computer Accessories', href: '/search?category=Tech&q=mouse', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/2image_316276e3-8e6e-45b7-a4e7-823700729212.webp?updatedAt=1756629696556', dataAiHint: 'computer accessories' },
-  { name: 'Power & Cables', href: '/search?category=Tech&q=cable', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/07_4a3ac08b-5f90-4f47-9c6f-a48d0999f3e7.webp?updatedAt=1756628649421', dataAiHint: 'cables power' },
+  { name: 'Mobile Accessories', href: '/category/mobile-accessories', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/0294.webp?updatedAt=1756627296166', dataAiHint: 'mobile accessories' },
+  { name: 'Fans & Cooling', href: '/category/fans-cooling', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/12249d16-5521-4931-b03a-e672fc47fb87.webp?updatedAt=1757057794638', dataAiHint: 'cooling fans' },
+  { name: 'Audio & Headphones', href: '/category/audio-headphones', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/79d27a5e-9a1b-4172-a0de-38b988d75132.webp?updatedAt=1757060196152', dataAiHint: 'headphones audio' },
+  { name: 'Lighting & LED', href: '/category/lighting-led', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/1_2_f01846ee-41f6-47f2-a32a-b779928bc234.avif?updatedAt=1757059018234', dataAiHint: 'led lights' },
+  { name: 'Computer Accessories', href: '/category/computer-accessories', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/2image_316276e3-8e6e-45b7-a4e7-823700729212.webp?updatedAt=1756629696556', dataAiHint: 'computer accessories' },
+  { name: 'Power & Cables', href: '/category/power-cables', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/electronics%20aaitams/07_4a3ac08b-5f90-4f47-9c6f-a48d0999f3e7.webp?updatedAt=1756628649421', dataAiHint: 'cables power' },
 ];
 
 const homeCategories = [
@@ -217,78 +217,26 @@ function SearchContent() {
                   />
                   <div>
                       <h2 className="text-2xl font-bold mb-4 text-center">Top Tech Categories</h2>
-                       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 md:gap-4">
+                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
                         {techCategories.map((category) => (
-                          <Link key={category.name} href={category.href} className="group block text-center">
-                            <div className="relative w-24 h-24 mx-auto rounded-full bg-gray-100 border-2 border-gray-200 overflow-hidden transition-all duration-300 group-hover:border-brand group-hover:shadow-lg">
+                          <Link key={category.name} href={category.href} className="group block text-center p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-all">
+                            <div className="relative w-16 h-16 mx-auto rounded-lg bg-gray-100 overflow-hidden transition-all duration-300 group-hover:scale-105">
                                 <Image
                                   src={category.image}
                                   alt={category.name}
                                   fill
-                                  sizes="33vw"
-                                  className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                  sizes="64px"
+                                  className="object-cover transition-transform duration-300"
                                   data-ai-hint={category.dataAiHint}
                                 />
                             </div>
-                            <h3 className="mt-2 text-sm font-semibold text-gray-700 group-hover:text-brand">{category.name}</h3>
+                            <h3 className="mt-2 text-xs font-medium text-gray-700 group-hover:text-brand">{category.name}</h3>
                           </Link>
                         ))}
                       </div>
                   </div>
                   
-                  {mobileAccessories.length > 0 && (
-                    <div>
-                      <h3 className="text-xl font-bold mb-4">Mobile Accessories</h3>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-                        {mobileAccessories.map(p => <ProductCard key={p.id} p={p} />)}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {fansAndCooling.length > 0 && (
-                    <div>
-                      <h3 className="text-xl font-bold mb-4">Fans & Cooling</h3>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-                        {fansAndCooling.map(p => <ProductCard key={p.id} p={p} />)}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {audioProducts.length > 0 && (
-                    <div>
-                      <h3 className="text-xl font-bold mb-4">Audio & Headphones</h3>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-                        {audioProducts.map(p => <ProductCard key={p.id} p={p} />)}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {lightingProducts.length > 0 && (
-                    <div>
-                      <h3 className="text-xl font-bold mb-4">Lighting & LED</h3>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-                        {lightingProducts.map(p => <ProductCard key={p.id} p={p} />)}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {computerAccessories.length > 0 && (
-                    <div>
-                      <h3 className="text-xl font-bold mb-4">Computer Accessories</h3>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-                        {computerAccessories.map(p => <ProductCard key={p.id} p={p} />)}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {powerAndCables.length > 0 && (
-                    <div>
-                      <h3 className="text-xl font-bold mb-4">Power & Cables</h3>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-                        {powerAndCables.map(p => <ProductCard key={p.id} p={p} />)}
-                      </div>
-                    </div>
-                  )}
+
                 </div>
             );
         case 'Home':

@@ -4,15 +4,11 @@ import { Heart } from 'lucide-react'
 import { useWishlist } from '@/lib/wishlistStore'
 import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { useAuth } from '@/context/ClerkAuthContext'
-import { useToast } from '@/hooks/use-toast'
-import { useRouter } from 'next/navigation'
+import { useRequireAuth } from '@/hooks/use-require-auth'
 
 export default function WishlistButton({ id }: { id: string }) {
-  const { user } = useAuth();
+  const { requireAuth, user } = useRequireAuth();
   const { ids, has, toggle } = useWishlist()
-  const { toast } = useToast()
-  const router = useRouter();
   const [isWished, setIsWished] = useState(false)
 
   // Sync state with the store whenever the ids array changes
@@ -21,12 +17,7 @@ export default function WishlistButton({ id }: { id: string }) {
   }, [ids, has, id])
 
   const handleToggle = () => {
-    if (!user) {
-      toast({
-        title: "Login Required",
-        description: "Please login to add items to wishlist",
-        variant: "destructive"
-      });
+    if (!requireAuth('add items to wishlist')) {
       return;
     }
     toggle(user.id, id)
