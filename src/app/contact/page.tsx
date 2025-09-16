@@ -93,7 +93,7 @@ export default function ContactPage() {
             </div>
             <h3 className="text-lg font-semibold mb-2">Call Us</h3>
             <p className="text-gray-600 mb-3">Call us to speak to a member of our team.</p>
-            <a href="tel:+919876543210" className="text-green-600 hover:text-green-800 font-medium">+91 98765 43210</a>
+            <p className="text-green-600 font-medium">[Your Phone Number]</p>
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
@@ -102,7 +102,7 @@ export default function ContactPage() {
             </div>
             <h3 className="text-lg font-semibold mb-2">Visit Us</h3>
             <p className="text-gray-600 mb-3">Come say hello at our office HQ.</p>
-            <p className="text-gray-700">123 Commerce Street,<br />Mumbai, Maharashtra 400001,<br />India</p>
+            <p className="text-gray-700">Ahmedabad, Gujarat, India<br />Contact: Dhananjay<br />Instagram: @dhananjay.2004</p>
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
