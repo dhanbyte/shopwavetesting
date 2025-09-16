@@ -11,7 +11,7 @@ export default function TermsAndConditions() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">2. Products and Services</h2>
-          <p>We offer various tech products and accessories. All product descriptions, prices, and availability are subject to change without notice.</p>
+          <p>We offer tech products, electronics, and home products. All product descriptions, prices, and availability are subject to change without notice.</p>
         </section>
 
         <section>

@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div>
             <h3 className="font-semibold text-white">ShopWave</h3>
-            <p className="text-sm text-gray-400 mt-2">Your one-stop shop for everything you need.</p>
+            <p className="text-sm text-gray-400 mt-2">Your one-stop shop for tech and home products.</p>
           </div>
           <div>
             <h3 className="font-semibold text-white">Quick Links</h3>

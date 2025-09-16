@@ -11,6 +11,7 @@ export default function ReturnPolicy() {
           <h2 className="text-xl font-semibold mb-3">Return Window</h2>
           <p>Returns must be initiated within 7 days of purchase with original packaging and receipt.</p>
         </section>
+
         <section>
           <h2 className="text-xl font-semibold mb-3">Location</h2>
           <p>Visit our store in Ahmedabad, Gujarat, India for all return processing.</p>

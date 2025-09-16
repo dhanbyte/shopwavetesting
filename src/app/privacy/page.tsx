@@ -21,7 +21,7 @@ export default function PrivacyPolicy() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">4. Returns and Refunds Policy</h2>
-          <p>We do not provide returns or refunds for any purchases. All sales are final. If you have any issues with your order, you must visit our physical location in Ahmedabad to resolve the matter in person.</p>
+          <p>Returns must be processed in person at our Ahmedabad location within 7 days of purchase. For any issues with your order, you must visit our physical location in Ahmedabad.</p>
         </section>
 
         <section>
