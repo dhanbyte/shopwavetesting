@@ -36,7 +36,7 @@ const topCategories = [
 ];
 
 
-const filterCategories = ['All', 'Electronics', 'Home', 'Ayurvedic'];
+const filterCategories = ['All', 'Electronics', 'Home'];
 const PRODUCTS_TO_SHOW = 10;
 const VISIBLE_COUNT_KEY = 'home_visible_count';
 const SELECTED_CATEGORY_KEY = 'home_selected_category';
@@ -191,7 +191,7 @@ export default function Home() {
       <BannerSlider />
 
       <section>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3">
             <Link href="/search?category=Tech" className="relative block h-24 md:h-48 overflow-hidden rounded-xl group">
                 <Image src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=1000&auto=format&fit=crop" alt="Tech" fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="tech gadgets" />
                 <div className="absolute inset-0 bg-black/40"></div>
@@ -204,13 +204,6 @@ export default function Home() {
                 <div className="absolute inset-0 bg-black/40"></div>
                 <div className="absolute inset-0 flex items-center justify-center p-2">
                     <h3 className="text-md font-bold text-white text-center">Home & Kitchen</h3>
-                </div>
-            </Link>
-            <Link href="/search?category=Ayurvedic" className="relative block h-24 md:h-48 overflow-hidden rounded-xl group">
-                <Image src="https://images.unsplash.com/photo-1544131750-2985d621da30?q=80&w=1200&auto=format&fit=crop" alt="Ayurvedic" fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="ayurvedic products" />
-                <div className="absolute inset-0 bg-black/40"></div>
-                <div className="absolute inset-0 flex items-center justify-center p-2">
-                    <h3 className="text-md font-bold text-white text-center">Ayurvedic Essentials</h3>
                 </div>
             </Link>
         </div>
@@ -228,9 +221,8 @@ export default function Home() {
           className="w-full"
         >
           <CarouselContent>
-            <CarouselItem className="basis-1/2 md:basis-1/3"><OfferCard title="Tech Accessories" products={techDeals} href="/search?category=Tech"/></CarouselItem>
-            <CarouselItem className="basis-1/2 md:basis-1/3"><OfferCard title="Home & Kitchen" products={homeDeals} href="/search?category=Home"/></CarouselItem>
-            <CarouselItem className="basis-1/2 md:basis-1/3"><OfferCard title="Ayurvedic Essentials" products={ayurvedicDeals} href="/search?category=Ayurvedic"/></CarouselItem>
+            <CarouselItem className="basis-1/2 md:basis-1/2"><OfferCard title="Tech Accessories" products={techDeals} href="/search?category=Tech"/></CarouselItem>
+            <CarouselItem className="basis-1/2 md:basis-1/2"><OfferCard title="Home & Kitchen" products={homeDeals} href="/search?category=Home"/></CarouselItem>
           </CarouselContent>
 
         </Carousel>
