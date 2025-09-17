@@ -1,65 +1,8 @@
 import type { Product } from '../types';
 
 export const HOME_PRODUCTS: Product[] = [
-  {
-    id: 'P_HOME_PE_01',
-    slug: 'premium-7-rose-dhoop-sticks',
-    name: 'Premium 7 Rose Dhoop Sticks (Jar Pack / 100grams)',
-    brand: 'LT',
-    category: 'Home',
-    subcategory: 'Puja-Essentials',
-    price: { original: 90, discounted: 87, currency: '₹' },
-    quantity: 100,
-    image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/1.webp?updatedAt=1756551012208',
-    extraImages: [
-      'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/3.webp?updatedAt=1756551077168',
-      'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/2.webp?updatedAt=1756551077346',
-      'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/4.webp?updatedAt=1756551077442',
-      'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/cUllWiugL8.webp?updatedAt=1756551077429'
-    ],
-    description: 'A premium blend of Rose fragrances for a delightful aroma. Crafted from natural, plant-based ingredients for a refreshing and long-lasting scent. The soothing and uplifting aroma can help create a relaxing and inviting ambience.',
-    shortDescription: 'Premium blend of Rose fragrances for a delightful aroma.',
-    features: [
-      'Fragrant Blend',
-      'Natural Ingredients',
-      'Versatile Usage',
-      'Mood-Enhancing',
-      'Concentrated Formula'
-    ],
-    ratings: { average: 4.8, count: 47 },
-    taxPercent: 18,
-    sku: 'DSIN 48535',
-    specifications: { 'Country of Origin': 'India' }
-  },
-  {
-    id: 'P_HOME_PE_02',
-    slug: 'premium-7-kesar-chandan-dhoop-sticks',
-    name: 'Premium 7 Kesar Chandan Dhoop Sticks (Jar Pack / 100grams)',
-    brand: 'LT',
-    category: 'Home',
-    subcategory: 'Puja-Essentials',
-    price: { original: 90, discounted: 85, currency: '₹' },
-    quantity: 100,
-    image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/CungRgcJXa.webp?updatedAt=1756551868645',
-    extraImages: [
-      'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/eccfdDqlU0.webp?updatedAt=1756551868614',
-      'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/BNGIPWjYa6.webp?updatedAt=1756551868634',
-      'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/43xLFr31M1.jpg?updatedAt=1756551868522',
-      'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/Pooja%20Essential%20Pooja%20Essentials/1/OcNPjtZZ3n.webp?updatedAt=1756551868725'
-    ],
-    description: 'Experience the divine fragrance of Kesar Chandan Dhoop Sticks, crafted to elevate your spiritual rituals and create a soothing ambiance at home. Infused with the sacred essence of saffron (kesar) and sandalwood (chandan), these dhoop sticks release a calming aroma that purifies the surroundings and enhances peace of mind.',
-    shortDescription: 'Infused with Kesar (saffron) and Chandan (sandalwood) for a divine fragrance.',
-    features: [
-      'Premium dhoop sticks made with natural ingredients',
-      'Creates a calming and spiritual atmosphere',
-      'Long-lasting burn time with strong fragrance throw',
-      'Ideal for puja rituals, meditation, yoga, and aromatherapy'
-    ],
-    ratings: { average: 4.9, count: 5 },
-    taxPercent: 18,
-    sku: 'DSIN 485597',
-    specifications: { 'Country of Origin': 'India' }
-  },
+
+
   {
     id: 'P_HOME_PE_03',
     slug: 'premium-dhoop-stick-combo-pack-of-6',

@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useProductStore } from '@/lib/productStore'
 import { useMemo } from 'react'
 
-const mainCategories = ['Tech', 'Home', 'Ayurvedic', 'Food & Drinks'];
+const mainCategories = ['Tech', 'Home', 'Food & Drinks'];
 
 export default function CategoryPills() {
   const router = useRouter(); 

@@ -2,11 +2,10 @@
 'use client'
 import { create } from 'zustand'
 import type { Product } from './types'
-import { AYURVEDIC_PRODUCTS } from './data/ayurvedic'
 import { HOME_PRODUCTS } from './data/home'
 import { TECH_PRODUCTS } from './data/tech'
 
-const ALL_SAMPLE_PRODUCTS = [...TECH_PRODUCTS, ...AYURVEDIC_PRODUCTS, ...HOME_PRODUCTS];
+const ALL_SAMPLE_PRODUCTS = [...TECH_PRODUCTS, ...HOME_PRODUCTS];
 
 type ProductState = {
   products: Product[]
@@ -37,23 +36,14 @@ export const useProductStore = create<ProductState>()((set, get) => ({
     console.log('Initializing ProductStore...');
     
     try {
-      // Fetch products from the API
-      const response = await fetch('/api/products');
-      const dbProducts = await response.json();
-      
-      // API returns products directly, not wrapped in data
-      const apiProducts = Array.isArray(dbProducts) ? dbProducts : [];
-      
-      // Combine with static products
-      const allProducts = [...apiProducts, ...TECH_PRODUCTS, ...AYURVEDIC_PRODUCTS, ...HOME_PRODUCTS];
+      // Only use static products, no API fetch
+      const allProducts = [...TECH_PRODUCTS, ...HOME_PRODUCTS];
       
       set({ products: allProducts, isLoading: false, initialized: true });
       console.log('ProductStore initialized successfully with', allProducts.length, 'products');
     } catch (error) {
       console.error("Error loading products:", error);
-      // Fallback to static products if API fails
-      const allProducts = [...TECH_PRODUCTS, ...AYURVEDIC_PRODUCTS, ...HOME_PRODUCTS];
-      set({ products: allProducts, isLoading: false, initialized: true });
+      set({ products: [], isLoading: false, initialized: true });
     }
   },
 
