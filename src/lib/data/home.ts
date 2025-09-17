@@ -910,6 +910,9 @@ export const HOME_PRODUCTS: Product[] = [
       "Material": "FDA food-grade silicone and stainless steel"
     }
   },
+
+
+  
   {
     "id": "P_HOME_KW_28",
     "slug": "customize-insulated-coffee-mug-450ml",
