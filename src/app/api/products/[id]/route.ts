@@ -2,51 +2,6 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/dbConnect';
 import Product from '@/models/Product';
 
-// GET single product by ID
-// PUT - update a product
-export async function PUT(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
-  try {
-    await dbConnect();
-    
-    const { id } = params;
-    const updateData = await request.json();
-    
-    const updatedProduct = await Product.findByIdAndUpdate(
-      id,
-      updateData,
-      { new: true, runValidators: true }
-    ).lean();
-    
-    if (!updatedProduct) {
-      return NextResponse.json(
-        { error: 'Product not found' },
-        { status: 404 }
-      );
-    }
-    
-    const transformedProduct = {
-      ...updatedProduct,
-      id: updatedProduct._id.toString(),
-      _id: updatedProduct._id.toString()
-    };
-    
-    return NextResponse.json({
-      success: true,
-      data: transformedProduct
-    });
-    
-  } catch (error) {
-    console.error('Update product error:', error);
-    return NextResponse.json(
-      { error: 'Failed to update product' },
-      { status: 500 }
-    );
-  }
-}
-
 export async function GET(request: Request, { params }: { params: { id: string } }) {
     await dbConnect();
 
