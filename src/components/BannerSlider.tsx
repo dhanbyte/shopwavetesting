@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 
 const BANNERS = [
-  { id: 1, img: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/Dropshipping_1305x506px_1_11zon.webp', title: 'Start Your Dropshipping Journey', link: '/search?category=All', dataAiHint: 'dropshipping business' },
   { id: 2, img: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/Corporate_gifting_2401x1381px_1_11zon.webp', title: 'Corporate Gifting Solutions', link: '/search?category=Gifts', dataAiHint: 'corporate gifts' },
   { id: 3, img: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/Customized_Product_2401x1381px_1_11zon.webp', title: 'Customized Products', link: '/search?category=Customized', dataAiHint: 'custom products' },
   { id: 4, img: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/Car_and_Motorbike_2401x1381px.webp', title: 'Car & Motorbike Accessories', link: '/search?category=Automotive', dataAiHint: 'auto accessories' },

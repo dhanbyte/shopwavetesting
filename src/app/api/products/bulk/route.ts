@@ -27,12 +27,66 @@ export async function POST(request: NextRequest) {
 
   } catch (error: any) {
     console.error('Bulk product creation error:', error);
+    console.error('Error details:', {
+      code: error.code,
+      message: error.message,
+      writeErrors: error.writeErrors?.length || 0,
+      insertedCount: error.result?.insertedDocs?.length || 0
+    });
     
     if (error.code === 11000) {
-      return NextResponse.json(
-        { error: 'Duplicate product found. Some products may have been added.' },
-        { status: 400 }
-      );
+      // Extract duplicate information
+      const duplicates = [];
+      const inserted = error.result?.insertedDocs?.length || error.insertedDocs?.length || 0;
+      
+      console.log('Full error object:', JSON.stringify(error, null, 2));
+      
+      // Check different possible error structures
+      const writeErrors = error.writeErrors || error.result?.writeErrors || [];
+      
+      for (const writeError of writeErrors) {
+        if (writeError.code === 11000) {
+          // Try different ways to extract the duplicate key
+          const keyValue = writeError.keyValue || 
+                          writeError.err?.keyValue || 
+                          writeError.errmsg?.match(/dup key: \{ (\w+): "([^"]+)" \}/);
+          
+          if (keyValue) {
+            let slug = keyValue.slug;
+            if (!slug && Array.isArray(keyValue)) {
+              slug = keyValue[2]; // From regex match
+            }
+            
+            if (slug) {
+              duplicates.push({
+                slug: slug,
+                error: 'Duplicate slug found'
+              });
+            }
+          }
+        }
+      }
+      
+      // If no duplicates found in writeErrors, try to extract from error message
+      if (duplicates.length === 0 && error.errmsg) {
+        const match = error.errmsg.match(/dup key: \{ slug: "([^"]+)" \}/);
+        if (match) {
+          duplicates.push({
+            slug: match[1],
+            error: 'Duplicate slug found'
+          });
+        }
+      }
+      
+      console.log(`✅ Successfully inserted: ${inserted} products`);
+      console.log(`❌ Duplicate products found:`, duplicates);
+      
+      return NextResponse.json({
+        error: 'Some products were duplicates and skipped',
+        inserted: inserted,
+        duplicates: duplicates,
+        message: `${inserted} products added successfully, ${duplicates.length} duplicates skipped`
+      }, { status: 400 });
     }
     
     return NextResponse.json(

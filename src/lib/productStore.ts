@@ -4,8 +4,9 @@ import { create } from 'zustand'
 import type { Product } from './types'
 import { HOME_PRODUCTS } from './data/home'
 import { TECH_PRODUCTS } from './data/tech'
+import { NEWARRIVALS_PRODUCTS } from './data/newarrivals'
 
-const ALL_SAMPLE_PRODUCTS = [...TECH_PRODUCTS, ...HOME_PRODUCTS];
+
 
 type ProductState = {
   products: Product[]
@@ -36,14 +37,86 @@ export const useProductStore = create<ProductState>()((set, get) => ({
     console.log('Initializing ProductStore...');
     
     try {
-      // Only use static products, no API fetch
-      const allProducts = [...TECH_PRODUCTS, ...HOME_PRODUCTS];
+      // Always include JSON products
+      const jsonProducts = [...TECH_PRODUCTS, ...HOME_PRODUCTS, ...NEWARRIVALS_PRODUCTS];
+      console.log('JSON products loaded:', jsonProducts.length);
       
+      // Try to fetch from API with proper error handling
+      let apiProducts = [];
+      
+      try {
+        console.log('Fetching from /api/products...');
+        const productsResponse = await fetch('/api/products');
+        console.log('API response status:', productsResponse.status);
+        
+        if (productsResponse.ok) {
+          const generalData = await productsResponse.json();
+          console.log('API response data:', generalData);
+          const generalProducts = generalData.data || generalData;
+          if (Array.isArray(generalProducts)) {
+            // Transform database products to match frontend format
+            const transformedProducts = generalProducts.map(product => ({
+              ...product,
+              id: product.id || product._id,
+              shortDescription: product.description?.substring(0, 100) + '...' || '',
+              // Ensure required fields exist
+              extraImages: product.extraImages || [],
+              features: product.features || [],
+              specifications: product.specifications || {},
+              ratings: product.ratings || { average: 0, count: 0 }
+            }));
+            apiProducts = [...apiProducts, ...transformedProducts];
+            console.log('Fetched', transformedProducts.length, 'general products from API');
+          }
+        } else {
+          console.warn('API /api/products failed with status:', productsResponse.status);
+        }
+      } catch (apiError) {
+        console.error('Error fetching from /api/products:', apiError);
+      }
+      
+      // Try to fetch tech products
+      try {
+        const techResponse = await fetch('/api/products/tech');
+        if (techResponse.ok) {
+          const techData = await techResponse.json();
+          const techProducts = techData.data || techData;
+          if (Array.isArray(techProducts)) {
+            apiProducts = [...apiProducts, ...techProducts];
+            console.log('Fetched', techProducts.length, 'tech products from API');
+          }
+        }
+      } catch (techError) {
+        console.error('Error fetching tech products:', techError);
+      }
+      
+      // Try to fetch home products
+      try {
+        const homeResponse = await fetch('/api/products/home');
+        if (homeResponse.ok) {
+          const homeData = await homeResponse.json();
+          const homeProducts = homeData.data || homeData;
+          if (Array.isArray(homeProducts)) {
+            apiProducts = [...apiProducts, ...homeProducts];
+            console.log('Fetched', homeProducts.length, 'home products from API');
+          }
+        }
+      } catch (homeError) {
+        console.error('Error fetching home products:', homeError);
+      }
+
+      
+      // Combine API and JSON products
+      const allProducts = [...apiProducts, ...jsonProducts];
+      console.log('ProductStore initialized with', apiProducts.length, 'API products +', jsonProducts.length, 'JSON products =', allProducts.length, 'total products');
       set({ products: allProducts, isLoading: false, initialized: true });
-      console.log('ProductStore initialized successfully with', allProducts.length, 'products');
+      
     } catch (error) {
-      console.error("Error loading products:", error);
-      set({ products: [], isLoading: false, initialized: true });
+      console.error("Error loading products from API:", error);
+      // Use only JSON products if API fails
+      const jsonProducts = [...TECH_PRODUCTS, ...HOME_PRODUCTS, ...NEWARRIVALS_PRODUCTS];
+      set({ products: jsonProducts, isLoading: false, initialized: true });
+      console.log('ProductStore initialized with', jsonProducts.length, 'JSON products only (API failed)');
     }
   },
 

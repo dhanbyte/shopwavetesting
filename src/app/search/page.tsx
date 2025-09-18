@@ -37,13 +37,13 @@ const homeCategories = [
     { name: 'Home storage', href: '/search?category=Home&subcategory=Home-storage', image: 'https://ik.imagekit.io/b5qewhvhb/e%20commers/tach/hangers_wordrobe_storage%20(1).webp', dataAiHint: 'Home storage' },
 ];
 
-const ayurvedicSubCategories = [
-  { name: 'Healthy Juice', href: '/search?category=Food%20%26%20Drinks&subcategory=Healthy%20Juice', image: 'https://images.unsplash.com/photo-1652122788538-9aba111c550e?q=80&w=800&auto=format&fit=crop', dataAiHint: 'juice bottles' },
-  { name: 'Ayurvedic Medicine', href: '/search?category=Ayurvedic&subcategory=Ayurvedic Medicine', image: 'https://images.unsplash.com/photo-1705083649602-03c5fbae2e89?q=80&w=800&auto=format&fit=crop', dataAiHint: 'ayurvedic herbs' },
-  { name: 'Homeopathic Medicines', href: '/search?category=Ayurvedic&subcategory=Homeopathic Medicines', image: 'https://images.unsplash.com/photo-1694035449621-8fe51b28f59f?q=80&w=800&auto=format&fit=crop', dataAiHint: 'herbal remedy' },
-  { name: 'Churna', href: '/search?category=Ayurvedic&subcategory=Ayurvedic Medicine&tertiaryCategory=Churna', image: 'https://images.unsplash.com/photo-1704650312022-ed1a76dbed1b?q=80&w=800&auto=format&fit=crop', dataAiHint: 'herbal powder' },
-  { name: 'Pooja Items', href: '/search?category=Pooja', image: 'https://images.unsplash.com/photo-1723937188995-beac88d36998?q=80&w=800&auto=format&fit=crop', dataAiHint: 'pooja items' },
-  { name: 'Groceries', href: '/search?category=Groceries', image: 'https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?q=80&w=800&auto=format&fit=crop', dataAiHint: 'grocery store' },
+const newArrivalsSubCategories = [
+  { name: 'Diwali Special', href: '/search?category=New%20Arrivals&subcategory=Diwali%20Special', image: 'https://images.unsplash.com/photo-1605379399642-870262d3d051?w=400&h=300&fit=crop', dataAiHint: 'diwali special' },
+  { name: 'Best Selling', href: '/search?category=New%20Arrivals&subcategory=Best%20Selling', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop', dataAiHint: 'best selling' },
+  { name: 'Gifts', href: '/search?category=New%20Arrivals&subcategory=Gifts', image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=300&fit=crop', dataAiHint: 'gifts' },
+  { name: 'Navratri', href: '/search?category=New%20Arrivals&subcategory=Navratri', image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400&h=300&fit=crop', dataAiHint: 'navratri' },
+  { name: 'Pooja Essentials', href: '/search?category=New%20Arrivals&subcategory=Pooja%20Essentials', image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop', dataAiHint: 'pooja essentials' },
+  { name: 'Fragrance', href: '/search?category=New%20Arrivals&subcategory=Fragrance', image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=300&fit=crop', dataAiHint: 'fragrance' },
 ];
 
 const poojaSubCategories = [
@@ -176,7 +176,7 @@ function SearchContent() {
   const allCategoryLinks = [
       { name: 'Tech', href: '/search?category=Tech', image: 'https://images.unsplash.com/photo-1550009158-94ae76552485?q=80&w=400&auto=format&fit=crop', dataAiHint: 'latest gadgets' },
       { name: 'Home', href: '/search?category=Home', image: 'https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=1200&auto=format&fit=crop', dataAiHint: 'stylish apparel' },
-      { name: 'Ayurvedic', href: '/search?category=Ayurvedic', image: ayurvedicSubCategories[1].image, dataAiHint: 'natural remedies' },
+      { name: 'New Arrivals', href: '/search?category=New%20Arrivals', image: newArrivalsSubCategories[0].image, dataAiHint: 'new arrivals' },
       { name: 'Food & Drinks', href: '/search?category=Food%20%26%20Drinks', image: foodAndDrinksCategories[0].image, dataAiHint: 'delicious food' },
       { name: 'Pooja', href: '/search?category=Pooja', image: poojaSubCategories[0].image, dataAiHint: 'pooja items' },
       { name: 'Groceries', href: '/search?category=Groceries', image: 'https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?q=80&w=800&auto=format&fit=crop', dataAiHint: 'fresh groceries' },
@@ -186,19 +186,19 @@ function SearchContent() {
     if (opts.q || opts.subcategory || opts.tertiaryCategory || showAllCategories) return null;
 
     switch (opts.category) {
-        case 'Ayurvedic':
+        case 'New Arrivals':
             return <CategoryHeader 
-                title="100% Pure Ayurvedic Products"
-                description="Get authentic Ashram products delivered right to your doorstep, anywhere in India!"
+                title="Latest New Arrivals"
+                description="Discover our newest collection with special offers and trending products!"
                 linkText="Shop Now"
                 bannerImages={[
-                    "https://images.unsplash.com/photo-1544131750-2985d621da30?q=80&w=1200&auto=format&fit=crop",
-                    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop",
-                    "https://images.unsplash.com/photo-1605952671385-a04ea67ade59?q=80&w=1200&auto=format&fit=crop"
+                    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
+                    "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=300&fit=crop"
                 ]}
-                categories={ayurvedicSubCategories}
-                bannerColor="bg-green-50"
-                buttonColor="bg-green-700 hover:bg-green-800"
+                categories={newArrivalsSubCategories}
+                bannerColor="bg-purple-50"
+                buttonColor="bg-purple-600 hover:bg-purple-700"
             />
         case 'Tech':
             return (
@@ -553,9 +553,17 @@ function SearchContent() {
                   else if (opts.category === 'Home') {
                     relatedProducts = products.filter(p => p.category === 'Home' && p.quantity > 0).slice(0, 12);
                   }
-                  // If searching in Ayurvedic category, show ayurvedic products
-                  else if (opts.category === 'Ayurvedic') {
-                    relatedProducts = products.filter(p => p.category === 'Ayurvedic' && p.quantity > 0).slice(0, 12);
+                  // If searching in New Arrivals category, show new arrivals products
+                  else if (opts.category === 'New Arrivals') {
+                    relatedProducts = products.filter(p => 
+                      (p.category === 'New Arrivals' || 
+                       p.subcategory === 'Diwali Special' ||
+                       p.subcategory === 'Best Selling' ||
+                       p.subcategory === 'Gifts' ||
+                       p.subcategory === 'Navratri' ||
+                       p.subcategory === 'Pooja Essentials' ||
+                       p.subcategory === 'Fragrance') && p.quantity > 0
+                    ).slice(0, 12);
                   }
                   // If searching in Food & Drinks category
                   else if (opts.category === 'Food & Drinks') {

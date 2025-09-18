@@ -33,7 +33,14 @@ export async function GET(request: Request) {
         const transformedProducts = products.map(product => ({
             ...product,
             id: product._id.toString(),
-            _id: product._id.toString()
+            _id: product._id.toString(),
+            shortDescription: product.description?.substring(0, 100) + '...' || '',
+            // Ensure all required fields exist for frontend
+            extraImages: product.extraImages || [],
+            features: product.features || [],
+            specifications: product.specifications || {},
+            ratings: product.ratings || { average: 0, count: 0 },
+            subcategory: product.subcategory || ''
         }));
 
         return NextResponse.json(transformedProducts);

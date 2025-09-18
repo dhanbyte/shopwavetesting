@@ -37,6 +37,17 @@ export const filterProducts = (products: Product[], opts: { q?: string; category
     } else if (decodedCategory === 'Groceries') {
       // Handle Groceries - include Food & Drinks and Ayurvedic products
       list = list.filter(p => p.category === 'Food & Drinks' || p.category === 'Ayurvedic');
+    } else if (decodedCategory === 'New Arrivals') {
+      // Handle New Arrivals - include all subcategories from JSON files
+      list = list.filter(p => 
+        p.category === 'New Arrivals' || 
+        p.subcategory === 'Diwali Special' ||
+        p.subcategory === 'Best Selling' ||
+        p.subcategory === 'Gifts' ||
+        p.subcategory === 'Navratri' ||
+        p.subcategory === 'Pooja Essentials' ||
+        p.subcategory === 'Fragrance'
+      );
     } else {
       list = list.filter(p => p.category === decodedCategory);
     }
