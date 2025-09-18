@@ -6,7 +6,8 @@ import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/hooks/use-toast'
 import { useRouter } from 'next/navigation'
 
-export default function EditProductPage({ params }: { params: { id: string } }) {
+export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const [formData, setFormData] = useState({
     name: '',
     brand: '',
@@ -34,11 +35,11 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
 
   useEffect(() => {
     fetchProduct()
-  }, [params.id])
+  }, [id])
 
   const fetchProduct = async () => {
     try {
-      const response = await fetch(`/api/products/${params.id}`)
+      const response = await fetch(`/api/products/${id}`)
       if (response.ok) {
         const product = await response.json()
         setFormData({
@@ -86,7 +87,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
         sku: formData.sku
       }
 
-      const response = await fetch(`/api/products/${params.id}`, {
+      const response = await fetch(`/api/products/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(productData)
