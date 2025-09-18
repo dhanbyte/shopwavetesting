@@ -15,7 +15,7 @@ export default function BannerSlider(){
   useEffect(() => { const t = setInterval(()=> setIdx(i => (i+1)%BANNERS.length), 4000); return ()=>clearInterval(t) }, [])
   const b = BANNERS[idx]
   return (
-    <div className="relative h-64 w-full overflow-hidden rounded-2xl md:h-[32rem] bg-gray-100">
+    <div className="relative h-48 w-full overflow-hidden rounded-2xl md:h-64 bg-gray-100">
       <AnimatePresence mode="wait">
         <motion.a 
           key={b.id} 

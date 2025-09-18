@@ -5,6 +5,7 @@ import { ClerkProvider } from '@clerk/nextjs';
 import { ClerkAuthProvider } from '@/context/ClerkAuthContext';
 import { FaWhatsapp } from 'react-icons/fa';
 import Link from 'next/link';
+import { Analytics } from '@vercel/analytics/next';
 
 
 export const metadata: Metadata = {
@@ -142,6 +143,7 @@ export default function RootLayout({
             <WhatsAppButton />
           </ClerkAuthProvider>
         </ClerkProvider>
+        <Analytics />
       </body>
     </html>
   );

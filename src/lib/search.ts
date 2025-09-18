@@ -4,7 +4,13 @@ import type { Product } from './types'
 
 export const liveSearch = (q: string, products: Product[]) => {
   if (!q.trim()) return []
-  const fuse = new Fuse(products, { keys: ['name','brand','category','tags'], includeScore: true, threshold: 0.4 })
+  // Filter out Ayurvedic products from search
+  const filteredProducts = products.filter(p => 
+    p.category !== 'Ayurvedic' && 
+    p.subcategory !== 'Ayurvedic' &&
+    !p.name?.toLowerCase().includes('ayurvedic')
+  )
+  const fuse = new Fuse(filteredProducts, { keys: ['name','brand','category','tags'], includeScore: true, threshold: 0.4 })
   return fuse.search(q).slice(0, 8).map(r => r.item)
 }
 

@@ -10,24 +10,44 @@ export async function GET(request: Request) {
         const { searchParams } = new URL(request.url);
         const categoryParam = searchParams.get('category');
         const searchParam = searchParams.get('search');
+        const limitParam = searchParams.get('limit');
 
         let query: any = {};
 
+        // Filter out Ayurvedic products and related categories
+        query.$and = [
+            { category: { $nin: ['Ayurvedic', 'Food & Drinks', 'Healthy Juice', 'Dhoop', 'Pooja'] } },
+            { subcategory: { $nin: ['Ayurvedic', 'Food & Drinks', 'Healthy Juice', 'Dhoop', 'Pooja'] } },
+            { name: { $not: { $regex: 'ayurvedic|sharbat|juice|dhoop|pooja', $options: 'i' } } }
+        ];
+
         if (categoryParam) {
-            query.category = categoryParam;
+            query.$and.push({ category: categoryParam });
         }
 
         if (searchParam) {
-            query.$or = [
-                { name: { $regex: searchParam, $options: 'i' } },
-                { description: { $regex: searchParam, $options: 'i' } },
-                { brand: { $regex: searchParam, $options: 'i' } },
-                { category: { $regex: searchParam, $options: 'i' } },
-                { subcategory: { $regex: searchParam, $options: 'i' } }
-            ];
+            query.$and.push({
+                $or: [
+                    { name: { $regex: searchParam, $options: 'i' } },
+                    { description: { $regex: searchParam, $options: 'i' } },
+                    { brand: { $regex: searchParam, $options: 'i' } },
+                    { category: { $regex: searchParam, $options: 'i' } },
+                    { subcategory: { $regex: searchParam, $options: 'i' } }
+                ]
+            });
         }
 
-        const products = await Product.find(query).lean();
+        let productsQuery = Product.find(query).lean();
+        
+        // Apply limit if specified (for search suggestions)
+        if (limitParam) {
+            const limit = parseInt(limitParam, 10);
+            if (limit > 0) {
+                productsQuery = productsQuery.limit(limit);
+            }
+        }
+
+        const products = await productsQuery;
         
         // Transform MongoDB _id to id for frontend compatibility
         const transformedProducts = products.map(product => ({

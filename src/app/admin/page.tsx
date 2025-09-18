@@ -1,206 +1,274 @@
 'use client'
-
-
+import { useState, useEffect } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { useToast } from '@/hooks/use-toast'
 import Link from 'next/link'
-import { useEffect, useState, useMemo } from 'react'
-import { IndianRupee, ShoppingCart, Users, Package } from 'lucide-react'
-
-const StatCard = ({ icon: Icon, title, value, color, href }: {
-    icon: React.ElementType
-    title: string
-    value: string | number
-    color: string
-    href?: string
-}) => {
-    const cardContent = (
-        <div className="bg-white rounded-lg shadow border p-6 flex items-center gap-4 transition-transform transform hover:scale-105">
-            <div className={`rounded-full p-3 ${color}`}>
-                <Icon className="h-6 w-6 text-white" />
-            </div>
-            <div>
-                <div className="text-gray-500 text-xs">{title}</div>
-                <div className="text-lg font-bold">{value}</div>
-            </div>
-        </div>
-    )
-    
-    if (href) {
-        return <Link href={href}>{cardContent}</Link>
-    }
-    return <div>{cardContent}</div>
-}
+import { Package, ShoppingCart, Users, Star, TrendingUp, Plus, Eye, Trash2 } from 'lucide-react'
 
 export default function AdminPage() {
-    const [productCount, setProductCount] = useState(0)
+  const [isLoading, setIsLoading] = useState(false)
+  const [bulkData, setBulkData] = useState('')
+  const [stats, setStats] = useState({
+    totalProducts: 0,
+    totalOrders: 0,
+    totalUsers: 0,
+    totalRevenue: 0,
+    newProducts: 0,
+    lowStock: 0
+  })
+  const [recentProducts, setRecentProducts] = useState([])
+  const { toast } = useToast()
+
+  useEffect(() => {
+    fetchStats()
+    fetchRecentProducts()
+  }, [])
+
+  const fetchStats = async () => {
+    try {
+      const response = await fetch('/api/admin/stats')
+      if (response.ok) {
+        const data = await response.json()
+        setStats(data)
+      }
+    } catch (error) {
+      console.error('Failed to fetch stats:', error)
+    }
+  }
+
+  const fetchRecentProducts = async () => {
+    try {
+      const response = await fetch('/api/products?limit=5')
+      if (response.ok) {
+        const data = await response.json()
+        setRecentProducts(data.slice(0, 5))
+      }
+    } catch (error) {
+      console.error('Failed to fetch recent products:', error)
+    }
+  }
+
+  const handleBulkUpload = async () => {
+    if (!bulkData.trim()) {
+      toast({ title: "Error", description: "Please enter product data" })
+      return
+    }
+
+    setIsLoading(true)
+    try {
+      const products = JSON.parse(bulkData)
+      
+      const response = await fetch('/api/products/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(products)
+      })
+
+      const result = await response.json()
+      
+      if (response.ok) {
+        toast({ 
+          title: "Success", 
+          description: result.message || `Added ${result.insertedCount} products` 
+        })
+        setBulkData('')
+        fetchStats()
+        fetchRecentProducts()
+      } else {
+        toast({ 
+          title: "Error", 
+          description: result.error || 'Failed to upload products' 
+        })
+      }
+    } catch (error) {
+      toast({ 
+        title: "Error", 
+        description: "Invalid JSON format" 
+      })
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const deleteProduct = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this product?')) return
     
-    useEffect(() => {
-        // Get product count without initializing full store
-        const getProductCount = async () => {
-            try {
-                const response = await fetch('/api/products')
-                if (response.ok) {
-                    const products = await response.json()
-                    setProductCount(Array.isArray(products) ? products.length : 0)
-                }
-            } catch (error) {
-                console.error('Error fetching product count:', error)
-                setProductCount(0)
-            }
-        }
-        getProductCount()
-    }, [])
-    const [stats, setStats] = useState({
-        totalOrders: 0,
-        totalCustomers: 0,
-        totalRevenue: 0
-    })
-    const [isLoading, setIsLoading] = useState(true)
-
-    useEffect(() => {
-        fetchDashboardStats()
-    }, [])
-
-    const fetchDashboardStats = async () => {
-        try {
-            const response = await fetch('/api/admin/dashboard')
-            if (response.ok) {
-                const data = await response.json()
-                setStats({
-                    totalOrders: data.totalOrders || 0,
-                    totalCustomers: data.totalCustomers || 0,
-                    totalRevenue: data.totalRevenue || 0
-                })
-            } else {
-                setStats({ totalOrders: 0, totalCustomers: 0, totalRevenue: 0 })
-            }
-        } catch (error) {
-            console.error('Error fetching dashboard stats:', error)
-            setStats({ totalOrders: 0, totalCustomers: 0, totalRevenue: 0 })
-        } finally {
-            setIsLoading(false)
-        }
+    try {
+      const response = await fetch(`/api/products/${id}`, {
+        method: 'DELETE'
+      })
+      
+      if (response.ok) {
+        toast({ title: "Success", description: "Product deleted successfully" })
+        fetchStats()
+        fetchRecentProducts()
+      }
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to delete product" })
     }
+  }
 
-    if (isLoading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center">
-                <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
-            </div>
-        )
-    }
-
-    return (
-        <div className="min-h-screen bg-gray-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                {/* Header */}
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-                    <p className="text-gray-600 mt-2">Welcome back, admin! Here's your business overview.</p>
-                </div>
-
-                {/* Stats Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <StatCard
-                        icon={IndianRupee}
-                        title="Revenue"
-                        value={`₹${(stats.totalRevenue || 0).toLocaleString()}`}
-                        color="bg-green-500"
-                    />
-                    <StatCard
-                        icon={ShoppingCart}
-                        title="Orders"
-                        value={stats.totalOrders || 0}
-                        color="bg-blue-500"
-                        href="/admin/orders"
-                    />
-                    <StatCard
-                        icon={Package}
-                        title="Products"
-                        value={productCount}
-                        color="bg-purple-500"
-                        href="/admin/products"
-                    />
-                    <StatCard
-                        icon={Users}
-                        title="Customers"
-                        value={stats.totalCustomers || 0}
-                        color="bg-orange-500"
-                        href="/admin/customers"
-                    />
-                </div>
-
-                {/* Quick Actions */}
-                <div className="bg-white rounded-lg shadow border p-6 mb-8">
-                    <h2 className="text-xl font-semibold mb-4">Quick Actions</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <Link
-                            href="/admin/products"
-                            className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
-                        >
-                            <Package className="h-5 w-5 mr-2" />
-                            Manage Products
-                        </Link>
-                        <Link
-                            href="/admin/orders"
-                            className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
-                        >
-                            <ShoppingCart className="h-5 w-5 mr-2" />
-                            View Orders
-                        </Link>
-                        <Link
-                            href="/admin/customers"
-                            className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
-                        >
-                            <Users className="h-5 w-5 mr-2" />
-                            Manage Customers
-                        </Link>
-                        <button
-                            onClick={fetchDashboardStats}
-                            className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
-                        >
-                            <IndianRupee className="h-5 w-5 mr-2" />
-                            Refresh Data
-                        </button>
-                    </div>
-                </div>
-
-                {/* Recent Activity */}
-                <div className="bg-white rounded-lg shadow border p-6">
-                    <h2 className="text-xl font-semibold mb-4">Dashboard Overview</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                        <div className="p-4 bg-green-50 rounded-lg">
-                            <h3 className="font-semibold text-green-800">Revenue</h3>
-                            <p className="text-2xl font-bold text-green-600">₹{(stats.totalRevenue || 0).toLocaleString()}</p>
-                            <p className="text-sm text-green-600">From delivered orders</p>
-                        </div>
-                        <div className="p-4 bg-blue-50 rounded-lg">
-                            <h3 className="font-semibold text-blue-800">Orders</h3>
-                            <p className="text-2xl font-bold text-blue-600">{stats.totalOrders || 0}</p>
-                            <p className="text-sm text-blue-600">Total orders placed</p>
-                        </div>
-                        <div className="p-4 bg-orange-50 rounded-lg">
-                            <h3 className="font-semibold text-orange-800">Customers</h3>
-                            <p className="text-2xl font-bold text-orange-600">{stats.totalCustomers || 0}</p>
-                            <p className="text-sm text-orange-600">Unique customers</p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* System Info */}
-                <div className="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-4">
-                    <h3 className="text-lg font-medium text-blue-900 mb-2">System Information</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                        <div>
-                            <p className="text-blue-700"><strong>Admin User:</strong> admin@shopwave.com</p>
-                            <p className="text-blue-700"><strong>Last Login:</strong> {new Date().toLocaleDateString()}</p>
-                        </div>
-                        <div>
-                            <p className="text-blue-700"><strong>System Status:</strong> Online</p>
-                            <p className="text-blue-700"><strong>Database:</strong> Connected</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="container mx-auto p-6">
+        <div className="flex justify-between items-center mb-8">
+          <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+          <div className="flex gap-4">
+            <Link href="/admin/catalog">
+              <Button variant="outline">
+                <Eye className="h-4 w-4 mr-2" />
+                View Catalog
+              </Button>
+            </Link>
+            <Link href="/admin/add-product">
+              <Button>
+                <Plus className="h-4 w-4 mr-2" />
+                Add Product
+              </Button>
+            </Link>
+          </div>
         </div>
-    )
+        
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div className="bg-white p-6 rounded-lg shadow">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Total Products</p>
+                <p className="text-2xl font-bold">{stats.totalProducts}</p>
+              </div>
+              <Package className="h-8 w-8 text-blue-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white p-6 rounded-lg shadow">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">New Products (7 days)</p>
+                <p className="text-2xl font-bold">{stats.newProducts}</p>
+              </div>
+              <TrendingUp className="h-8 w-8 text-green-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white p-6 rounded-lg shadow">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Low Stock Items</p>
+                <p className="text-2xl font-bold">{stats.lowStock}</p>
+              </div>
+              <Package className="h-8 w-8 text-red-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white p-6 rounded-lg shadow">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Categories</p>
+                <p className="text-2xl font-bold">3</p>
+              </div>
+              <Star className="h-8 w-8 text-yellow-500" />
+            </div>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Bulk Upload */}
+          <div className="bg-white p-6 rounded-lg shadow">
+            <h2 className="text-xl font-semibold mb-4">Bulk Product Upload</h2>
+            <p className="text-gray-600 mb-4">
+              Paste your product JSON array below to add multiple products at once.
+            </p>
+            
+            <Textarea
+              placeholder="Paste JSON array of products here..."
+              value={bulkData}
+              onChange={(e) => setBulkData(e.target.value)}
+              className="min-h-[200px] mb-4"
+            />
+            
+            <Button 
+              onClick={handleBulkUpload}
+              disabled={isLoading}
+              className="w-full"
+            >
+              {isLoading ? 'Uploading...' : 'Upload Products'}
+            </Button>
+          </div>
+
+          {/* Recent Products */}
+          <div className="bg-white p-6 rounded-lg shadow">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-semibold">Recent Products</h2>
+              <Link href="/admin/catalog">
+                <Button variant="outline" size="sm">View All</Button>
+              </Link>
+            </div>
+            
+            <div className="space-y-3">
+              {recentProducts.map((product: any) => (
+                <div key={product.id} className="flex items-center justify-between p-3 border rounded">
+                  <div className="flex items-center gap-3">
+                    <img 
+                      src={product.image} 
+                      alt={product.name}
+                      className="w-12 h-12 object-cover rounded"
+                    />
+                    <div>
+                      <p className="font-medium text-sm">{product.name}</p>
+                      <p className="text-xs text-gray-500">{product.category}</p>
+                      {product.isNew && (
+                        <span className="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full">NEW</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium">₹{product.price.discounted || product.price.original}</span>
+                    <Button 
+                      size="sm" 
+                      variant="destructive"
+                      onClick={() => deleteProduct(product.id)}
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="mt-8 bg-white p-6 rounded-lg shadow">
+          <h2 className="text-xl font-semibold mb-4">Quick Actions</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Link href="/admin/catalog">
+              <Button variant="outline" className="w-full">
+                <Package className="h-4 w-4 mr-2" />
+                Manage Products
+              </Button>
+            </Link>
+            <Link href="/admin/add-product">
+              <Button variant="outline" className="w-full">
+                <Plus className="h-4 w-4 mr-2" />
+                Add Single Product
+              </Button>
+            </Link>
+            <Button variant="outline" className="w-full" onClick={fetchStats}>
+              <TrendingUp className="h-4 w-4 mr-2" />
+              Refresh Stats
+            </Button>
+            <Link href="/">
+              <Button variant="outline" className="w-full">
+                <Eye className="h-4 w-4 mr-2" />
+                View Website
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }

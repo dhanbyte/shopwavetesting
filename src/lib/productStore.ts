@@ -54,8 +54,16 @@ export const useProductStore = create<ProductState>()((set, get) => ({
           console.log('API response data:', generalData);
           const generalProducts = generalData.data || generalData;
           if (Array.isArray(generalProducts)) {
-            // Transform database products to match frontend format
-            const transformedProducts = generalProducts.map(product => ({
+            // Filter out Ayurvedic products and related categories
+            const filteredProducts = generalProducts.filter(product => {
+              const excludedCategories = ['Ayurvedic', 'Food & Drinks', 'Healthy Juice', 'Dhoop', 'Pooja'];
+              const excludedKeywords = ['ayurvedic', 'sharbat', 'juice', 'dhoop', 'pooja'];
+              
+              return !excludedCategories.includes(product.category) &&
+                     !excludedCategories.includes(product.subcategory) &&
+                     !excludedKeywords.some(keyword => product.name?.toLowerCase().includes(keyword));
+            });
+            const transformedProducts = filteredProducts.map(product => ({
               ...product,
               id: product.id || product._id,
               shortDescription: product.description?.substring(0, 100) + '...' || '',
@@ -66,7 +74,7 @@ export const useProductStore = create<ProductState>()((set, get) => ({
               ratings: product.ratings || { average: 0, count: 0 }
             }));
             apiProducts = [...apiProducts, ...transformedProducts];
-            console.log('Fetched', transformedProducts.length, 'general products from API');
+            console.log('Fetched', transformedProducts.length, 'general products from API (Ayurvedic filtered out)');
           }
         } else {
           console.warn('API /api/products failed with status:', productsResponse.status);
@@ -82,8 +90,17 @@ export const useProductStore = create<ProductState>()((set, get) => ({
           const techData = await techResponse.json();
           const techProducts = techData.data || techData;
           if (Array.isArray(techProducts)) {
-            apiProducts = [...apiProducts, ...techProducts];
-            console.log('Fetched', techProducts.length, 'tech products from API');
+            // Filter out Ayurvedic and related categories from tech API
+            const filteredTechProducts = techProducts.filter(product => {
+              const excludedCategories = ['Ayurvedic', 'Food & Drinks', 'Healthy Juice', 'Dhoop', 'Pooja'];
+              const excludedKeywords = ['ayurvedic', 'sharbat', 'juice', 'dhoop', 'pooja'];
+              
+              return !excludedCategories.includes(product.category) &&
+                     !excludedCategories.includes(product.subcategory) &&
+                     !excludedKeywords.some(keyword => product.name?.toLowerCase().includes(keyword));
+            });
+            apiProducts = [...apiProducts, ...filteredTechProducts];
+            console.log('Fetched', filteredTechProducts.length, 'tech products from API');
           }
         }
       } catch (techError) {
@@ -97,8 +114,17 @@ export const useProductStore = create<ProductState>()((set, get) => ({
           const homeData = await homeResponse.json();
           const homeProducts = homeData.data || homeData;
           if (Array.isArray(homeProducts)) {
-            apiProducts = [...apiProducts, ...homeProducts];
-            console.log('Fetched', homeProducts.length, 'home products from API');
+            // Filter out Ayurvedic and related categories from home API
+            const filteredHomeProducts = homeProducts.filter(product => {
+              const excludedCategories = ['Ayurvedic', 'Food & Drinks', 'Healthy Juice', 'Dhoop', 'Pooja'];
+              const excludedKeywords = ['ayurvedic', 'sharbat', 'juice', 'dhoop', 'pooja'];
+              
+              return !excludedCategories.includes(product.category) &&
+                     !excludedCategories.includes(product.subcategory) &&
+                     !excludedKeywords.some(keyword => product.name?.toLowerCase().includes(keyword));
+            });
+            apiProducts = [...apiProducts, ...filteredHomeProducts];
+            console.log('Fetched', filteredHomeProducts.length, 'home products from API');
           }
         }
       } catch (homeError) {

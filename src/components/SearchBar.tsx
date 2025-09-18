@@ -10,15 +10,66 @@ import { useProductStore } from '@/lib/productStore'
 export default function SearchBar(){
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
+  const [apiSuggestions, setApiSuggestions] = useState<any[]>([])
+  const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false)
   const router = useRouter()
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const { products } = useProductStore();
 
-  const items = useMemo(() => liveSearch(q, products).map(p => ({ id: p.id, slug:p.slug, name: p.name, image: p.image, price: p.price.discounted ?? p.price.original })), [q, products])
+  // Combine local search with API suggestions
+  const localItems = useMemo(() => liveSearch(q, products).map(p => ({ id: p.id, slug:p.slug, name: p.name, image: p.image, price: p.price.discounted ?? p.price.original })), [q, products])
+  
+  // Fetch API suggestions when user types
+  useEffect(() => {
+    if (!q.trim() || q.length < 2) {
+      setApiSuggestions([])
+      return
+    }
+    
+    const fetchSuggestions = async () => {
+      setIsLoadingSuggestions(true)
+      try {
+        const response = await fetch(`/api/products?search=${encodeURIComponent(q)}&limit=5`)
+        if (response.ok) {
+          const data = await response.json()
+          const suggestions = (data.data || data || [])
+            .filter((p: any) => 
+              p.category !== 'Ayurvedic' && 
+              p.subcategory !== 'Ayurvedic' &&
+              !p.name?.toLowerCase().includes('ayurvedic')
+            )
+            .map((p: any) => ({
+              id: p.id || p._id,
+              slug: p.slug,
+              name: p.name,
+              image: p.image,
+              price: p.price?.discounted ?? p.price?.original ?? 0
+            }))
+          setApiSuggestions(suggestions)
+        }
+      } catch (error) {
+        console.error('Error fetching search suggestions:', error)
+      } finally {
+        setIsLoadingSuggestions(false)
+      }
+    }
+    
+    const debounceTimer = setTimeout(fetchSuggestions, 300)
+    return () => clearTimeout(debounceTimer)
+  }, [q])
+  
+  // Combine local and API suggestions, remove duplicates
+  const items = useMemo(() => {
+    const combined = [...localItems, ...apiSuggestions]
+    const unique = combined.filter((item, index, self) => 
+      index === self.findIndex(t => t.id === item.id)
+    )
+    return unique.slice(0, 8) // Limit to 8 suggestions
+  }, [localItems, apiSuggestions])
 
   useEffect(() => { 
-    setOpen(!!q && items.length > 0) 
-  }, [q, items])
+    setOpen(!!q && (items.length > 0 || isLoadingSuggestions)) 
+  }, [q, items, isLoadingSuggestions])
   
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

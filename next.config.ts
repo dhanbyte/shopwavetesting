@@ -2,7 +2,6 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
-  allowedDevOrigins: ['192.168.1.5:3000'],
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -13,15 +12,6 @@ const nextConfig: NextConfig = {
     serverActions: {
       allowedOrigins: ['localhost:3000', '*.vercel.app', 'shopwave.social', '*.shopwave.social']
     }
-  },
-  webpack: (config, { dev }) => {
-    if (dev) {
-      config.watchOptions = {
-        poll: 1000,
-        aggregateTimeout: 300,
-      }
-    }
-    return config
   },
   images: {
     // List of allowed domains for image optimization
