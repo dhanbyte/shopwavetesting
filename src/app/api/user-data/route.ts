@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getDatabase } from '@/lib/db'
 
-export async function GET(request: NextRequest, context?: { params?: Promise<any> }) {
+export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const userId = searchParams.get('userId')
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest, context?: { params?: Promise<any
   }
 }
 
-export async function POST(request: NextRequest, context?: { params?: Promise<any> }) {
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const { userId, type, data } = body

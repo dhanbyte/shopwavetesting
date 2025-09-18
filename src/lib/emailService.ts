@@ -7,8 +7,6 @@ interface SendEmailOptions {
   html: string;
 }
 
-// This is a placeholder for your email sending logic
-// Replace with your actual email service provider's SDK
 async function sendEmail(options: SendEmailOptions) {
   try {
     console.log('Sending email:', {
@@ -17,8 +15,6 @@ async function sendEmail(options: SendEmailOptions) {
       html: options.html,
     });
     
-    // In a real implementation, you would call your email service here
-    // For example, with SendGrid, Nodemailer, etc.
     return { success: true, message: 'Email sent successfully (simulated)' };
   } catch (error) {
     console.error('Error sending email:', error);
@@ -33,12 +29,12 @@ export async function sendNewReferralEmail(
   referralName: string
 ) {
   const emailHtml = render(
-    <ReferralEmail 
-      username={username}
-      type="new_referral"
-      amount={amount}
-      referralName={referralName}
-    />
+    ReferralEmail({ 
+      username,
+      type: "new_referral",
+      amount,
+      referralName
+    })
   );
 
   return sendEmail({
@@ -54,13 +50,13 @@ export async function sendWithdrawalRequestEmail(
   amount: number
 ) {
   const emailHtml = render(
-    <ReferralEmail 
-      username={username}
-      type="withdrawal_request"
-      amount={amount}
-      withdrawalId=""
-      status="pending"
-    />
+    ReferralEmail({ 
+      username,
+      type: "withdrawal_request",
+      amount,
+      withdrawalId: "",
+      status: "pending"
+    })
   );
 
   return sendEmail({
@@ -78,13 +74,13 @@ export async function sendWithdrawalStatusEmail(
   status: 'completed' | 'rejected'
 ) {
   const emailHtml = render(
-    <ReferralEmail 
-      username={username}
-      type="withdrawal_processed"
-      amount={amount}
-      withdrawalId={withdrawalId}
-      status={status}
-    />
+    ReferralEmail({ 
+      username,
+      type: "withdrawal_processed",
+      amount,
+      withdrawalId,
+      status
+    })
   );
 
   return sendEmail({
