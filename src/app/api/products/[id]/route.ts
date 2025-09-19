@@ -2,11 +2,13 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/dbConnect';
 import Product from '@/models/Product';
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
+  const { params } = context;
+    const { id } = await params;
     await dbConnect();
 
     try {
-        const product = await Product.findById(params.id).lean();
+        const product = await Product.findById(id).lean();
         
         if (!product) {
             return NextResponse.json({ 
@@ -36,14 +38,16 @@ export async function GET(request: Request, { params }: { params: { id: string }
 }
 
 // PUT - update product
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: Request, context: { params: Promise<{ id: string }> }) {
+  const { params } = context;
+    const { id } = await params;
     await dbConnect();
 
     try {
         const updateData = await request.json();
         
         const product = await Product.findByIdAndUpdate(
-            params.id, 
+            id, 
             updateData, 
             { new: true, runValidators: true }
         ).lean();
@@ -76,11 +80,13 @@ export async function PUT(request: Request, { params }: { params: { id: string }
 }
 
 // DELETE product
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
+  const { params } = context;
+    const { id } = await params;
     await dbConnect();
 
     try {
-        const product = await Product.findByIdAndDelete(params.id);
+        const product = await Product.findByIdAndDelete(id);
         
         if (!product) {
             return NextResponse.json({ 

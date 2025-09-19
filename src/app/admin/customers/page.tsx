@@ -4,13 +4,24 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Users, Mail, Phone, Calendar } from 'lucide-react'
 
+interface Customer {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  orders: number;
+  totalSpent: number;
+  joinedDate: string;
+  status: string;
+}
+
 export default function CustomersPage() {
-  const [customers, setCustomers] = useState([])
+  const [customers, setCustomers] = useState<Customer[]>([])
   const [searchTerm, setSearchTerm] = useState('')
   const [isLoading, setIsLoading] = useState(false)
 
   // Mock customer data - replace with API call
-  const mockCustomers = [
+  const mockCustomers: Customer[] = [
     {
       id: '1',
       name: 'John Doe',
@@ -47,7 +58,7 @@ export default function CustomersPage() {
     setCustomers(mockCustomers)
   }, [])
 
-  const filteredCustomers = customers.filter((customer: any) =>
+  const filteredCustomers = customers.filter((customer) =>
     customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     customer.email.toLowerCase().includes(searchTerm.toLowerCase())
   )
@@ -85,7 +96,7 @@ export default function CustomersPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
-              {filteredCustomers.map((customer: any) => (
+              {filteredCustomers.map((customer) => (
                 <tr key={customer.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4">
                     <div>

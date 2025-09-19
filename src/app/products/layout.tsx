@@ -2,12 +2,13 @@ import { Metadata } from 'next'
 
 type Props = {
   children: React.ReactNode
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
   // Decode the category ID from URL
-  const categoryId = decodeURIComponent(params.id)
+  const categoryId = decodeURIComponent(id)
   
   // Format the category name for display (replace hyphens with spaces and capitalize)
   const formattedCategory = categoryId

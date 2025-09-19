@@ -5,10 +5,20 @@ import { Input } from '@/components/ui/input'
 import { Star, ThumbsUp, ThumbsDown } from 'lucide-react'
 
 export default function ReviewsPage() {
-  const [reviews, setReviews] = useState([])
+  interface Review {
+    id: string;
+    productName: string;
+    customerName: string;
+    rating: number;
+    comment: string;
+    date: string;
+    status: 'approved' | 'pending' | 'rejected';
+  }
+
+  const [reviews, setReviews] = useState<Review[]>([])
   const [searchTerm, setSearchTerm] = useState('')
 
-  const mockReviews = [
+  const mockReviews: Review[] = [
     {
       id: '1',
       productName: 'Wireless Bluetooth Earbuds',

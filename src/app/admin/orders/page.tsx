@@ -4,11 +4,22 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ShoppingCart, Package, Truck, CheckCircle } from 'lucide-react'
 
+interface Order {
+  id: string;
+  customerName: string;
+  email: string;
+  items: number;
+  total: number;
+  status: string;
+  date: string;
+  address: string;
+}
+
 export default function OrdersPage() {
-  const [orders, setOrders] = useState([])
+  const [orders, setOrders] = useState<Order[]>([])
   const [searchTerm, setSearchTerm] = useState('')
 
-  const mockOrders = [
+  const mockOrders: Order[] = [
     {
       id: 'ORD001',
       customerName: 'John Doe',
@@ -62,6 +73,11 @@ export default function OrdersPage() {
       default: return 'bg-gray-100 text-gray-800'
     }
   }
+  
+  const filteredOrders = orders.filter(order => 
+    order.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    order.customerName.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className="p-6">
@@ -97,7 +113,7 @@ export default function OrdersPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
-              {orders.map((order: any) => (
+              {filteredOrders.map((order) => (
                 <tr key={order.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4 font-medium text-gray-900">{order.id}</td>
                   <td className="px-6 py-4">

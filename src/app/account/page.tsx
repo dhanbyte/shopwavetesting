@@ -89,7 +89,7 @@ const EditProfileSection = ({ onBack }: { onBack: () => void }) => {
 export default function AccountPage() {
   const { user, loading, logout } = useAuth()
   const [activeSection, setActiveSection] = useState(accountSections.DASHBOARD)
-  const [referralStats, setReferralStats] = useState({ totalEarned: 0, totalReferrals: 0 })
+  const [referralStats, setReferralStats] = useState({ totalEarnings: 0, totalReferrals: 0 })
   const { hasNewOrder, orders } = useOrders()
   const { hasNewItem } = useWishlist()
   const [isLoadingStats, setIsLoadingStats] = useState(true)
@@ -103,7 +103,7 @@ export default function AccountPage() {
       try {
         const stats = await referralService.getReferralStats(user.id)
         setReferralStats({
-          totalEarned: stats?.totalEarned || 0,
+          totalEarnings: stats?.totalEarnings || 0,
           totalReferrals: stats?.totalReferrals || 0
         })
       } catch (error) {
@@ -188,7 +188,7 @@ export default function AccountPage() {
             onCoinsUpdate={setUserCoins}
             orders={orders || []}
             usedSpins={usedSpins}
-            referralEarnings={referralStats.totalEarned}
+            referralEarnings={referralStats.totalEarnings}
             onSpinUsed={(orderId) => {
               const newUsedSpins = [...usedSpins, orderId]
               setUsedSpins(newUsedSpins)
@@ -268,7 +268,7 @@ export default function AccountPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-medium text-gray-900">Your Referral Earnings</h3>
-                    <p className="text-2xl font-bold text-indigo-600">₹{referralStats.totalEarned.toFixed(2)}</p>
+                    <p className="text-2xl font-bold text-indigo-600">₹{referralStats.totalEarnings.toFixed(2)}</p>
                     <p className="text-sm text-gray-500">Earned from {referralStats.totalReferrals} referrals</p>
                   </div>
                   <Button 

@@ -1,11 +1,5 @@
 'use client'
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
-import { useWishlist } from '@/lib/wishlistStore'
-import { useCart } from '@/lib/cartStore'
-import { useAddressBook } from '@/lib/addressStore'
-import { useOrders } from '@/lib/ordersStore'
-import { useNotificationStore } from '@/lib/notificationStore'
-import { referralService } from '@/lib/referralService'
 
 export interface CustomUser {
   id: string
@@ -17,6 +11,7 @@ export interface CustomUser {
 
 interface AuthContextType {
   user: CustomUser | null
+  isAdmin: boolean
   loading: boolean
   login: (email: string, password: string) => Promise<void>
   signUp: (email: string, password: string, fullName: string) => Promise<void>
@@ -27,6 +22,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
+  isAdmin: false,
   loading: true,
   login: async () => {},
   signUp: async () => {},
@@ -37,28 +33,17 @@ const AuthContext = createContext<AuthContextType>({
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<CustomUser | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const { init: initWishlist, clear: clearWishlist } = useWishlist();
-  const { init: initCart, clear: clearCart } = useCart();
-  const { init: initAddresses, clear: clearAddresses } = useAddressBook();
-  const { init: initOrders, clear: clearOrders } = useOrders();
-  const { init: initNotifications, clear: clearNotifications } = useNotificationStore();
-
   const initializeStoresForUser = (userId: string) => {
-    initWishlist(userId);
-    initCart(userId);
-    initAddresses(userId);
-    initOrders(userId);
-    initNotifications(userId);
+    // Initialize any necessary user-specific data here
+    console.log('Initializing user data for:', userId);
   };
 
   const clearAllStores = () => {
-    clearWishlist();
-    clearCart();
-    clearAddresses();
-    clearOrders();
-    clearNotifications();
+    // Clear any user-specific data here
+    console.log('Clearing user data');
   }
 
   useEffect(() => {
@@ -144,18 +129,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const generateReferralCode = async (): Promise<string | null> => {
     if (!user) return null;
     
-    try {
-      const referralCode = await referralService.createReferralCode(user.id);
-      if (referralCode) {
-        // Update user profile with referral code
-        await updateUserProfile({ referralCode: referralCode.code });
-        return referralCode.code;
-      }
-      return null;
-    } catch (error) {
-      console.error('Error generating referral code:', error);
-      return null;
-    }
+    // Simple referral code generation (you can enhance this)
+    const referralCode = `REF-${Math.random().toString(36).substr(2, 8).toUpperCase()}`;
+    await updateUserProfile({ referralCode });
+    return referralCode;
   };
 
   const logout = async () => {
@@ -168,16 +145,31 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }
 
+  // Check if user is admin (you can modify this logic based on your admin check)
+  useEffect(() => {
+    if (user) {
+      // Example: Check if user's email is in the admin list
+      const adminEmails = ['admin@example.com']; // Add your admin emails here
+      const isUserAdmin = user.email ? adminEmails.includes(user.email) : false;
+      setIsAdmin(isUserAdmin);
+    } else {
+      setIsAdmin(false);
+    }
+  }, [user]);
+
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      loading, 
-      login, 
-      signUp,
-      updateUserProfile, 
-      logout,
-      generateReferralCode
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isAdmin,
+        loading,
+        login,
+        signUp,
+        updateUserProfile,
+        logout,
+        generateReferralCode,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   )

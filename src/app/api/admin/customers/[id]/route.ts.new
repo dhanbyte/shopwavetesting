@@ -1,0 +1,104 @@
+import { NextResponse } from 'next/server';
+import { getDatabase } from '@/lib/db';
+import { ObjectId, WithId, Document } from 'mongodb';
+
+// Define a type for the user document
+interface UserDocument extends Document {
+  _id: ObjectId;
+  email?: string;
+  emailAddress?: string;
+  fullName?: string;
+  full_name?: string;
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  createdAt?: Date | string;
+  created_at?: Date | string;
+  lastLogin?: Date | string;
+  last_login?: Date | string;
+}
+
+// GET handler for fetching a single user by ID
+export async function GET(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const { id: userId } = params;
+    const db = await getDatabase();
+    
+    if (!db) {
+      return NextResponse.json(
+        { error: 'Database connection failed' },
+        { status: 500 }
+      );
+    }
+
+    const usersCollection = db.collection<UserDocument>('users');
+    let user: UserDocument | null = null;
+
+    try {
+      // Try to find user by ID (handling both ObjectId and string IDs)
+      if (ObjectId.isValid(userId)) {
+        user = await usersCollection.findOne({ _id: new ObjectId(userId) });
+      } else {
+        user = await usersCollection.findOne({ _id: userId as any });
+      }
+
+      if (!user) {
+        return NextResponse.json(
+          { error: 'User not found' },
+          { status: 404 }
+        );
+      }
+
+      // Format the response
+      return NextResponse.json({
+        id: user._id.toString(),
+        email: user.email || user.emailAddress || '',
+        name: user.fullName || user.full_name || `${user.firstName || ''} ${user.lastName || ''}`.trim(),
+        phone: user.phone || '',
+        createdAt: user.createdAt || user.created_at || null,
+        lastLogin: user.lastLogin || user.last_login || null
+      });
+
+    } catch (error) {
+      console.error('Database error:', error);
+      return NextResponse.json(
+        { error: 'Error fetching user data' },
+        { status: 500 }
+      );
+    }
+
+  } catch (error) {
+    console.error('API error:', error);
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}
+
+// POST handler for creating a new user
+export async function POST() {
+  return NextResponse.json(
+    { error: 'Method not implemented' },
+    { status: 501 }
+  );
+}
+
+// PUT handler for updating a user
+export async function PUT() {
+  return NextResponse.json(
+    { error: 'Method not implemented' },
+    { status: 501 }
+  );
+}
+
+// DELETE handler for removing a user
+export async function DELETE() {
+  return NextResponse.json(
+    { error: 'Method not implemented' },
+    { status: 501 }
+  );
+}

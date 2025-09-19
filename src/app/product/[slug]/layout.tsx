@@ -4,18 +4,19 @@ import Product from '@/models/Product'
 import { generateProductMetadata } from '@/lib/metadata'
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
 export async function generateMetadata(
   { params }: Props
 ): Promise<Metadata> {
+  const { slug } = await params;
   await dbConnect()
   
   // Fetch product data
-  const product = await Product.findOne({ slug: params.slug }).lean()
+  const product = await Product.findOne({ slug }).lean()
   
   if (!product) {
     return {
@@ -28,9 +29,9 @@ export async function generateMetadata(
   return generateProductMetadata({
     name: product.name,
     description: product.description,
-    image: product.images?.[0],
-    price: product.price,
-    category: product.categories?.[0],
+    image: product.image,
+    price: product.price?.original || 0,
+    category: product.category,
     tags: product.tags
   })
 }

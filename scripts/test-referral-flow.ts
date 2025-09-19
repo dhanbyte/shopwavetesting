@@ -50,6 +50,9 @@ async function testReferralFlow() {
 
     // Get referrer's code
     const referrerUser = await db.collection('users').findOne({ _id: referrer.userId });
+    if (!referrerUser) {
+      throw new Error('Referrer user not found in the database');
+    }
     const referrerCode = referrerUser.referralCode;
     console.log('🔗 Referral code:', referrerCode);
 
@@ -64,6 +67,9 @@ async function testReferralFlow() {
 
     // Verify referral link was recorded
     const referredUser = await db.collection('users').findOne({ _id: referred.userId });
+    if (!referredUser) {
+      throw new Error('Referred user not found in the database');
+    }
     console.log('🔍 Referred by:', referredUser.referredBy?.toString());
     console.log('✅ Referral linked in user document');
 
@@ -79,6 +85,9 @@ async function testReferralFlow() {
 
     // Check referrer's updated balance
     const updatedReferrer = await db.collection('users').findOne({ _id: referrer.userId });
+    if (!updatedReferrer) {
+      throw new Error('Updated referrer user not found in the database');
+    }
     console.log('💰 Referrer balance:', updatedReferrer.referralBalance);
     
     // Check referral rewards
@@ -101,7 +110,7 @@ async function testReferralFlow() {
 
     console.log('\n🎉 Referral flow test completed successfully!');
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('❌ Test failed:', error.response?.data || error.message);
   } finally {
     await client.close();

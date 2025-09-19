@@ -6,6 +6,7 @@ import { ClerkAuthProvider } from '@/context/ClerkAuthContext';
 import { FaWhatsapp } from 'react-icons/fa';
 import Link from 'next/link';
 import { Analytics } from '@vercel/analytics/next';
+import RedirectHandler from '@/components/RedirectHandler';
 
 
 export const metadata: Metadata = {
@@ -137,6 +138,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased bg-background">
+        <RedirectHandler />
         <ClerkProvider publishableKey={clerkPublishableKey}>
           <ClerkAuthProvider>
             <RootContent>{children}</RootContent>
