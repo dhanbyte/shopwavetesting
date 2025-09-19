@@ -1,0 +1,10 @@
+ErrorDocument 404 /404.html
+
+# Redirect all requests to dhanbyte.me
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ https://dhanbyte.me [R=301,L]
+
+# Alternative fallback redirect
+RedirectMatch 301 ^/(.*)$ https://dhanbyte.me
